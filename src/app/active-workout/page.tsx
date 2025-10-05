@@ -85,17 +85,17 @@ function ActiveWorkoutComponent() {
       const { canvas } = webcamRef.current;
       if(canvas){
         const prediction = await modelRef.current.predict(canvas);
-        const upPrediction = prediction.find(p => p.className === 'Up');
-        const downPrediction = prediction.find(p => p.className === 'Down');
+        const upPrediction = prediction.find(p => p.className === 'Thumbs Up');
+        const downPrediction = prediction.find(p => p.className === 'Thumbs Down');
 
         const isUp = upPrediction && upPrediction.probability > 0.9;
         const isDown = downPrediction && downPrediction.probability > 0.9;
         
         if (isUp && repStateRef.current === 'down') {
           repStateRef.current = 'up';
-          setRepCount(prev => prev + 1);
-        } else if (isDown && repStateRef.current !== 'down') {
+        } else if (isDown && repStateRef.current === 'up') {
           repStateRef.current = 'down';
+          setRepCount(prev => prev + 1);
         }
       }
     }
@@ -244,7 +244,7 @@ function ActiveWorkoutComponent() {
     const isSparring = programId === 'sparring-session';
     const isRepBasedExercise = !isSparring && workoutPlan[currentExerciseIndex].type === 'exercise';
 
-    if (repCount === 3) {
+    if (repCount === 12) {
       goToNextExercise();
     }
   }, [repCount, goToNextExercise, programId, workoutPlan, currentExerciseIndex]);
