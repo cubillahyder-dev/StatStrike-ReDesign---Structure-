@@ -3,11 +3,14 @@
 import {
   BarChart2,
   Dumbbell,
+  Users,
   Shield,
   Calendar,
   Settings,
   Trophy,
   User,
+  LayoutGrid,
+  Plus,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -19,78 +22,68 @@ import {
   SidebarGroupLabel,
   SidebarSeparator,
 } from '@/components/ui/sidebar';
+import { useIsMobile } from '@/hooks/use-mobile';
+import { Button } from '../ui/button';
 
 const mainMenuItems = [
-  { href: '/dashboard', label: 'Dashboard', icon: BarChart2 },
   { href: '/profile', label: 'Profile', icon: User },
-  { href: '/workouts', label: 'Workout', icon: Dumbbell, live: true },
+  { href: '/dashboard', label: 'Dashboard', icon: BarChart2 },
+  { href: '/programs', label: 'Programs', icon: LayoutGrid },
+  { href: '/community', label: 'Community', icon: Users },
 ];
 
-const trainingMenuItems = [
-  { href: '/schedule', label: 'Schedule', icon: Calendar },
-  { href: '/achievements', label: 'Achievements', icon: Trophy },
-  { href: '/goals', label: 'Goals', icon: Shield },
-];
+const mobileMenuItems = [
+    { href: '/dashboard', label: 'Dashboard', icon: BarChart2 },
+    { href: '/programs', label: 'Programs', icon: LayoutGrid },
+    { href: '/community', label: 'Community', icon: Users },
+    { href: '/profile', label: 'Profile', icon: User },
+]
 
 export function MainNav() {
   const pathname = usePathname();
+  const isMobile = useIsMobile();
+
+  if (isMobile) {
+    return (
+        <div className="fixed bottom-0 left-0 z-50 w-full h-16 bg-background border-t">
+            <div className="grid h-full max-w-lg grid-cols-5 mx-auto font-medium">
+                {mobileMenuItems.map((item) => (
+                    <Link href={item.href} key={item.href} className="inline-flex flex-col items-center justify-center px-5 hover:bg-gray-50 dark:hover:bg-gray-800 group">
+                        <item.icon className={`w-5 h-5 mb-1 ${pathname === item.href ? 'text-primary' : 'text-gray-500 dark:text-gray-400'}`} />
+                        <span className={`text-xs ${pathname === item.href ? 'text-primary' : 'text-gray-500 dark:text-gray-400'}`}>
+                            {item.label}
+                        </span>
+                    </Link>
+                ))}
+                 <div className="flex items-center justify-center">
+                    <Button asChild className="absolute -top-6 w-14 h-14 rounded-full shadow-lg" size="icon">
+                        <Link href="/create-workout">
+                            <Plus className="w-8 h-8" />
+                        </Link>
+                    </Button>
+                </div>
+            </div>
+        </div>
+    )
+  }
 
   return (
     <div className="flex flex-col flex-1 overflow-auto p-2">
-      <SidebarGroup>
-        <SidebarGroupLabel>MAIN</SidebarGroupLabel>
-        <SidebarMenu>
-          {mainMenuItems.map((item) => (
-            <SidebarMenuItem key={item.href}>
-              <Link href={item.href} className="w-full">
-                <SidebarMenuButton
-                  isActive={pathname === item.href}
-                  className="w-full justify-start"
-                >
-                  <item.icon className="mr-2 h-5 w-5" />
-                  <span>{item.label}</span>
-                  {item.live && (
-                     <span className="ml-auto text-xs font-semibold text-destructive">Live</span>
-                  )}
-                </SidebarMenuButton>
-              </Link>
-            </SidebarMenuItem>
-          ))}
-        </SidebarMenu>
-      </SidebarGroup>
-      <SidebarSeparator />
-      <SidebarGroup>
-        <SidebarGroupLabel>TRAINING</SidebarGroupLabel>
-        <SidebarMenu>
-          {trainingMenuItems.map((item) => (
-            <SidebarMenuItem key={item.href}>
-               <Link href="#" className="w-full">
-                <SidebarMenuButton
-                  isActive={pathname === item.href}
-                  className="w-full justify-start"
-                  disabled
-                >
-                  <item.icon className="mr-2 h-5 w-5" />
-                  <span>{item.label}</span>
-                </SidebarMenuButton>
-              </Link>
-            </SidebarMenuItem>
-          ))}
-        </SidebarMenu>
-      </SidebarGroup>
-      <SidebarSeparator />
-      <SidebarGroup className="mt-auto">
-         <SidebarMenu>
-            <SidebarMenuItem>
-                <Link href="#" className="w-full">
-                    <SidebarMenuButton className="w-full justify-start" disabled>
-                        <Settings className="mr-2 h-5 w-5" />
-                        <span>Settings</span>
-                    </SidebarMenuButton>
-                </Link>
-            </SidebarMenuItem>
-         </SidebarMenu>
-      </SidebarGroup>
+      <SidebarMenu>
+        {mainMenuItems.map((item) => (
+          <SidebarMenuItem key={item.href}>
+            <Link href={item.href} className="w-full">
+              <SidebarMenuButton
+                isActive={pathname === item.href}
+                className="w-full justify-start"
+              >
+                <item.icon className="mr-2 h-5 w-5" />
+                <span>{item.label}</span>
+              </SidebarMenuButton>
+            </Link>
+          </SidebarMenuItem>
+        ))}
+      </SidebarMenu>
     </div>
   );
 }
