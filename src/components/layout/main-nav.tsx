@@ -7,6 +7,7 @@ import {
   Users,
   PlusSquare,
   Sparkles,
+  PlayCircle,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -23,6 +24,7 @@ const menuItems = [
   { href: '/programs', label: 'Programs', icon: BookOpen },
   { href: '/community', label: 'Community', icon: Users },
   { href: '/create-workout', label: 'Create Workout', icon: Sparkles },
+  { href: '/active-workout', label: 'Active Workout', icon: PlayCircle },
 ];
 
 export function MainNav() {

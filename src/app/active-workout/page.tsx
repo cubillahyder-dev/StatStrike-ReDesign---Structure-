@@ -1,0 +1,224 @@
+'use client';
+
+import { useState, useEffect, useCallback } from 'react';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Progress } from '@/components/ui/progress';
+import {
+  Play,
+  Pause,
+  SkipForward,
+  RotateCcw,
+  Volume2,
+  VolumeX,
+} from 'lucide-react';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
+import { useRouter } from 'next/navigation';
+
+const workoutPlan = [
+  { name: 'Jumping Jacks', duration: 30, type: 'warmup' },
+  { name: 'Rest', duration: 15, type: 'rest' },
+  { name: 'Push-ups', duration: 45, type: 'exercise' },
+  { name: 'Rest', duration: 15, type: 'rest' },
+  { name: 'Squats', duration: 45, type: 'exercise' },
+  { name: 'Rest', duration: 15, type: 'rest' },
+  { name: 'Plank', duration: 60, type: 'exercise' },
+  { name: 'Rest', duration: 15, type: 'rest' },
+  { name: 'High Knees', duration: 30, type: 'exercise' },
+  { name: 'Rest', duration: 15, type: 'rest' },
+  { name: 'Crunches', duration: 45, type: 'exercise' },
+  { name: 'Rest', duration: 30, type: 'cool-down' },
+  { name: 'Stretching', duration: 60, type: 'cool-down' },
+];
+
+export default function ActiveWorkoutPage() {
+  const router = useRouter();
+  const [currentExerciseIndex, setCurrentExerciseIndex] = useState(0);
+  const [timeLeft, setTimeLeft] = useState(workoutPlan[0].duration);
+  const [isPaused, setIsPaused] = useState(true);
+  const [isMuted, setIsMuted] = useState(false);
+  const [isWorkoutFinished, setIsWorkoutFinished] = useState(false);
+
+  const totalDuration = workoutPlan.reduce((acc, curr) => acc + curr.duration, 0);
+  const completedDuration = workoutPlan.slice(0, currentExerciseIndex).reduce((acc, curr) => acc + curr.duration, 0) + (workoutPlan[currentExerciseIndex].duration - timeLeft);
+
+  const playSound = useCallback((sound: 'tick' | 'end') => {
+    if (!isMuted) {
+      const audio = new Audio(
+        sound === 'tick'
+          ? 'https://actions.google.com/sounds/v1/alarms/digital_watch_alarm_long.ogg'
+          : 'https://actions.google.com/sounds/v1/impacts/crash.ogg'
+      );
+      audio.play().catch(e => console.error("Audio playback failed", e));
+    }
+  }, [isMuted]);
+
+  const goToNextExercise = useCallback(() => {
+    playSound('end');
+    if (currentExerciseIndex < workoutPlan.length - 1) {
+      const nextIndex = currentExerciseIndex + 1;
+      setCurrentExerciseIndex(nextIndex);
+      setTimeLeft(workoutPlan[nextIndex].duration);
+    } else {
+      setIsWorkoutFinished(true);
+      setIsPaused(true);
+    }
+  }, [currentExerciseIndex, playSound]);
+
+  useEffect(() => {
+    if (isPaused || isWorkoutFinished) {
+      return;
+    }
+
+    if (timeLeft <= 0) {
+      goToNextExercise();
+      return;
+    }
+
+    const timer = setInterval(() => {
+      setTimeLeft((prev) => prev - 1);
+      if (timeLeft > 1 && timeLeft <= 4) {
+        playSound('tick');
+      }
+    }, 1000);
+
+    return () => clearInterval(timer);
+  }, [timeLeft, isPaused, isWorkoutFinished, goToNextExercise, playSound]);
+
+  const handleSkip = () => {
+    goToNextExercise();
+  };
+
+  const handlePauseToggle = () => {
+    setIsPaused(!isPaused);
+  };
+
+  const handleRestart = () => {
+    setCurrentExerciseIndex(0);
+    setTimeLeft(workoutPlan[0].duration);
+    setIsWorkoutFinished(false);
+    setIsPaused(true);
+  };
+
+  const currentExercise = workoutPlan[currentExerciseIndex];
+  const nextExercise = currentExerciseIndex < workoutPlan.length - 1 ? workoutPlan[currentExerciseIndex + 1] : null;
+
+  if (isWorkoutFinished) {
+    return (
+        <div className="flex flex-col items-center justify-center h-full text-center">
+            <Card className="w-full max-w-md">
+                <CardHeader>
+                    <CardTitle className="text-2xl font-bold">Workout Complete!</CardTitle>
+                    <CardDescription>Great job finishing your session.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <p>You have successfully completed the workout.</p>
+                </CardContent>
+                <CardFooter className="flex-col space-y-2">
+                    <Button onClick={handleRestart} className="w-full">
+                        <RotateCcw className="mr-2" />
+                        Workout Again
+                    </Button>
+                    <Button variant="outline" onClick={() => router.push('/dashboard')} className="w-full">
+                        Back to Dashboard
+                    </Button>
+                </CardFooter>
+            </Card>
+        </div>
+    );
+  }
+
+  return (
+    <div className="flex justify-center items-center p-4">
+      <Card className="w-full max-w-md">
+        <CardHeader className="text-center">
+          <CardTitle className="text-3xl font-bold capitalize">{currentExercise.name.replace('-', ' ')}</CardTitle>
+          <CardDescription>
+            {currentExercise.type === 'rest' ? "Take a breath" : `Up next: ${nextExercise?.name || 'Finish'}`}
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="flex flex-col items-center justify-center space-y-6">
+          <div className="relative h-64 w-64">
+            <svg className="h-full w-full" viewBox="0 0 100 100">
+              <circle
+                className="stroke-current text-gray-200 dark:text-gray-700"
+                strokeWidth="7"
+                cx="50"
+                cy="50"
+                r="45"
+                fill="transparent"
+              ></circle>
+              <circle
+                className="stroke-current text-primary"
+                strokeWidth="7"
+                strokeLinecap="round"
+                cx="50"
+                cy="50"
+                r="45"
+                fill="transparent"
+                strokeDasharray="283"
+                strokeDashoffset={283 - (timeLeft / currentExercise.duration) * 283}
+                transform="rotate(-90 50 50)"
+              ></circle>
+            </svg>
+            <div className="absolute inset-0 flex items-center justify-center">
+              <span className="text-5xl font-bold">{timeLeft}</span>
+            </div>
+          </div>
+          <div className="w-full space-y-2">
+            <Progress value={(completedDuration / totalDuration) * 100} />
+            <div className="flex justify-between text-sm text-muted-foreground">
+                <span>{new Date(completedDuration * 1000).toISOString().substr(14, 5)}</span>
+                <span>{new Date(totalDuration * 1000).toISOString().substr(14, 5)}</span>
+            </div>
+          </div>
+        </CardContent>
+        <CardFooter className="flex justify-center gap-4">
+          <Button variant="outline" size="icon" onClick={() => setIsMuted(!isMuted)}>
+            {isMuted ? <VolumeX /> : <Volume2 />}
+          </Button>
+          <Button size="lg" onClick={handlePauseToggle}>
+            {isPaused ? <Play className="mr-2" /> : <Pause className="mr-2" />}
+            {isPaused ? 'Resume' : 'Pause'}
+          </Button>
+          <AlertDialog>
+            <AlertDialogTrigger asChild>
+                <Button variant="outline" size="icon" disabled={!nextExercise}>
+                    <SkipForward />
+                </Button>
+            </AlertDialogTrigger>
+            <AlertDialogContent>
+                <AlertDialogHeader>
+                    <AlertDialogTitle>Are you sure you want to skip?</AlertDialogTitle>
+                    <AlertDialogDescription>
+                        This will end the current exercise and move to the next one.
+                    </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                    <AlertDialogCancel>Cancel</AlertDialogCancel>
+                    <AlertDialogAction onClick={handleSkip}>Skip</AlertDialogAction>
+                </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
+        </CardFooter>
+      </Card>
+    </div>
+  );
+}
