@@ -239,6 +239,12 @@ function ActiveWorkoutComponent() {
       saveWorkout();
     }
   }, [currentExerciseIndex, playSound, workoutPlan, saveWorkout]);
+  
+  useEffect(() => {
+    if (repCount === 12) {
+      goToNextExercise();
+    }
+  }, [repCount, goToNextExercise]);
 
   useEffect(() => {
     if (isPaused || isWorkoutFinished) {
