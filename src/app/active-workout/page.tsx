@@ -69,7 +69,7 @@ function ActiveWorkoutComponent() {
   const [hasCameraPermission, setHasCameraPermission] = useState(true);
 
   const [repCount, setRepCount] = useState(0);
-  const repStateRef = useRef<'up' | 'down' | null>(null);
+  const repStateRef = useRef<'up' | 'down'>('down');
 
   const [predictions, setPredictions] = useState<Prediction[]>([]);
 
@@ -107,11 +107,11 @@ function ActiveWorkoutComponent() {
         const isUp = upPrediction && upPrediction.probability > 0.9;
         const isDown = downPrediction && downPrediction.probability > 0.9;
         
-        if (isUp && repStateRef.current === 'down') {
+        if (isDown && repStateRef.current === 'down') {
           repStateRef.current = 'up';
-        } else if (isDown && repStateRef.current === 'up') {
-          repStateRef.current = 'down';
+        } else if (isUp && repStateRef.current === 'up') {
           setRepCount(prev => prev + 1);
+          repStateRef.current = 'down';
         }
       }
     }
