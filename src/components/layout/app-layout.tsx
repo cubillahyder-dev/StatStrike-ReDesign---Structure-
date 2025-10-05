@@ -8,10 +8,18 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useWorkoutReminder } from '@/hooks/use-workout-reminder';
 import { SidebarMenu, SidebarMenuItem, SidebarMenuButton } from '@/components/ui/sidebar';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   useWorkoutReminder();
+  const pathname = usePathname();
+
+  // Do not render the sidebar on the login or signup pages
+  if (pathname === '/login' || pathname === '/signup') {
+    return <main>{children}</main>;
+  }
+
   return (
     <SidebarProvider>
       <Sidebar variant="inset" collapsible="icon">
