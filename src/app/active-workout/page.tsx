@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect, useCallback, Suspense, useRef } from 'react';
@@ -230,7 +231,7 @@ function ActiveWorkoutComponent() {
       <Card className="w-full max-w-md">
          <CardContent className="p-4">
           <div className="relative mb-4">
-            <video ref={videoRef} className="w-full aspect-video rounded-md bg-muted" autoPlay muted playsInline />
+            <video ref={videoRef} className="w-full aspect-video rounded-md bg-muted -scale-x-100" autoPlay muted playsInline />
             {!hasCameraPermission && (
               <div className="absolute inset-0 flex items-center justify-center rounded-md bg-black/50">
                 <Alert variant="destructive" className="w-auto">
@@ -328,5 +329,3 @@ export default function ActiveWorkoutPage() {
     </Suspense>
   )
 }
-
-    
