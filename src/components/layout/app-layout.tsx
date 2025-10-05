@@ -5,8 +5,11 @@ import { UserNav } from './user-nav';
 import { Button } from '@/components/ui/button';
 import { LogOut } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { useWorkoutReminder } from '@/hooks/use-workout-reminder';
+
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
+  useWorkoutReminder();
   return (
     <SidebarProvider>
       <Sidebar variant="inset" collapsible="icon">
