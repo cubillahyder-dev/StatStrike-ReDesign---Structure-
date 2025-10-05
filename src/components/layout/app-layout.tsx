@@ -22,10 +22,10 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                   <h1 className="text-xl font-bold text-red-500">StatStrike</h1>
                   <p className="text-sm text-muted-foreground">Training Tracker</p>
                 </div>
-                <SidebarTrigger asChild>
-                    <Button variant="ghost" size="icon">
-                        <X className="h-5 w-5" />
-                    </Button>
+                <SidebarTrigger>
+                  <Button variant="ghost" size="icon" asChild>
+                    <X className="h-5 w-5" />
+                  </Button>
                 </SidebarTrigger>
               </div>
           </SidebarHeader>
