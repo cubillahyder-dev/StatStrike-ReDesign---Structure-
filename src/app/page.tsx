@@ -2,11 +2,18 @@
 
 import { redirect } from 'next/navigation';
 import { useEffect } from 'react';
+import { useAuth } from '@/context/authentication-context';
 
 export default function Home() {
+  const { isAuthenticated } = useAuth();
+
   useEffect(() => {
-    redirect('/dashboard');
-  }, []);
+    if (isAuthenticated) {
+      redirect('/dashboard');
+    } else {
+      redirect('/login');
+    }
+  }, [isAuthenticated]);
 
   return null;
 }

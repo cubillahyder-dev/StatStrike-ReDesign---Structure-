@@ -3,10 +3,15 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import AppLayout from '@/components/layout/app-layout';
 import { AuthenticationProvider } from '@/context/authentication-context';
+import { useAuth } from '@/context/authentication-context';
 
 export const metadata: Metadata = {
   title: 'StatStrike',
   description: 'Log workouts, follow programs, and get personalized recommendations.',
+};
+
+const UnauthenticatedLayout = ({ children }: { children: React.ReactNode }) => {
+  return <>{children}</>;
 };
 
 export default function RootLayout({
@@ -23,12 +28,23 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased">
         <AuthenticationProvider>
-          <AppLayout>
+          <MainContent>
             {children}
-          </AppLayout>
+          </MainContent>
         </AuthenticationProvider>
         <Toaster />
       </body>
     </html>
   );
+}
+
+
+function MainContent({ children }: { children: React.ReactNode }) {
+  const { isAuthenticated } = useAuth();
+  
+  if (!isAuthenticated) {
+    return <UnauthenticatedLayout>{children}</UnauthenticatedLayout>
+  }
+  
+  return <AppLayout>{children}</AppLayout>
 }
