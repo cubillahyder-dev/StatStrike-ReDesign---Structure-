@@ -1,0 +1,142 @@
+import type { Metadata } from 'next';
+import Image from 'next/image';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import { Separator } from '@/components/ui/separator';
+import { Activity, Edit, Flame, Timer, Trophy } from 'lucide-react';
+import { ProfileForm } from '@/components/profile/profile-form';
+import { Badge } from '@/components/ui/badge';
+
+export const metadata: Metadata = {
+  title: 'Profile | StatStrike',
+  description: 'View and manage your profile.',
+};
+
+const recentWorkouts = [
+    { exercise: 'Heavy Bag', duration: '30 min', intensity: 'High', date: 'Today' },
+    { exercise: 'Pad Work', duration: '45 min', intensity: 'Medium', date: 'Yesterday' },
+    { exercise: 'Shadowboxing', duration: '20 min', intensity: 'Low', date: '2 days ago' },
+];
+
+const intensityVariant = {
+    High: 'destructive',
+    Medium: 'secondary',
+    Low: 'outline',
+} as const;
+
+
+export default function ProfilePage() {
+  return (
+    <div className="space-y-8">
+      {/* Profile Header */}
+      <div className="flex flex-col items-center gap-4 sm:flex-row">
+        <Avatar className="h-24 w-24 border-4 border-primary">
+          <AvatarImage src="https://picsum.photos/seed/user-avatar/100/100" />
+          <AvatarFallback>JD</AvatarFallback>
+        </Avatar>
+        <div className="text-center sm:text-left">
+          <h1 className="text-3xl font-bold">ur.hades_</h1>
+          <p className="text-muted-foreground">Jane Doe</p>
+          <p className="text-sm text-muted-foreground">
+            Pushing limits and breaking sweat.
+          </p>
+        </div>
+        <Button variant="outline" size="icon" className="ml-auto hidden sm:flex">
+          <Edit className="h-4 w-4" />
+        </Button>
+      </div>
+
+      <Separator />
+
+      {/* Stats Grid */}
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">Total Workouts</CardTitle>
+            <Activity className="h-4 w-4 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">128</div>
+            <p className="text-xs text-muted-foreground">+5 from last month</p>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">Total Time</CardTitle>
+            <Timer className="h-4 w-4 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">96h 30m</div>
+            <p className="text-xs text-muted-foreground">+12h from last month</p>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">Calories Burned</CardTitle>
+            <Flame className="h-4 w-4 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">25,430</div>
+            <p className="text-xs text-muted-foreground">+2,100 from last month</p>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">Achievements</CardTitle>
+            <Trophy className="h-4 w-4 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">15</div>
+            <p className="text-xs text-muted-foreground">2 new this month</p>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Profile Details and Recent Activity */}
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
+        <div className="lg:col-span-2">
+            <Card>
+                <CardHeader>
+                    <CardTitle>Profile Details</CardTitle>
+                    <CardDescription>Manage your personal information and preferences.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <ProfileForm />
+                </CardContent>
+            </Card>
+        </div>
+        <div>
+           <Card>
+                <CardHeader>
+                    <CardTitle>Recent Activity</CardTitle>
+                    <CardDescription>Your latest training sessions</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                {recentWorkouts.map((workout) => (
+                    <div key={workout.exercise} className="flex items-center justify-between">
+                        <div>
+                        <p className="font-semibold">{workout.exercise}</p>
+                        <p className="text-sm text-muted-foreground">{workout.date}</p>
+                        </div>
+                        <div className="text-right">
+                        <p className="text-sm font-medium">{workout.duration}</p>
+                        <Badge variant={intensityVariant[workout.intensity as keyof typeof intensityVariant]} className="mt-1">
+                            {workout.intensity}
+                        </Badge>
+                        </div>
+                    </div>
+                    ))}
+                </CardContent>
+            </Card>
+        </div>
+      </div>
+    </div>
+  );
+}
