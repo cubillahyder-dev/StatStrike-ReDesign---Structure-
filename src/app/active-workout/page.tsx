@@ -39,8 +39,8 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import * as tmImage from '@teachablemachine/image';
 import * as tf from '@tensorflow/tfjs';
 
-// URL to your Teachable Machine model
-const URL = "https://teachablemachine.withgoogle.com/models/[...]";
+// URL to your Teachable Machine model - REPLACE WITH YOUR MODEL'S SHAREABLE LINK
+const URL = "https://teachablemachine.withgoogle.com/models/YOUR_MODEL_ID/";
 
 
 const defaultWorkoutPlan = [
