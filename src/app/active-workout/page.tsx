@@ -144,7 +144,7 @@ function ActiveWorkoutComponent() {
         const flip = true;
         // Use the stream from getCameraPermission
         webcamRef.current = new tmImage.Webcam(200, 200, flip);
-        await webcamRef.current.setup(stream); // Pass stream here
+        await webcamRef.current.setup({ deviceId: stream.getVideoTracks()[0].getSettings().deviceId }); // Pass deviceId
         await webcamRef.current.play();
         
         // Use the same video element for both display and prediction
@@ -546,3 +546,5 @@ export default function ActiveWorkoutPage() {
     </Suspense>
   )
 }
+
+    
