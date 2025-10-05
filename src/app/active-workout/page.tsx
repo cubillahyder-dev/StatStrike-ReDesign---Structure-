@@ -40,7 +40,7 @@ import * as tmImage from '@teachablemachine/image';
 import * as tf from '@tensorflow/tfjs';
 
 // URL to your Teachable Machine model
-const URL = "https://teachablemachine.withgoogle.com/models/your-model-id/"; // Replace with your model URL
+const URL = "https://teachablemachine.withgoogle.com/models/[...]";
 
 
 const defaultWorkoutPlan = [
