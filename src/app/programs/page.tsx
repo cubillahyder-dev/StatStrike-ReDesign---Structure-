@@ -1,3 +1,5 @@
+'use client';
+
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -11,11 +13,14 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { useToast } from '@/hooks/use-toast';
 
+/*
 export const metadata: Metadata = {
   title: 'Workout Programs | StatStrike',
   description: 'Browse and follow pre-designed workout programs.',
 };
+*/
 
 const programs = [
   {
@@ -39,6 +44,15 @@ const programs = [
 ];
 
 export default function ProgramsPage() {
+  const { toast } = useToast();
+
+  const handleStartProgram = (programTitle: string) => {
+    toast({
+      title: 'Program Started!',
+      description: `You have started the "${programTitle}" program.`,
+    });
+  };
+
   return (
     <div className="space-y-6">
       <div className="space-y-2">
@@ -69,7 +83,12 @@ export default function ProgramsPage() {
               <CardDescription className="pt-2">{program.description}</CardDescription>
             </CardHeader>
             <CardFooter className="mt-auto">
-              <Button className="w-full">Start Program</Button>
+              <Button
+                className="w-full"
+                onClick={() => handleStartProgram(program.title)}
+              >
+                Start Program
+              </Button>
             </CardFooter>
           </Card>
         ))}
