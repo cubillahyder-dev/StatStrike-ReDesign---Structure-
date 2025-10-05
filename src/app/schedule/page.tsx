@@ -9,8 +9,16 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Calendar, Clock, Trash2 } from 'lucide-react';
+import { Calendar, Clock, Trash2, History } from 'lucide-react';
 import { format } from 'date-fns';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
 
 type ScheduledWorkout = {
   id: string;
@@ -18,18 +26,31 @@ type ScheduledWorkout = {
   date: string; // ISO string
 };
 
+type Workout = {
+  exercise: string;
+  duration: string;
+  intensity: string;
+  date: string;
+};
+
+
 export default function SchedulePage() {
   const [scheduledWorkouts, setScheduledWorkouts] = useState<ScheduledWorkout[]>([]);
+  const [workoutHistory, setWorkoutHistory] = useState<Workout[]>([]);
 
   useEffect(() => {
-    const storedWorkouts = localStorage.getItem('scheduledWorkouts');
-    if (storedWorkouts) {
-      const parsedWorkouts: ScheduledWorkout[] = JSON.parse(storedWorkouts);
-      // Sort workouts by date
+    const storedScheduledWorkouts = localStorage.getItem('scheduledWorkouts');
+    if (storedScheduledWorkouts) {
+      const parsedWorkouts: ScheduledWorkout[] = JSON.parse(storedScheduledWorkouts);
       const sortedWorkouts = parsedWorkouts.sort(
         (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()
       );
       setScheduledWorkouts(sortedWorkouts);
+    }
+
+    const storedWorkoutHistory = localStorage.getItem('workoutHistory');
+    if (storedWorkoutHistory) {
+        setWorkoutHistory(JSON.parse(storedWorkoutHistory));
     }
   }, []);
 
@@ -40,8 +61,8 @@ export default function SchedulePage() {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="space-y-2">
+    <div className="space-y-8">
+      <div>
         <h1 className="text-3xl font-bold tracking-tight">Your Schedule</h1>
         <p className="text-muted-foreground">
           A list of your upcoming workout sessions.
@@ -89,6 +110,51 @@ export default function SchedulePage() {
           </CardHeader>
         </Card>
       )}
+
+      <div className="space-y-4">
+        <div className="flex items-center gap-2">
+            <History className="h-6 w-6 text-muted-foreground" />
+            <h2 className="text-2xl font-bold tracking-tight">Workout History</h2>
+        </div>
+         <Card>
+            <CardHeader>
+              <CardTitle>Workout History</CardTitle>
+              <CardDescription>
+                A log of your previously completed workouts.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Exercise</TableHead>
+                    <TableHead>Duration</TableHead>
+                    <TableHead>Intensity</TableHead>
+                    <TableHead className="text-right">Date</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {workoutHistory.length > 0 ? (
+                    workoutHistory.map((workout, index) => (
+                        <TableRow key={index}>
+                        <TableCell className="font-medium">{workout.exercise}</TableCell>
+                        <TableCell>{workout.duration}</TableCell>
+                        <TableCell>{workout.intensity}</TableCell>
+                        <TableCell className="text-right">{workout.date}</TableCell>
+                        </TableRow>
+                    ))
+                  ) : (
+                    <TableRow>
+                        <TableCell colSpan={4} className="h-24 text-center">
+                            No workout history found.
+                        </TableCell>
+                    </TableRow>
+                  )}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+      </div>
     </div>
   );
 }
