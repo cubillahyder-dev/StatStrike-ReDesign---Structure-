@@ -41,8 +41,8 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 import * as tmImage from '@teachablemachine/image';
 import * as tf from '@tensorflow/tfjs';
+import { Label } from '@/components/ui/label';
 
-// URL to your Teachable Machine model - REPLACE WITH YOUR MODEL'S SHAREABLE LINK
 const URL = "https://teachablemachine.withgoogle.com/models/W4mKdL_MT/";
 
 
@@ -55,6 +55,11 @@ const defaultWorkoutPlan = [
   { name: 'Plank', duration: 60, type: 'exercise' },
 ];
 
+type Prediction = {
+  className: string;
+  probability: number;
+};
+
 function ActiveWorkoutComponent() {
   const router = useRouter();
   const { toast } = useToast();
@@ -65,6 +70,8 @@ function ActiveWorkoutComponent() {
 
   const [repCount, setRepCount] = useState(0);
   const repStateRef = useRef<'up' | 'down' | null>(null);
+
+  const [predictions, setPredictions] = useState<Prediction[]>([]);
 
   const modelRef = useRef<tmImage.CustomMobileNet | null>(null);
   const webcamRef = useRef<tmImage.Webcam | null>(null);
@@ -93,6 +100,7 @@ function ActiveWorkoutComponent() {
       const { canvas } = webcamRef.current;
       if(canvas){
         const prediction = await modelRef.current.predict(canvas);
+        setPredictions(prediction);
         const upPrediction = prediction.find(p => p.className === 'Thumbs Up');
         const downPrediction = prediction.find(p => p.className === 'Thumbs Down');
 
@@ -125,6 +133,14 @@ function ActiveWorkoutComponent() {
       try {
         await tf.ready(); // Ensure TensorFlow.js is ready
         modelRef.current = await tmImage.load(modelURL, metadataURL);
+        
+        const maxPredictions = modelRef.current.getTotalClasses();
+        setPredictions(Array.from({ length: maxPredictions }, (_, i) => ({
+            className: modelRef.current.getClassLabels()[i],
+            probability: 0
+        })));
+
+
         const flip = true;
         // Use the stream from getCameraPermission
         webcamRef.current = new tmImage.Webcam(200, 200, flip);
@@ -431,6 +447,19 @@ function ActiveWorkoutComponent() {
               </div>
             )}
           </div>
+          {!isSparring && predictions.length > 0 && (
+            <div className="space-y-2">
+                {predictions.map((prediction) => (
+                    <div key={prediction.className} className="space-y-1">
+                        <div className="flex justify-between text-sm">
+                            <Label>{prediction.className}</Label>
+                            <span className="text-muted-foreground">{(prediction.probability * 100).toFixed(0)}%</span>
+                        </div>
+                        <Progress value={prediction.probability * 100} />
+                    </div>
+                ))}
+            </div>
+           )}
         </CardContent>
         <CardHeader className="text-center pt-0">
            {program && (
