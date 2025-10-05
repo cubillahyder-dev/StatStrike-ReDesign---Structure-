@@ -1,3 +1,4 @@
+
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -43,8 +44,9 @@ export default function LoginPage() {
               />
             </div>
             <div className="grid gap-2">
-              <div className="flex items-center">
                 <Label htmlFor="password">Password</Label>
+              <Input id="password" type="password" required />
+              <div className="flex items-center">
                 <Link
                   href="/forgot-password"
                   className="ml-auto inline-block text-sm underline"
@@ -52,7 +54,6 @@ export default function LoginPage() {
                   Forgot your password?
                 </Link>
               </div>
-              <Input id="password" type="password" required />
             </div>
             <Button asChild className="w-full">
               <Link href="/dashboard">Login</Link>
