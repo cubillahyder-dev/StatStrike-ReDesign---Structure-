@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, Suspense } from 'react';
 import {
   Card,
   CardContent,
@@ -30,9 +30,10 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { workoutPlans } from '@/lib/workout-data';
 
-const workoutPlan = [
+const defaultWorkoutPlan = [
   { name: 'Jumping Jacks', duration: 30, type: 'warmup' },
   { name: 'Rest', duration: 15, type: 'rest' },
   { name: 'Push-ups', duration: 45, type: 'exercise' },
@@ -40,16 +41,15 @@ const workoutPlan = [
   { name: 'Squats', duration: 45, type: 'exercise' },
   { name: 'Rest', duration: 15, type: 'rest' },
   { name: 'Plank', duration: 60, type: 'exercise' },
-  { name: 'Rest', duration: 15, type: 'rest' },
-  { name: 'High Knees', duration: 30, type: 'exercise' },
-  { name: 'Rest', duration: 15, type: 'rest' },
-  { name: 'Crunches', duration: 45, type: 'exercise' },
-  { name: 'Rest', duration: 30, type: 'cool-down' },
-  { name: 'Stretching', duration: 60, type: 'cool-down' },
 ];
 
-export default function ActiveWorkoutPage() {
+function ActiveWorkoutComponent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const programId = searchParams.get('program');
+
+  const workoutPlan = workoutPlans[programId as keyof typeof workoutPlans] || defaultWorkoutPlan;
+
   const [currentExerciseIndex, setCurrentExerciseIndex] = useState(0);
   const [timeLeft, setTimeLeft] = useState(workoutPlan[0].duration);
   const [isPaused, setIsPaused] = useState(true);
@@ -80,7 +80,7 @@ export default function ActiveWorkoutPage() {
       setIsWorkoutFinished(true);
       setIsPaused(true);
     }
-  }, [currentExerciseIndex, playSound]);
+  }, [currentExerciseIndex, playSound, workoutPlan]);
 
   useEffect(() => {
     if (isPaused || isWorkoutFinished) {
@@ -221,4 +221,12 @@ export default function ActiveWorkoutPage() {
       </Card>
     </div>
   );
+}
+
+export default function ActiveWorkoutPage() {
+  return (
+    <Suspense fallback={<div>Loading workout...</div>}>
+      <ActiveWorkoutComponent />
+    </Suspense>
+  )
 }
