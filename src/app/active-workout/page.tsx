@@ -19,6 +19,7 @@ import {
   RotateCcw,
   Volume2,
   VolumeX,
+  Repeat,
 } from 'lucide-react';
 import {
   AlertDialog,
@@ -61,7 +62,9 @@ function ActiveWorkoutComponent() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [hasCameraPermission, setHasCameraPermission] = useState(true);
 
-  const [predictions, setPredictions] = useState<any[]>([]);
+  const [repCount, setRepCount] = useState(0);
+  const repStateRef = useRef<'up' | 'down' | null>(null);
+
   const modelRef = useRef<tmImage.CustomMobileNet | null>(null);
   const webcamRef = useRef<tmImage.Webcam | null>(null);
   const requestRef = useRef<number>();
@@ -83,7 +86,18 @@ function ActiveWorkoutComponent() {
       const { canvas } = webcamRef.current;
       if(canvas){
         const prediction = await modelRef.current.predict(canvas);
-        setPredictions(prediction);
+        const upPrediction = prediction.find(p => p.className === 'Up');
+        const downPrediction = prediction.find(p => p.className === 'Down');
+
+        const isUp = upPrediction && upPrediction.probability > 0.9;
+        const isDown = downPrediction && downPrediction.probability > 0.9;
+        
+        if (isUp && repStateRef.current === 'down') {
+          repStateRef.current = 'up';
+          setRepCount(prev => prev + 1);
+        } else if (isDown && repStateRef.current !== 'down') {
+          repStateRef.current = 'down';
+        }
       }
     }
     requestRef.current = requestAnimationFrame(predict);
@@ -114,6 +128,7 @@ function ActiveWorkoutComponent() {
           videoRef.current.srcObject = webcamRef.current.webcam.srcObject;
         }
 
+        repStateRef.current = 'down'; // Initialize state
         requestRef.current = requestAnimationFrame(loop);
       } catch (error) {
         console.error("Error initializing Teachable Machine:", error);
@@ -216,6 +231,8 @@ function ActiveWorkoutComponent() {
       const nextIndex = currentExerciseIndex + 1;
       setCurrentExerciseIndex(nextIndex);
       setTimeLeft(workoutPlan[nextIndex].duration);
+      setRepCount(0); // Reset reps for next exercise
+      repStateRef.current = 'down'; // Reset rep state
     } else {
       setIsWorkoutFinished(true);
       setIsPaused(true);
@@ -265,6 +282,8 @@ function ActiveWorkoutComponent() {
     setTimeLeft(workoutPlan[0].duration);
     setIsWorkoutFinished(false);
     setIsPaused(true);
+    setRepCount(0);
+    repStateRef.current = 'down';
   };
 
   const currentExercise = workoutPlan[currentExerciseIndex];
@@ -299,7 +318,11 @@ function ActiveWorkoutComponent() {
     <div className="flex justify-center items-center p-4">
       <Card className="w-full max-w-md">
          <CardContent className="p-4">
-          <div className="relative mb-4">
+           <div className="relative mb-4">
+             <div className="absolute top-2 left-2 z-10 flex items-center gap-2 rounded-full bg-black/50 px-3 py-1.5 text-white">
+                <Repeat className="h-5 w-5" />
+                <span className="text-lg font-bold">{repCount}</span>
+            </div>
             <video ref={videoRef} className="w-full aspect-video rounded-md bg-muted -scale-x-100" autoPlay muted playsInline />
             {!hasCameraPermission && (
               <div className="absolute inset-0 flex items-center justify-center rounded-md bg-black/50">
@@ -312,13 +335,6 @@ function ActiveWorkoutComponent() {
               </div>
             )}
           </div>
-          <div id="label-container" className="space-y-1 text-center">
-            {predictions.map((p, i) => (
-                <div key={i} className="text-sm">
-                    {p.className}: {p.probability.toFixed(2)}
-                </div>
-            ))}
-           </div>
         </CardContent>
         <CardHeader className="text-center pt-0">
            {program && (
@@ -405,3 +421,5 @@ export default function ActiveWorkoutPage() {
     </Suspense>
   )
 }
+
+    
