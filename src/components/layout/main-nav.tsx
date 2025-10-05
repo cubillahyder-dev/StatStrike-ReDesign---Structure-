@@ -33,11 +33,11 @@ import { Badge } from '../ui/badge';
 const mainMenuItems = [
   { href: '/dashboard', label: 'Dashboard', icon: Home },
   { href: '/profile', label: 'Profile', icon: User },
-  { href: '/workouts', label: 'Workout', icon: Activity, badge: 'Live' },
+  { href: '/workouts', label: 'Workout Log', icon: Activity },
 ];
 
 const trainingMenuItems = [
-  { href: '/workouts', label: 'Schedule', icon: Calendar },
+  { href: '/schedule', label: 'Schedule', icon: Calendar },
   { href: '/achievements', label: 'Achievements', icon: Trophy },
   { href: '/goals', label: 'Goals', icon: Target },
 ]

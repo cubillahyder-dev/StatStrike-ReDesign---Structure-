@@ -55,7 +55,7 @@ type Workout = {
 type ScheduledWorkout = {
   id: string;
   exercise: string;
-  date: Date;
+  date: string;
 }
 
 export default function WorkoutsPage() {
@@ -104,7 +104,7 @@ export default function WorkoutsPage() {
       const newScheduledWorkout: ScheduledWorkout = {
         id: `workout-${Date.now()}`,
         exercise,
-        date: scheduledDateTime,
+        date: scheduledDateTime.toISOString(),
       };
       
       const existingScheduled = JSON.parse(localStorage.getItem('scheduledWorkouts') || '[]');
