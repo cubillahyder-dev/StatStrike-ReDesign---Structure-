@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -31,6 +32,7 @@ const mainMenuItems = [
   { href: '/programs', label: 'Programs', icon: LayoutGrid },
   { href: '/community', label: 'Community', icon: Users },
   { href: '/workouts', label: 'Workouts', icon: Dumbbell },
+  { href: '/subscriptions', label: 'Subscription', icon: Shield },
 ];
 
 const mobileMenuItems = [
