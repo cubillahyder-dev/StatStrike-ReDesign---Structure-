@@ -20,7 +20,7 @@ export function UserNav() {
         <AvatarFallback>JD</AvatarFallback>
       </Avatar>
        <div className="flex flex-col">
-        <span className="text-sm font-medium">ur.hades_</span>
+        <span className="text-sm font-medium">John Doe</span>
         <span className="text-xs text-muted-foreground">Pro Member</span>
       </div>
     </div>

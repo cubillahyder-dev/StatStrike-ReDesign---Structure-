@@ -1,11 +1,13 @@
 'use client';
-import { SidebarProvider, Sidebar, SidebarInset, SidebarTrigger, SidebarFooter } from '@/components/ui/sidebar';
+import { SidebarProvider, Sidebar, SidebarInset, SidebarTrigger, SidebarFooter, SidebarHeader, SidebarSeparator } from '@/components/ui/sidebar';
 import { MainNav } from './main-nav';
 import { UserNav } from './user-nav';
 import { Button } from '@/components/ui/button';
-import { LogOut } from 'lucide-react';
+import { LogOut, PanelLeft, Settings, X } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useWorkoutReminder } from '@/hooks/use-workout-reminder';
+import { SidebarMenu, SidebarMenuItem, SidebarMenuButton } from '@/components/ui/sidebar';
+import Link from 'next/link';
 
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
@@ -14,32 +16,58 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     <SidebarProvider>
       <Sidebar variant="inset" collapsible="icon">
         <div className="flex h-full flex-col">
-          <div className="flex h-16 flex-col justify-center p-4">
-            <h1 className="text-xl font-bold">StatStrike</h1>
-            <p className="text-sm text-muted-foreground">Training Tracker</p>
-          </div>
+          <SidebarHeader className="border-b border-sidebar-border p-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h1 className="text-xl font-bold text-red-500">StatStrike</h1>
+                  <p className="text-sm text-muted-foreground">Training Tracker</p>
+                </div>
+                <SidebarTrigger asChild>
+                    <Button variant="ghost" size="icon">
+                        <X className="h-5 w-5" />
+                    </Button>
+                </SidebarTrigger>
+              </div>
+          </SidebarHeader>
+
           <MainNav />
+          
            <SidebarFooter className="mt-auto flex flex-col gap-2 p-2">
-             <div className="flex items-center gap-2 rounded-md p-2 text-sm font-medium">
-                <Avatar className="h-9 w-9 border-2 border-primary">
-                    <AvatarImage src="https://picsum.photos/seed/user-avatar/40/40" alt="@ur.hades_" />
-                    <AvatarFallback>JD</AvatarFallback>
-                </Avatar>
+            <SidebarMenu>
+                <SidebarMenuItem>
+                    <Link href="/subscriptions" passHref>
+                        <SidebarMenuButton as="a" className="w-full justify-start">
+                            <Settings className="mr-2 h-5 w-5" />
+                            <span>Settings</span>
+                        </SidebarMenuButton>
+                    </Link>
+                </SidebarMenuItem>
+            </SidebarMenu>
+            <SidebarSeparator />
+             <div className="flex items-center gap-3 rounded-md p-2 text-sm font-medium">
+                <div className="relative">
+                  <Avatar className="h-10 w-10 border-2 border-primary">
+                      <AvatarImage src="https://picsum.photos/seed/user-avatar/40/40" alt="John Doe" />
+                      <AvatarFallback>JD</AvatarFallback>
+                  </Avatar>
+                  <span className="absolute bottom-0 right-0 block h-2.5 w-2.5 rounded-full bg-yellow-400 ring-2 ring-sidebar" />
+                </div>
                 <div className="flex flex-col overflow-hidden">
-                    <span className="truncate text-sm font-medium">ur.hades_</span>
+                    <span className="truncate text-sm font-medium">John Doe</span>
                     <span className="truncate text-xs text-muted-foreground">Pro Member</span>
                 </div>
+                 <Button variant="ghost" size="icon" className="ml-auto">
+                    <LogOut className="h-5 w-5" />
+                </Button>
             </div>
-            <Button variant="ghost" className="w-full justify-start text-destructive hover:text-destructive">
-              <LogOut className="mr-2 h-4 w-4" />
-              <span>Logout</span>
-            </Button>
           </SidebarFooter>
         </div>
       </Sidebar>
       <SidebarInset>
-        <header className="sticky top-0 z-10 flex h-16 items-center justify-between border-b bg-background/80 px-4 backdrop-blur-sm sm:px-6">
-          <SidebarTrigger className="md:hidden" />
+        <header className="sticky top-0 z-10 flex h-16 items-center justify-between border-b bg-background/80 px-4 backdrop-blur-sm sm:px-6 md:hidden">
+          <SidebarTrigger>
+            <PanelLeft />
+          </SidebarTrigger>
           <div className="flex items-center gap-4 ml-auto">
             <UserNav />
           </div>

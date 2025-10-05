@@ -31,8 +31,8 @@ const intensityVariant = {
 
 export default function ProfilePage() {
   const [profileData, setProfileData] = useState<ProfileFormValues>({
-    username: 'ur.hades_',
-    fullName: 'Jane Doe',
+    username: 'John Doe',
+    fullName: 'John Doe',
     bio: 'Pushing limits and breaking sweat.',
     fitnessLevel: 'intermediate',
   });

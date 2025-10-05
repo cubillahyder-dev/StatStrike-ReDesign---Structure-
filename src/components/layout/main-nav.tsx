@@ -12,6 +12,9 @@ import {
   User,
   LayoutGrid,
   Plus,
+  Home,
+  Activity,
+  Target,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -25,15 +28,19 @@ import {
 } from '@/components/ui/sidebar';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { Button } from '../ui/button';
+import { Badge } from '../ui/badge';
 
 const mainMenuItems = [
+  { href: '/dashboard', label: 'Dashboard', icon: Home },
   { href: '/profile', label: 'Profile', icon: User },
-  { href: '/dashboard', label: 'Dashboard', icon: BarChart2 },
-  { href: '/programs', label: 'Programs', icon: LayoutGrid },
-  { href: '/community', label: 'Community', icon: Users },
-  { href: '/workouts', label: 'Workouts', icon: Dumbbell },
-  { href: '/subscriptions', label: 'Subscription', icon: Shield },
+  { href: '/workouts', label: 'Workout', icon: Activity, badge: 'Live' },
 ];
+
+const trainingMenuItems = [
+  { href: '/workouts', label: 'Schedule', icon: Calendar },
+  { href: '/achievements', label: 'Achievements', icon: Trophy },
+  { href: '/goals', label: 'Goals', icon: Target },
+]
 
 const mobileMenuItems = [
     { href: '/dashboard', label: 'Dashboard', icon: BarChart2 },
@@ -72,21 +79,46 @@ export function MainNav() {
 
   return (
     <div className="flex flex-col flex-1 overflow-auto p-2">
-      <SidebarMenu>
-        {mainMenuItems.map((item) => (
-          <SidebarMenuItem key={item.href}>
-            <Link href={item.href} className="w-full">
-              <SidebarMenuButton
-                isActive={pathname === item.href}
-                className="w-full justify-start"
-              >
-                <item.icon className="mr-2 h-5 w-5" />
-                <span>{item.label}</span>
-              </SidebarMenuButton>
-            </Link>
-          </SidebarMenuItem>
-        ))}
-      </SidebarMenu>
+      <SidebarGroup>
+        <SidebarGroupLabel>MAIN</SidebarGroupLabel>
+        <SidebarMenu>
+          {mainMenuItems.map((item) => (
+            <SidebarMenuItem key={item.href}>
+              <Link href={item.href} passHref>
+                <SidebarMenuButton
+                  isActive={pathname === item.href}
+                  className="w-full justify-start"
+                  as="a"
+                >
+                  <item.icon className="mr-2 h-5 w-5" />
+                  <span>{item.label}</span>
+                  {item.badge && <Badge variant="destructive" className="ml-auto bg-red-500/20 text-red-500 border border-red-500/50">{item.badge}</Badge>}
+                </SidebarMenuButton>
+              </Link>
+            </SidebarMenuItem>
+          ))}
+        </SidebarMenu>
+      </SidebarGroup>
+      <SidebarSeparator />
+      <SidebarGroup>
+        <SidebarGroupLabel>TRAINING</SidebarGroupLabel>
+        <SidebarMenu>
+          {trainingMenuItems.map((item) => (
+            <SidebarMenuItem key={item.href}>
+              <Link href={item.href} passHref>
+                <SidebarMenuButton
+                  isActive={pathname === item.href}
+                  className="w-full justify-start"
+                  as="a"
+                >
+                  <item.icon className="mr-2 h-5 w-5" />
+                  <span>{item.label}</span>
+                </SidebarMenuButton>
+              </Link>
+            </SidebarMenuItem>
+          ))}
+        </SidebarMenu>
+      </SidebarGroup>
     </div>
   );
 }
