@@ -116,7 +116,6 @@ function ActiveWorkoutComponent() {
         }
       }
     }
-    requestRef.current = requestAnimationFrame(predict);
   };
 
   const loop = async () => {
@@ -547,6 +546,3 @@ export default function ActiveWorkoutPage() {
     </Suspense>
   )
 }
-
-    
-    
