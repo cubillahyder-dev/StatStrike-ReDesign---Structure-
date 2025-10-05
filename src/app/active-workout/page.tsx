@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useCallback, Suspense } from 'react';
+import { useState, useEffect, useCallback, Suspense, useRef } from 'react';
 import {
   Card,
   CardContent,
@@ -33,6 +33,8 @@ import {
 import { useRouter, useSearchParams } from 'next/navigation';
 import { workoutPlans, programs } from '@/lib/workout-data';
 import { useToast } from '@/hooks/use-toast';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+
 
 const defaultWorkoutPlan = [
   { name: 'Jumping Jacks', duration: 30, type: 'warmup' },
@@ -49,6 +51,8 @@ function ActiveWorkoutComponent() {
   const { toast } = useToast();
   const searchParams = useSearchParams();
   const programId = searchParams.get('program');
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [hasCameraPermission, setHasCameraPermission] = useState(true);
 
   const program = programs.find(p => p.id === programId);
   const workoutPlan = workoutPlans[programId as keyof typeof workoutPlans] || defaultWorkoutPlan;
@@ -61,6 +65,40 @@ function ActiveWorkoutComponent() {
 
   const totalDuration = workoutPlan.reduce((acc, curr) => acc + curr.duration, 0);
   const completedDuration = workoutPlan.slice(0, currentExerciseIndex).reduce((acc, curr) => acc + curr.duration, 0) + (workoutPlan[currentExerciseIndex].duration - timeLeft);
+
+  useEffect(() => {
+    const getCameraPermission = async () => {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        setHasCameraPermission(false);
+        toast({
+          variant: 'destructive',
+          title: 'Camera Not Supported',
+          description: 'Your browser does not support camera access.',
+        });
+        return;
+      }
+      
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        setHasCameraPermission(true);
+
+        if (videoRef.current) {
+          videoRef.current.srcObject = stream;
+        }
+      } catch (error) {
+        console.error('Error accessing camera:', error);
+        setHasCameraPermission(false);
+        toast({
+          variant: 'destructive',
+          title: 'Camera Access Denied',
+          description: 'Please enable camera permissions in your browser settings to use this feature.',
+        });
+      }
+    };
+
+    getCameraPermission();
+  }, [toast]);
+
 
   const playSound = useCallback((sound: 'tick' | 'end' | 'countdown') => {
     if (!isMuted) {
@@ -190,7 +228,22 @@ function ActiveWorkoutComponent() {
   return (
     <div className="flex justify-center items-center p-4">
       <Card className="w-full max-w-md">
-        <CardHeader className="text-center">
+         <CardContent className="p-4">
+          <div className="relative mb-4">
+            <video ref={videoRef} className="w-full aspect-video rounded-md bg-muted" autoPlay muted playsInline />
+            {!hasCameraPermission && (
+              <div className="absolute inset-0 flex items-center justify-center rounded-md bg-black/50">
+                <Alert variant="destructive" className="w-auto">
+                    <AlertTitle>Camera Access Required</AlertTitle>
+                    <AlertDescription>
+                        Please allow camera access to use this feature.
+                    </AlertDescription>
+                </Alert>
+              </div>
+            )}
+          </div>
+        </CardContent>
+        <CardHeader className="text-center pt-0">
            {program && (
              <CardTitle className="text-xl font-bold mb-2">{program.title}</CardTitle>
            )}
@@ -275,3 +328,5 @@ export default function ActiveWorkoutPage() {
     </Suspense>
   )
 }
+
+    
