@@ -4,7 +4,6 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import AppLayout from '@/components/layout/app-layout';
 import { AuthenticationProvider } from '@/context/authentication-context';
-import { useAuth } from '@/context/authentication-context';
 
 export default function RootLayout({
   children,
@@ -20,27 +19,10 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased">
         <AuthenticationProvider>
-          <MainContent>
-            {children}
-          </MainContent>
+          <AppLayout>{children}</AppLayout>
         </AuthenticationProvider>
         <Toaster />
       </body>
     </html>
   );
 }
-
-
-function MainContent({ children }: { children: React.ReactNode }) {
-  const { isAuthenticated } = useAuth();
-  
-  if (!isAuthenticated) {
-    return <UnauthenticatedLayout>{children}</UnauthenticatedLayout>
-  }
-  
-  return <AppLayout>{children}</AppLayout>
-}
-
-const UnauthenticatedLayout = ({ children }: { children: React.ReactNode }) => {
-  return <>{children}</>;
-};
