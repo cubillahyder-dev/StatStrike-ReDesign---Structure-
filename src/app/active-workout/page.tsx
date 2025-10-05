@@ -189,7 +189,7 @@ function ActiveWorkoutComponent() {
       let audioSrc;
       switch(sound) {
         case 'end':
-          audioSrc = 'https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg';
+          audioSrc = '/boxingbell.mp3';
           break;
         case 'countdown':
           audioSrc = 'https://actions.google.com/sounds/v1/alarms/digital_watch_alarm_long.ogg';
@@ -241,10 +241,14 @@ function ActiveWorkoutComponent() {
   }, [currentExerciseIndex, playSound, workoutPlan, saveWorkout]);
   
   useEffect(() => {
-    if (repCount === 12) {
+    const isSparring = programId === 'sparring-session';
+    const isRepBasedExercise = !isSparring && workoutPlan[currentExerciseIndex].type === 'exercise';
+
+    if (isRepBasedExercise && repCount === 3) {
       goToNextExercise();
     }
-  }, [repCount, goToNextExercise]);
+  }, [repCount, goToNextExercise, programId, workoutPlan, currentExerciseIndex]);
+
 
   useEffect(() => {
     if (isPaused || isWorkoutFinished) {
