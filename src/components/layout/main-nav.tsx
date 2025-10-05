@@ -32,6 +32,7 @@ import { Badge } from '../ui/badge';
 
 const mainMenuItems = [
   { href: '/dashboard', label: 'Dashboard', icon: Home },
+  { href: '/programs', label: 'Programs', icon: LayoutGrid },
   { href: '/profile', label: 'Profile', icon: User },
   { href: '/workouts', label: 'Workout Log', icon: Activity },
 ];
