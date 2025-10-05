@@ -19,6 +19,18 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
+import { useToast } from '@/hooks/use-toast';
 
 type ScheduledWorkout = {
   id: string;
@@ -33,15 +45,19 @@ type Workout = {
   date: string;
 };
 
-
 export default function SchedulePage() {
-  const [scheduledWorkouts, setScheduledWorkouts] = useState<ScheduledWorkout[]>([]);
+  const [scheduledWorkouts, setScheduledWorkouts] = useState<
+    ScheduledWorkout[]
+  >([]);
   const [workoutHistory, setWorkoutHistory] = useState<Workout[]>([]);
+  const { toast } = useToast();
 
   useEffect(() => {
     const storedScheduledWorkouts = localStorage.getItem('scheduledWorkouts');
     if (storedScheduledWorkouts) {
-      const parsedWorkouts: ScheduledWorkout[] = JSON.parse(storedScheduledWorkouts);
+      const parsedWorkouts: ScheduledWorkout[] = JSON.parse(
+        storedScheduledWorkouts
+      );
       const sortedWorkouts = parsedWorkouts.sort(
         (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()
       );
@@ -50,7 +66,7 @@ export default function SchedulePage() {
 
     const storedWorkoutHistory = localStorage.getItem('workoutHistory');
     if (storedWorkoutHistory) {
-        setWorkoutHistory(JSON.parse(storedWorkoutHistory));
+      setWorkoutHistory(JSON.parse(storedWorkoutHistory));
     }
   }, []);
 
@@ -58,6 +74,15 @@ export default function SchedulePage() {
     const updatedWorkouts = scheduledWorkouts.filter(w => w.id !== workoutId);
     setScheduledWorkouts(updatedWorkouts);
     localStorage.setItem('scheduledWorkouts', JSON.stringify(updatedWorkouts));
+  };
+
+  const handleClearHistory = () => {
+    setWorkoutHistory([]);
+    localStorage.removeItem('workoutHistory');
+    toast({
+      title: 'Workout History Cleared',
+      description: 'All your past workouts have been deleted.',
+    });
   };
 
   return (
@@ -105,7 +130,8 @@ export default function SchedulePage() {
           <CardHeader>
             <CardTitle>No Scheduled Workouts</CardTitle>
             <CardDescription>
-              You have no upcoming workouts. Go to the workout log to schedule one!
+              You have no upcoming workouts. Go to the workout log to schedule
+              one!
             </CardDescription>
           </CardHeader>
         </Card>
@@ -113,47 +139,77 @@ export default function SchedulePage() {
 
       <div className="space-y-4">
         <div className="flex items-center gap-2">
-            <History className="h-6 w-6 text-muted-foreground" />
-            <h2 className="text-2xl font-bold tracking-tight">Workout History</h2>
+          <History className="h-6 w-6 text-muted-foreground" />
+          <h2 className="text-2xl font-bold tracking-tight">Workout History</h2>
         </div>
-         <Card>
-            <CardHeader>
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between">
+            <div>
               <CardTitle>Workout History</CardTitle>
               <CardDescription>
                 A log of your previously completed workouts.
               </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Exercise</TableHead>
-                    <TableHead>Duration</TableHead>
-                    <TableHead>Intensity</TableHead>
-                    <TableHead className="text-right">Date</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {workoutHistory.length > 0 ? (
-                    workoutHistory.map((workout, index) => (
-                        <TableRow key={index}>
-                        <TableCell className="font-medium">{workout.exercise}</TableCell>
-                        <TableCell>{workout.duration}</TableCell>
-                        <TableCell>{workout.intensity}</TableCell>
-                        <TableCell className="text-right">{workout.date}</TableCell>
-                        </TableRow>
-                    ))
-                  ) : (
-                    <TableRow>
-                        <TableCell colSpan={4} className="h-24 text-center">
-                            No workout history found.
-                        </TableCell>
+            </div>
+            {workoutHistory.length > 0 && (
+              <AlertDialog>
+                <AlertDialogTrigger asChild>
+                  <Button variant="destructive">
+                    <Trash2 className="mr-2 h-4 w-4" /> Clear History
+                  </Button>
+                </AlertDialogTrigger>
+                <AlertDialogContent>
+                  <AlertDialogHeader>
+                    <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                    <AlertDialogDescription>
+                      This action cannot be undone. This will permanently delete
+                      your workout history.
+                    </AlertDialogDescription>
+                  </AlertDialogHeader>
+                  <AlertDialogFooter>
+                    <AlertDialogCancel>Cancel</AlertDialogCancel>
+                    <AlertDialogAction onClick={handleClearHistory}>
+                      Delete
+                    </AlertDialogAction>
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>
+            )}
+          </CardHeader>
+          <CardContent>
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Exercise</TableHead>
+                  <TableHead>Duration</TableHead>
+                  <TableHead>Intensity</TableHead>
+                  <TableHead className="text-right">Date</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {workoutHistory.length > 0 ? (
+                  workoutHistory.map((workout, index) => (
+                    <TableRow key={index}>
+                      <TableCell className="font-medium">
+                        {workout.exercise}
+                      </TableCell>
+                      <TableCell>{workout.duration}</TableCell>
+                      <TableCell>{workout.intensity}</TableCell>
+                      <TableCell className="text-right">
+                        {workout.date}
+                      </TableCell>
                     </TableRow>
-                  )}
-                </TableBody>
-              </Table>
-            </CardContent>
-          </Card>
+                  ))
+                ) : (
+                  <TableRow>
+                    <TableCell colSpan={4} className="h-24 text-center">
+                      No workout history found.
+                    </TableCell>
+                  </TableRow>
+                )}
+              </TableBody>
+            </Table>
+          </CardContent>
+        </Card>
       </div>
     </div>
   );
