@@ -30,7 +30,6 @@ const mainMenuItems = [
   { href: '/dashboard', label: 'Dashboard', icon: BarChart2 },
   { href: '/programs', label: 'Programs', icon: LayoutGrid },
   { href: '/community', label: 'Community', icon: Users },
-  { href: '/create-workout', label: 'Create Workout', icon: Plus },
   { href: '/workouts', label: 'Workouts', icon: Dumbbell },
 ];
 
