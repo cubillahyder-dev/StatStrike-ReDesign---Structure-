@@ -1,6 +1,5 @@
 'use client';
 
-import type { Metadata } from 'next';
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import {
@@ -30,11 +29,6 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-
-// export const metadata: Metadata = { // Metadata must be defined in a server component
-//   title: 'Workouts | StatStrike',
-//   description: 'Log your workout sessions and view your history.',
-// };
 
 const initialWorkoutHistory = [
   { exercise: 'Bench Press', duration: '45 min', intensity: 'High', date: '2024-07-21' },
