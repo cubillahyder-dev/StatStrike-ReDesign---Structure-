@@ -1,4 +1,7 @@
+'use client';
+
 import type { Metadata } from 'next';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -28,12 +31,12 @@ import {
 } from '@/components/ui/table';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
-export const metadata: Metadata = {
-  title: 'Workouts | StatStrike',
-  description: 'Log your workout sessions and view your history.',
-};
+// export const metadata: Metadata = { // Metadata must be defined in a server component
+//   title: 'Workouts | StatStrike',
+//   description: 'Log your workout sessions and view your history.',
+// };
 
-const workoutHistory = [
+const initialWorkoutHistory = [
   { exercise: 'Bench Press', duration: '45 min', intensity: 'High', date: '2024-07-21' },
   { exercise: 'Squat', duration: '60 min', intensity: 'High', date: '2024-07-20' },
   { exercise: 'Deadlift', duration: '30 min', intensity: 'High', date: '2024-07-19' },
@@ -41,7 +44,28 @@ const workoutHistory = [
   { exercise: 'Running', duration: '30 min', intensity: 'Medium', date: '2024-07-17' },
 ];
 
+type Workout = {
+  exercise: string;
+  duration: string;
+  intensity: string;
+  date: string;
+};
+
 export default function WorkoutsPage() {
+  const [workoutHistory, setWorkoutHistory] = useState<Workout[]>([]);
+
+  useEffect(() => {
+    // Ensure this runs only on the client
+    const storedWorkouts = localStorage.getItem('workoutHistory');
+    if (storedWorkouts) {
+      setWorkoutHistory(JSON.parse(storedWorkouts));
+    } else {
+      // If no history, you can set it to the initial static data or leave it empty
+      setWorkoutHistory(initialWorkoutHistory);
+      localStorage.setItem('workoutHistory', JSON.stringify(initialWorkoutHistory));
+    }
+  }, []);
+
   return (
     <div className="space-y-6">
       <h1 className="text-3xl font-bold tracking-tight">Workouts</h1>

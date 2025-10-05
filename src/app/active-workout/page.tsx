@@ -32,6 +32,7 @@ import {
 } from '@/components/ui/alert-dialog';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { workoutPlans, programs } from '@/lib/workout-data';
+import { useToast } from '@/hooks/use-toast';
 
 const defaultWorkoutPlan = [
   { name: 'Jumping Jacks', duration: 30, type: 'warmup' },
@@ -45,6 +46,7 @@ const defaultWorkoutPlan = [
 
 function ActiveWorkoutComponent() {
   const router = useRouter();
+  const { toast } = useToast();
   const searchParams = useSearchParams();
   const programId = searchParams.get('program');
 
@@ -71,6 +73,26 @@ function ActiveWorkoutComponent() {
     }
   }, [isMuted]);
 
+  const saveWorkout = useCallback(() => {
+    if (!program) return;
+
+    const newWorkout = {
+      exercise: program.title,
+      duration: `${Math.round(totalDuration / 60)} min`,
+      intensity: 'Medium', // This could be made dynamic later
+      date: new Date().toISOString().split('T')[0],
+    };
+
+    const existingWorkouts = JSON.parse(localStorage.getItem('workoutHistory') || '[]');
+    const updatedWorkouts = [newWorkout, ...existingWorkouts];
+    localStorage.setItem('workoutHistory', JSON.stringify(updatedWorkouts));
+    
+    toast({
+      title: "Workout Saved!",
+      description: `Your "${program.title}" session has been logged.`,
+    });
+  }, [program, totalDuration, toast]);
+
   const goToNextExercise = useCallback(() => {
     playSound('end');
     if (currentExerciseIndex < workoutPlan.length - 1) {
@@ -80,8 +102,9 @@ function ActiveWorkoutComponent() {
     } else {
       setIsWorkoutFinished(true);
       setIsPaused(true);
+      saveWorkout();
     }
-  }, [currentExerciseIndex, playSound, workoutPlan]);
+  }, [currentExerciseIndex, playSound, workoutPlan, saveWorkout]);
 
   useEffect(() => {
     if (isPaused || isWorkoutFinished) {
@@ -130,7 +153,7 @@ function ActiveWorkoutComponent() {
                     <CardDescription>Great job finishing your session.</CardDescription>
                 </CardHeader>
                 <CardContent>
-                    <p>You have successfully completed the {program?.title || 'workout'}.</p>
+                    <p>You have successfully completed the {program?.title || 'workout'}. The session has been saved to your history.</p>
                 </CardContent>
                 <CardFooter className="flex-col space-y-2">
                     <Button onClick={handleRestart} className="w-full">
