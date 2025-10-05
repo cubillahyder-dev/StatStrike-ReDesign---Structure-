@@ -41,7 +41,7 @@ import * as tmImage from '@teachablemachine/image';
 import * as tf from '@tensorflow/tfjs';
 
 // URL to your Teachable Machine model - REPLACE WITH YOUR MODEL'S SHAREABLE LINK
-const URL = "https://teachablemachine.withgoogle.com/models/sLR5WTU_S/";
+const URL = "https://teachablemachine.withgoogle.com/models/W4mKdL_MT/";
 
 
 const defaultWorkoutPlan = [
