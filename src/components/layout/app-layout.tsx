@@ -54,9 +54,11 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                     <span className="truncate text-sm font-medium">John Doe</span>
                     <span className="truncate text-xs text-muted-foreground">Pro Member</span>
                 </div>
-                 <Button variant="ghost" size="icon" className="ml-auto">
-                    <LogOut className="h-5 w-5" />
-                </Button>
+                 <Link href="/login" passHref>
+                    <Button variant="ghost" size="icon" className="ml-auto">
+                        <LogOut className="h-5 w-5" />
+                    </Button>
+                </Link>
             </div>
           </SidebarFooter>
         </div>
