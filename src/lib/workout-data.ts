@@ -39,7 +39,6 @@ export const programs = [
 
 export const workoutPlans: Record<string, Exercise[]> = {
   'foundational-strength': [
-    { name: 'Jumping Jacks', duration: 60, type: 'warmup' },
     { name: 'Rest', duration: 30, type: 'rest' },
     { name: 'Squats', duration: 45, type: 'exercise' },
     { name: 'Rest', duration: 20, type: 'rest' },
@@ -49,11 +48,10 @@ export const workoutPlans: Record<string, Exercise[]> = {
     { name: 'Rest', duration: 20, type: 'rest' },
     { name: 'Dumbbell Rows', duration: 45, type: 'exercise' },
     { name: 'Rest', duration: 20, type: 'rest' },
-    { name: 'Overhead Press', duration: 45, type: 'exercise' },
+    { name: 'Overhead Press', duration: 45, type_transform: 'exercise' },
     { name: 'Cool Down', duration: 120, type: 'cool-down' },
   ],
   'cardio-crusher': [
-    { name: 'Light Jog', duration: 120, type: 'warmup' },
     { name: 'Rest', duration: 30, type: 'rest' },
     { name: 'High Knees', duration: 45, type: 'exercise' },
     { name: 'Rest', duration: 20, type: 'rest' },
@@ -65,7 +63,6 @@ export const workoutPlans: Record<string, Exercise[]> = {
     { name: 'Cool Down Stretch', duration: 120, type: 'cool-down' },
   ],
   'mindful-mobility': [
-    { name: 'Cat-Cow Stretch', duration: 60, type: 'warmup' },
     { name: 'Rest', duration: 20, type: 'rest' },
     { name: 'Downward Dog', duration: 60, type: 'exercise' },
     { name: 'Rest', duration: 20, type: 'rest' },
@@ -77,7 +74,6 @@ export const workoutPlans: Record<string, Exercise[]> = {
     { name: 'Savasana', duration: 180, type: 'cool-down' },
   ],
   'sparring-session': [
-    { name: 'Warm-up', duration: 180, type: 'warmup' },
     { name: 'Rest', duration: 60, type: 'rest' },
     { name: 'Round 1', duration: 180, type: 'exercise' },
     { name: 'Rest', duration: 60, type: 'rest' },

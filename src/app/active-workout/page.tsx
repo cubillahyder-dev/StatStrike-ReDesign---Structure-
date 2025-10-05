@@ -45,7 +45,6 @@ const URL = "https://teachablemachine.withgoogle.com/models/W4mKdL_MT/";
 
 
 const defaultWorkoutPlan = [
-  { name: 'Jumping Jacks', duration: 30, type: 'warmup' },
   { name: 'Rest', duration: 15, type: 'rest' },
   { name: 'Push-ups', duration: 45, type: 'exercise' },
   { name: 'Rest', duration: 15, type: 'rest' },
@@ -242,7 +241,7 @@ function ActiveWorkoutComponent() {
   }, [currentExerciseIndex, playSound, workoutPlan, saveWorkout]);
   
   useEffect(() => {
-    if (repCount === 3) {
+    if (repCount === 12) {
       goToNextExercise();
     }
   }, [repCount, goToNextExercise]);
