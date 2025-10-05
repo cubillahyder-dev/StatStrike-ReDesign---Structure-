@@ -62,13 +62,22 @@ function ActiveWorkoutComponent() {
   const totalDuration = workoutPlan.reduce((acc, curr) => acc + curr.duration, 0);
   const completedDuration = workoutPlan.slice(0, currentExerciseIndex).reduce((acc, curr) => acc + curr.duration, 0) + (workoutPlan[currentExerciseIndex].duration - timeLeft);
 
-  const playSound = useCallback((sound: 'tick' | 'end') => {
+  const playSound = useCallback((sound: 'tick' | 'end' | 'countdown') => {
     if (!isMuted) {
-      const audio = new Audio(
-        sound === 'tick'
-          ? 'https://actions.google.com/sounds/v1/alarms/digital_watch_alarm_long.ogg'
-          : 'https://actions.google.com/sounds/v1/impacts/crash.ogg'
-      );
+      let audioSrc;
+      switch(sound) {
+        case 'end':
+          audioSrc = 'https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg';
+          break;
+        case 'countdown':
+          audioSrc = 'https://actions.google.com/sounds/v1/alarms/digital_watch_alarm_long.ogg';
+          break;
+        case 'tick':
+        default:
+          audioSrc = 'https://actions.google.com/sounds/v1/alarms/digital_watch_alarm_long.ogg'; // Default tick
+          break;
+      }
+      const audio = new Audio(audioSrc);
       audio.play().catch(e => console.error("Audio playback failed", e));
     }
   }, [isMuted]);
@@ -79,7 +88,7 @@ function ActiveWorkoutComponent() {
     const newWorkout = {
       exercise: program.title,
       duration: `${Math.round(totalDuration / 60)} min`,
-      intensity: 'Medium', // This could be made dynamic later
+      intensity: 'High', // Sparring is high intensity
       date: new Date().toISOString().split('T')[0],
     };
 
@@ -115,16 +124,25 @@ function ActiveWorkoutComponent() {
       goToNextExercise();
       return;
     }
+    
+    const isSparringRound = programId === 'sparring-session' && workoutPlan[currentExerciseIndex].type === 'exercise';
 
     const timer = setInterval(() => {
       setTimeLeft((prev) => prev - 1);
-      if (timeLeft > 1 && timeLeft <= 4) {
-        playSound('tick');
+      
+      if (isSparringRound) {
+        if (timeLeft > 1 && timeLeft <= 4) { // 3 beeps for last 3 seconds
+            playSound('countdown');
+        }
+      } else {
+        if (timeLeft > 1 && timeLeft <= 4) {
+            playSound('tick');
+        }
       }
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [timeLeft, isPaused, isWorkoutFinished, goToNextExercise, playSound]);
+  }, [timeLeft, isPaused, isWorkoutFinished, goToNextExercise, playSound, programId, currentExerciseIndex, workoutPlan]);
 
   const handleSkip = () => {
     goToNextExercise();

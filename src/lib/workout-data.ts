@@ -50,8 +50,7 @@ export const workoutPlans: Record<string, Exercise[]> = {
     { name: 'Dumbbell Rows', duration: 45, type: 'exercise' },
     { name: 'Rest', duration: 20, type: 'rest' },
     { name: 'Overhead Press', duration: 45, type: 'exercise' },
-    { name: 'Rest', duration: 60, type: 'cool-down' },
-    { name: 'Stretching', duration: 120, type: 'cool-down' },
+    { name: 'Cool Down', duration: 120, type: 'cool-down' },
   ],
   'cardio-crusher': [
     { name: 'Light Jog', duration: 120, type: 'warmup' },
@@ -63,7 +62,6 @@ export const workoutPlans: Record<string, Exercise[]> = {
     { name: 'Mountain Climbers', duration: 45, type: 'exercise' },
     { name: 'Rest', duration: 20, type: 'rest' },
     { name: 'Jump Rope', duration: 120, type: 'exercise' },
-    { name: 'Rest', duration: 60, type: 'cool-down' },
     { name: 'Cool Down Stretch', duration: 120, type: 'cool-down' },
   ],
   'mindful-mobility': [
@@ -76,17 +74,16 @@ export const workoutPlans: Record<string, Exercise[]> = {
     { name: 'Triangle Pose', duration: 45, type: 'exercise' },
     { name: 'Rest', duration: 20, type: 'rest' },
     { name: 'Pigeon Pose', duration: 60, type: 'exercise' },
-    { name: 'Rest', duration: 30, type: 'cool-down' },
     { name: 'Savasana', duration: 180, type: 'cool-down' },
   ],
   'sparring-session': [
-    { name: 'Shadow Boxing', duration: 180, type: 'warmup' },
+    { name: 'Warm-up', duration: 180, type: 'warmup' },
     { name: 'Rest', duration: 60, type: 'rest' },
     { name: 'Round 1', duration: 180, type: 'exercise' },
     { name: 'Rest', duration: 60, type: 'rest' },
     { name: 'Round 2', duration: 180, type: 'exercise' },
     { name: 'Rest', duration: 60, type: 'rest' },
     { name: 'Round 3', duration: 180, type: 'exercise' },
-    { name: 'Light Stretching', duration: 120, type: 'cool-down' },
+    { name: 'Cool Down', duration: 120, type: 'cool-down' },
   ],
 };
