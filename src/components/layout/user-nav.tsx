@@ -21,7 +21,7 @@ export function UserNav() {
       </Avatar>
        <div className="flex flex-col">
         <span className="text-sm font-medium">ur.hades_</span>
-        <span className="text-xs text-muted-foreground">Intermediate Level</span>
+        <span className="text-xs text-muted-foreground">Pro Member</span>
       </div>
     </div>
   );

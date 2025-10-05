@@ -1,7 +1,10 @@
 'use client';
-import { SidebarProvider, Sidebar, SidebarInset, SidebarTrigger } from '@/components/ui/sidebar';
+import { SidebarProvider, Sidebar, SidebarInset, SidebarTrigger, SidebarFooter } from '@/components/ui/sidebar';
 import { MainNav } from './main-nav';
 import { UserNav } from './user-nav';
+import { Button } from '@/components/ui/button';
+import { LogOut } from 'lucide-react';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -13,6 +16,22 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             <p className="text-sm text-muted-foreground">Training Tracker</p>
           </div>
           <MainNav />
+           <SidebarFooter className="mt-auto flex flex-col gap-2 p-2">
+             <div className="flex items-center gap-2 rounded-md p-2 text-sm font-medium">
+                <Avatar className="h-9 w-9 border-2 border-primary">
+                    <AvatarImage src="https://picsum.photos/seed/user-avatar/40/40" alt="@ur.hades_" />
+                    <AvatarFallback>JD</AvatarFallback>
+                </Avatar>
+                <div className="flex flex-col overflow-hidden">
+                    <span className="truncate text-sm font-medium">ur.hades_</span>
+                    <span className="truncate text-xs text-muted-foreground">Pro Member</span>
+                </div>
+            </div>
+            <Button variant="outline" className="w-full justify-start">
+              <LogOut className="mr-2 h-4 w-4" />
+              <span>Logout</span>
+            </Button>
+          </SidebarFooter>
         </div>
       </Sidebar>
       <SidebarInset>
