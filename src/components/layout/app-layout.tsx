@@ -23,9 +23,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                   <p className="text-sm text-muted-foreground">Training Tracker</p>
                 </div>
                 <SidebarTrigger>
-                  <Button variant="ghost" size="icon" asChild>
                     <X className="h-5 w-5" />
-                  </Button>
                 </SidebarTrigger>
               </div>
           </SidebarHeader>
@@ -35,7 +33,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
            <SidebarFooter className="mt-auto flex flex-col gap-2 p-2">
             <SidebarMenu>
                 <SidebarMenuItem>
-                    <Link href="/subscriptions" passHref>
+                    <Link href="/settings" passHref>
                         <SidebarMenuButton as="a" className="w-full justify-start">
                             <Settings className="mr-2 h-5 w-5" />
                             <span>Settings</span>
