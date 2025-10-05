@@ -244,7 +244,7 @@ function ActiveWorkoutComponent() {
     const isSparring = programId === 'sparring-session';
     const isRepBasedExercise = !isSparring && workoutPlan[currentExerciseIndex].type === 'exercise';
 
-    if (isRepBasedExercise && repCount === 3) {
+    if (repCount === 3) {
       goToNextExercise();
     }
   }, [repCount, goToNextExercise, programId, workoutPlan, currentExerciseIndex]);

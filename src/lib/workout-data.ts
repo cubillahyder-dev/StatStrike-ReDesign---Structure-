@@ -1,9 +1,10 @@
+
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 type Exercise = {
   name: string;
   duration: number;
-  type: 'warmup' | 'exercise' | 'rest' | 'cool-down';
+  type: 'exercise' | 'rest' | 'cool-down';
 };
 
 export const programs = [
@@ -48,7 +49,7 @@ export const workoutPlans: Record<string, Exercise[]> = {
     { name: 'Rest', duration: 20, type: 'rest' },
     { name: 'Dumbbell Rows', duration: 45, type: 'exercise' },
     { name: 'Rest', duration: 20, type: 'rest' },
-    { name: 'Overhead Press', duration: 45, type_transform: 'exercise' },
+    { name: 'Overhead Press', duration: 45, type: 'exercise' },
     { name: 'Cool Down', duration: 120, type: 'cool-down' },
   ],
   'cardio-crusher': [
@@ -74,7 +75,6 @@ export const workoutPlans: Record<string, Exercise[]> = {
     { name: 'Savasana', duration: 180, type: 'cool-down' },
   ],
   'sparring-session': [
-    { name: 'Rest', duration: 60, type: 'rest' },
     { name: 'Round 1', duration: 180, type: 'exercise' },
     { name: 'Rest', duration: 60, type: 'rest' },
     { name: 'Round 2', duration: 180, type: 'exercise' },
