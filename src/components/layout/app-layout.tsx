@@ -27,7 +27,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                     <span className="truncate text-xs text-muted-foreground">Pro Member</span>
                 </div>
             </div>
-            <Button variant="outline" className="w-full justify-start">
+            <Button variant="ghost" className="w-full justify-start text-destructive hover:text-destructive">
               <LogOut className="mr-2 h-4 w-4" />
               <span>Logout</span>
             </Button>
