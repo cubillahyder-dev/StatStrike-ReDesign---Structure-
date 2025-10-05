@@ -8,7 +8,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     <SidebarProvider>
       <Sidebar variant="inset" collapsible="icon">
         <div className="flex h-full flex-col">
-          <div className="flex h-16 items-center gap-2 p-4">
+          <div className="flex h-16 flex-col justify-center p-4">
             <h1 className="text-xl font-bold">StatStrike</h1>
             <p className="text-sm text-muted-foreground">Training Tracker</p>
           </div>
