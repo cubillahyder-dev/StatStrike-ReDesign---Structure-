@@ -1,3 +1,52 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "program-strength",
+      "description": "A person lifting heavy weights in a gym.",
+      "imageUrl": "https://images.unsplash.com/photo-1722925541142-5db2668ca492?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx3ZWlnaHQlMjBsaWZ0aW5nfGVufDB8fHx8MTc1OTYxMzA4NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "weight lifting"
+    },
+    {
+      "id": "program-cardio",
+      "description": "A person running on a treadmill.",
+      "imageUrl": "https://images.unsplash.com/photo-1651840403915-a69f6386b959?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxydW5uaW5nJTIwdHJlYWRtaWxsfGVufDB8fHx8MTc1OTUzOTA4M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "running treadmill"
+    },
+    {
+      "id": "program-flexibility",
+      "description": "A person doing yoga poses.",
+      "imageUrl": "https://images.unsplash.com/photo-1552196634-24a18d82ac56?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx5b2dhJTIwc3RyZXRjaHxlbnwwfHx8fDE3NTk2MzUxODB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "yoga stretch"
+    },
+    {
+      "id": "community-post-1",
+      "description": "A person flexing their bicep after a workout.",
+      "imageUrl": "https://images.unsplash.com/photo-1649888216899-047093431441?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx3b3Jrb3V0JTIwc2VsZmllfGVufDB8fHx8MTc1OTYzNTE4MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "workout selfie"
+    },
+    {
+      "id": "community-post-2",
+      "description": "A healthy meal with chicken and vegetables.",
+      "imageUrl": "https://images.unsplash.com/photo-1490818387583-1baba5e638af?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxoZWFsdGh5JTIwZm9vZHxlbnwwfHx8fDE3NTk2MDQ0MTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "healthy food"
+    },
+    {
+      "id": "community-post-3",
+      "description": "A scenic view from a morning run.",
+      "imageUrl": "https://images.unsplash.com/photo-1660296146402-ce70cb473615?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxydW5uaW5nJTIwdHJhaWx8ZW58MHx8fHwxNzU5NjM1MTc5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "running trail"
+    },
+    {
+      "id": "community-post-4",
+      "description": "A group of people in a fitness class.",
+      "imageUrl": "https://images.unsplash.com/photo-1588286840104-8957b019727f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmaXRuZXNzJTIwY2xhc3N8ZW58MHx8fHwxNzU5NTYyNjAzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fitness class"
+    },
+    {
+      "id": "user-avatar-1",
+      "description": "Avatar for a user.",
+      "imageUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NTk2MjQ1ODZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person portrait"
+    }
+  ]
 }
