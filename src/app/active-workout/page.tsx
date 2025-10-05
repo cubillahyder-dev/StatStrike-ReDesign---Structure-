@@ -31,7 +31,7 @@ import {
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { workoutPlans } from '@/lib/workout-data';
+import { workoutPlans, programs } from '@/lib/workout-data';
 
 const defaultWorkoutPlan = [
   { name: 'Jumping Jacks', duration: 30, type: 'warmup' },
@@ -48,6 +48,7 @@ function ActiveWorkoutComponent() {
   const searchParams = useSearchParams();
   const programId = searchParams.get('program');
 
+  const program = programs.find(p => p.id === programId);
   const workoutPlan = workoutPlans[programId as keyof typeof workoutPlans] || defaultWorkoutPlan;
 
   const [currentExerciseIndex, setCurrentExerciseIndex] = useState(0);
@@ -129,7 +130,7 @@ function ActiveWorkoutComponent() {
                     <CardDescription>Great job finishing your session.</CardDescription>
                 </CardHeader>
                 <CardContent>
-                    <p>You have successfully completed the workout.</p>
+                    <p>You have successfully completed the {program?.title || 'workout'}.</p>
                 </CardContent>
                 <CardFooter className="flex-col space-y-2">
                     <Button onClick={handleRestart} className="w-full">
@@ -149,6 +150,9 @@ function ActiveWorkoutComponent() {
     <div className="flex justify-center items-center p-4">
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
+           {program && (
+             <CardTitle className="text-xl font-bold mb-2">{program.title}</CardTitle>
+           )}
           <CardTitle className="text-3xl font-bold capitalize">{currentExercise.name.replace('-', ' ')}</CardTitle>
           <CardDescription>
             {currentExercise.type === 'rest' ? "Take a breath" : `Up next: ${nextExercise?.name || 'Finish'}`}
