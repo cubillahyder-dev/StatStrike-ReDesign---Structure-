@@ -69,7 +69,7 @@ function ActiveWorkoutComponent() {
   const [hasCameraPermission, setHasCameraPermission] = useState(true);
 
   const [repCount, setRepCount] = useState(0);
-  const repStateRef = useRef<'up' | 'down'>('up');
+  const repStateRef = useRef<'up' | 'down'>('down');
 
   const [predictions, setPredictions] = useState<Prediction[]>([]);
 
@@ -108,11 +108,11 @@ function ActiveWorkoutComponent() {
         const isUp = upPrediction && upPrediction.probability >= 0.8;
         const isDown = downPrediction && downPrediction.probability >= 0.8;
         
-        if (isUp && repStateRef.current === 'up') {
-          repStateRef.current = 'down';
-        } else if (isDown && repStateRef.current === 'down') {
-          setRepCount(prev => prev + 1);
-          repStateRef.current = 'up';
+        if (repStateRef.current === 'down' && isUp) {
+            repStateRef.current = 'up';
+        } else if (repStateRef.current === 'up' && isDown) {
+            setRepCount(prev => prev + 1);
+            repStateRef.current = 'down';
         }
       }
     }
@@ -153,7 +153,7 @@ function ActiveWorkoutComponent() {
           videoRef.current.srcObject = webcamRef.current.webcam.srcObject;
         }
 
-        repStateRef.current = 'up'; // Initialize state
+        repStateRef.current = 'down'; // Initialize state
         requestRef.current = requestAnimationFrame(loop);
       } catch (error) {
         console.error("Error initializing Teachable Machine:", error);
@@ -312,7 +312,7 @@ function ActiveWorkoutComponent() {
       setCurrentExerciseIndex(nextIndex);
       setTimeLeft(workoutPlan[nextIndex].duration);
       setRepCount(0); // Reset reps for next exercise
-      repStateRef.current = 'up'; // Reset rep state
+      repStateRef.current = 'down'; // Reset rep state
       setIsPaused(false); // Automatically start the next exercise timer
     } else {
       setIsWorkoutFinished(true);
@@ -375,7 +375,7 @@ function ActiveWorkoutComponent() {
     setIsWorkoutFinished(false);
     setIsPaused(true);
     setRepCount(0);
-    repStateRef.current = 'up';
+    repStateRef.current = 'down';
     recordedChunksRef.current = [];
     if (isRecording) {
       handleStopRecording();
@@ -548,4 +548,5 @@ export default function ActiveWorkoutPage() {
   )
 }
 
+    
     
