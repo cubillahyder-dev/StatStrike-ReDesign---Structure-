@@ -80,6 +80,5 @@ export const workoutPlans: Record<string, Exercise[]> = {
     { name: 'Round 2', duration: 180, type: 'exercise' },
     { name: 'Rest', duration: 60, type: 'rest' },
     { name: 'Round 3', duration: 180, type: 'exercise' },
-    { name: 'Cool Down', duration: 120, type: 'cool-down' },
   ],
 };

@@ -20,6 +20,8 @@ import {
   Volume2,
   VolumeX,
   Repeat,
+  Video,
+  VideoOff,
 } from 'lucide-react';
 import {
   AlertDialog,
@@ -68,6 +70,11 @@ function ActiveWorkoutComponent() {
   const webcamRef = useRef<tmImage.Webcam | null>(null);
   const requestRef = useRef<number>();
 
+  const isSparring = programId === 'sparring-session';
+  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+  const [isRecording, setIsRecording] = useState(false);
+  const recordedChunksRef = useRef<Blob[]>([]);
+
   const program = programs.find(p => p.id === programId);
   const workoutPlan = workoutPlans[programId as keyof typeof workoutPlans] || defaultWorkoutPlan;
 
@@ -81,6 +88,7 @@ function ActiveWorkoutComponent() {
   const completedDuration = workoutPlan.slice(0, currentExerciseIndex).reduce((acc, curr) => acc + curr.duration, 0) + (workoutPlan[currentExerciseIndex].duration - timeLeft);
   
   const predict = async () => {
+    if (isSparring) return;
     if (modelRef.current && webcamRef.current) {
       const { canvas } = webcamRef.current;
       if(canvas){
@@ -110,7 +118,7 @@ function ActiveWorkoutComponent() {
     }
   };
 
-  const initTeachableMachine = async () => {
+  const initTeachableMachine = async (stream: MediaStream) => {
       const modelURL = URL + 'model.json';
       const metadataURL = URL + 'metadata.json';
       
@@ -118,8 +126,9 @@ function ActiveWorkoutComponent() {
         await tf.ready(); // Ensure TensorFlow.js is ready
         modelRef.current = await tmImage.load(modelURL, metadataURL);
         const flip = true;
+        // Use the stream from getCameraPermission
         webcamRef.current = new tmImage.Webcam(200, 200, flip);
-        await webcamRef.current.setup();
+        await webcamRef.current.setup(stream); // Pass stream here
         await webcamRef.current.play();
         
         // Use the same video element for both display and prediction
@@ -139,6 +148,46 @@ function ActiveWorkoutComponent() {
       }
   };
 
+  const handleStartRecording = () => {
+    if (videoRef.current && videoRef.current.srcObject) {
+      const stream = videoRef.current.srcObject as MediaStream;
+      mediaRecorderRef.current = new MediaRecorder(stream);
+      mediaRecorderRef.current.ondataavailable = (event) => {
+        if (event.data.size > 0) {
+          recordedChunksRef.current.push(event.data);
+        }
+      };
+      mediaRecorderRef.current.onstart = () => setIsRecording(true);
+      mediaRecorderRef.current.onstop = () => setIsRecording(false);
+      mediaRecorderRef.current.start();
+    }
+  };
+
+  const handleStopRecording = () => {
+    if (mediaRecorderRef.current && isRecording) {
+      mediaRecorderRef.current.stop();
+      toast({
+        title: "Recording Stopped",
+        description: "Your sparring session has been recorded.",
+      });
+    }
+  };
+
+  const downloadRecording = () => {
+    if (recordedChunksRef.current.length > 0) {
+      const blob = new Blob(recordedChunksRef.current, { type: 'video/webm' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `sparring-session-${new Date().toISOString()}.webm`;
+      document.body.appendChild(a);
+      a.click();
+      window.URL.revokeObjectURL(url);
+      document.body.removeChild(a);
+      recordedChunksRef.current = []; // Clear chunks after download
+    }
+  };
+
 
   useEffect(() => {
     const getCameraPermission = async () => {
@@ -153,13 +202,17 @@ function ActiveWorkoutComponent() {
       }
       
       try {
-        // This just requests permission. Teachable machine will handle the stream.
         const stream = await navigator.mediaDevices.getUserMedia({ video: true });
         setHasCameraPermission(true);
-        stream.getTracks().forEach(track => track.stop()); // Stop this stream, TM will start its own.
-        
-        initTeachableMachine();
 
+        if (videoRef.current) {
+          videoRef.current.srcObject = stream;
+        }
+
+        if (!isSparring) {
+          // Clone the stream for TM to avoid conflicts if needed, or just pass it
+          initTeachableMachine(stream);
+        }
       } catch (error) {
         console.error('Error accessing camera:', error);
         setHasCameraPermission(false);
@@ -180,8 +233,16 @@ function ActiveWorkoutComponent() {
         if(webcamRef.current){
             webcamRef.current.stop();
         }
+        if (mediaRecorderRef.current && isRecording) {
+            mediaRecorderRef.current.stop();
+        }
+        // Stop camera stream on cleanup
+        if (videoRef.current && videoRef.current.srcObject) {
+            const stream = videoRef.current.srcObject as MediaStream;
+            stream.getTracks().forEach(track => track.stop());
+        }
     }
-  }, [toast]);
+  }, [toast, isSparring]);
 
 
   const playSound = useCallback((sound: 'tick' | 'end' | 'countdown') => {
@@ -206,6 +267,9 @@ function ActiveWorkoutComponent() {
 
   const saveWorkout = useCallback(() => {
     if (!program) return;
+    if (isSparring && isRecording) {
+      handleStopRecording();
+    }
 
     const newWorkout = {
       exercise: program.title,
@@ -222,7 +286,7 @@ function ActiveWorkoutComponent() {
       title: "Workout Saved!",
       description: `Your "${program.title}" session has been logged.`,
     });
-  }, [program, totalDuration, toast]);
+  }, [program, totalDuration, toast, isSparring, isRecording]);
 
   const goToNextExercise = useCallback(() => {
     playSound('end');
@@ -241,13 +305,14 @@ function ActiveWorkoutComponent() {
   }, [currentExerciseIndex, playSound, workoutPlan, saveWorkout]);
   
   useEffect(() => {
-    const isSparring = programId === 'sparring-session';
-    const isRepBasedExercise = !isSparring && workoutPlan[currentExerciseIndex].type === 'exercise';
+    if (isSparring) return; // Don't auto-advance for sparring
+    
+    const isRepBasedExercise = workoutPlan[currentExerciseIndex].type === 'exercise';
 
-    if (repCount === 12) {
+    if (isRepBasedExercise && repCount >= 12) {
       goToNextExercise();
     }
-  }, [repCount, goToNextExercise, programId, workoutPlan, currentExerciseIndex]);
+  }, [repCount, goToNextExercise, workoutPlan, currentExerciseIndex, isSparring]);
 
 
   useEffect(() => {
@@ -260,7 +325,7 @@ function ActiveWorkoutComponent() {
       return;
     }
     
-    const isSparringRound = programId === 'sparring-session' && workoutPlan[currentExerciseIndex].type === 'exercise';
+    const isSparringRound = isSparring && workoutPlan[currentExerciseIndex].type === 'exercise';
 
     const timer = setInterval(() => {
       setTimeLeft((prev) => prev - 1);
@@ -277,7 +342,7 @@ function ActiveWorkoutComponent() {
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [timeLeft, isPaused, isWorkoutFinished, goToNextExercise, playSound, programId, currentExerciseIndex, workoutPlan]);
+  }, [timeLeft, isPaused, isWorkoutFinished, goToNextExercise, playSound, programId, currentExerciseIndex, workoutPlan, isSparring]);
 
   const handleSkip = () => {
     goToNextExercise();
@@ -294,6 +359,10 @@ function ActiveWorkoutComponent() {
     setIsPaused(true);
     setRepCount(0);
     repStateRef.current = 'down';
+    recordedChunksRef.current = [];
+    if (isRecording) {
+      handleStopRecording();
+    }
   };
 
   const currentExercise = workoutPlan[currentExerciseIndex];
@@ -307,8 +376,13 @@ function ActiveWorkoutComponent() {
                     <CardTitle className="text-2xl font-bold">Workout Complete!</CardTitle>
                     <CardDescription>Great job finishing your session.</CardDescription>
                 </CardHeader>
-                <CardContent>
+                <CardContent className="space-y-4">
                     <p>You have successfully completed the {program?.title || 'workout'}. The session has been saved to your history.</p>
+                     {isSparring && recordedChunksRef.current.length > 0 && (
+                        <Button onClick={downloadRecording} className="w-full">
+                            Download Recording
+                        </Button>
+                    )}
                 </CardContent>
                 <CardFooter className="flex-col space-y-2">
                     <Button onClick={handleRestart} className="w-full">
@@ -329,10 +403,22 @@ function ActiveWorkoutComponent() {
       <Card className="w-full max-w-md">
          <CardContent className="p-4">
            <div className="relative mb-4">
+            {!isSparring && (
              <div className="absolute top-2 left-2 z-10 flex items-center gap-2 rounded-full bg-black/50 px-3 py-1.5 text-white">
                 <Repeat className="h-5 w-5" />
                 <span className="text-lg font-bold">{repCount}</span>
-            </div>
+              </div>
+            )}
+            {isSparring && (
+                <Button 
+                    onClick={isRecording ? handleStopRecording : handleStartRecording} 
+                    size="icon" 
+                    className="absolute top-2 right-2 z-10"
+                    variant={isRecording ? 'destructive' : 'secondary'}
+                >
+                    {isRecording ? <VideoOff /> : <Video />}
+                </Button>
+            )}
             <video ref={videoRef} className="w-full aspect-video rounded-md bg-muted -scale-x-100" autoPlay muted playsInline />
             {!hasCameraPermission && (
               <div className="absolute inset-0 flex items-center justify-center rounded-md bg-black/50">
