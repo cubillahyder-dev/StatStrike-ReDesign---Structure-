@@ -36,6 +36,12 @@ import { workoutPlans, programs } from '@/lib/workout-data';
 import { useToast } from '@/hooks/use-toast';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
+import * as tmImage from '@teachablemachine/image';
+import * as tf from '@tensorflow/tfjs';
+
+// URL to your Teachable Machine model
+const URL = "https://teachablemachine.withgoogle.com/models/your-model-id/"; // Replace with your model URL
+
 
 const defaultWorkoutPlan = [
   { name: 'Jumping Jacks', duration: 30, type: 'warmup' },
@@ -55,6 +61,11 @@ function ActiveWorkoutComponent() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [hasCameraPermission, setHasCameraPermission] = useState(true);
 
+  const [predictions, setPredictions] = useState<any[]>([]);
+  const modelRef = useRef<tmImage.CustomMobileNet | null>(null);
+  const webcamRef = useRef<tmImage.Webcam | null>(null);
+  const requestRef = useRef<number>();
+
   const program = programs.find(p => p.id === programId);
   const workoutPlan = workoutPlans[programId as keyof typeof workoutPlans] || defaultWorkoutPlan;
 
@@ -66,6 +77,54 @@ function ActiveWorkoutComponent() {
 
   const totalDuration = workoutPlan.reduce((acc, curr) => acc + curr.duration, 0);
   const completedDuration = workoutPlan.slice(0, currentExerciseIndex).reduce((acc, curr) => acc + curr.duration, 0) + (workoutPlan[currentExerciseIndex].duration - timeLeft);
+  
+  const predict = async () => {
+    if (modelRef.current && webcamRef.current) {
+      const { canvas } = webcamRef.current;
+      if(canvas){
+        const prediction = await modelRef.current.predict(canvas);
+        setPredictions(prediction);
+      }
+    }
+    requestRef.current = requestAnimationFrame(predict);
+  };
+
+  const loop = async () => {
+    if (webcamRef.current) {
+        webcamRef.current.update();
+        await predict();
+        requestRef.current = requestAnimationFrame(loop);
+    }
+  };
+
+  const initTeachableMachine = async () => {
+      const modelURL = URL + 'model.json';
+      const metadataURL = URL + 'metadata.json';
+      
+      try {
+        await tf.ready(); // Ensure TensorFlow.js is ready
+        modelRef.current = await tmImage.load(modelURL, metadataURL);
+        const flip = true;
+        webcamRef.current = new tmImage.Webcam(200, 200, flip);
+        await webcamRef.current.setup();
+        await webcamRef.current.play();
+        
+        // Use the same video element for both display and prediction
+        if(videoRef.current){
+          videoRef.current.srcObject = webcamRef.current.webcam.srcObject;
+        }
+
+        requestRef.current = requestAnimationFrame(loop);
+      } catch (error) {
+        console.error("Error initializing Teachable Machine:", error);
+         toast({
+          variant: 'destructive',
+          title: 'Model Failed to Load',
+          description: 'Could not load the gesture recognition model. Please check the URL and your connection.',
+        });
+      }
+  };
+
 
   useEffect(() => {
     const getCameraPermission = async () => {
@@ -80,12 +139,13 @@ function ActiveWorkoutComponent() {
       }
       
       try {
+        // This just requests permission. Teachable machine will handle the stream.
         const stream = await navigator.mediaDevices.getUserMedia({ video: true });
         setHasCameraPermission(true);
+        stream.getTracks().forEach(track => track.stop()); // Stop this stream, TM will start its own.
+        
+        initTeachableMachine();
 
-        if (videoRef.current) {
-          videoRef.current.srcObject = stream;
-        }
       } catch (error) {
         console.error('Error accessing camera:', error);
         setHasCameraPermission(false);
@@ -98,6 +158,15 @@ function ActiveWorkoutComponent() {
     };
 
     getCameraPermission();
+
+    return () => {
+        if(requestRef.current){
+            cancelAnimationFrame(requestRef.current);
+        }
+        if(webcamRef.current){
+            webcamRef.current.stop();
+        }
+    }
   }, [toast]);
 
 
@@ -243,6 +312,13 @@ function ActiveWorkoutComponent() {
               </div>
             )}
           </div>
+          <div id="label-container" className="space-y-1 text-center">
+            {predictions.map((p, i) => (
+                <div key={i} className="text-sm">
+                    {p.className}: {p.probability.toFixed(2)}
+                </div>
+            ))}
+           </div>
         </CardContent>
         <CardHeader className="text-center pt-0">
            {program && (

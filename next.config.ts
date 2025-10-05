@@ -30,6 +30,13 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+   webpack: (config, { isServer }) => {
+    // Exclude tfjs from server-side bundling
+    if (isServer) {
+      config.externals.push('@tensorflow/tfjs');
+    }
+    return config;
+  },
 };
 
 export default nextConfig;
