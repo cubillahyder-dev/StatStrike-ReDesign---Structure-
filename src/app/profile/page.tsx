@@ -1,5 +1,7 @@
+'use client';
+
+import { useState } from 'react';
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import {
@@ -11,13 +13,8 @@ import {
 } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { Activity, Edit, Flame, Timer, Trophy } from 'lucide-react';
-import { ProfileForm } from '@/components/profile/profile-form';
+import { ProfileForm, type ProfileFormValues } from '@/components/profile/profile-form';
 import { Badge } from '@/components/ui/badge';
-
-export const metadata: Metadata = {
-  title: 'Profile | StatStrike',
-  description: 'View and manage your profile.',
-};
 
 const recentWorkouts = [
     { exercise: 'Heavy Bag', duration: '30 min', intensity: 'High', date: 'Today' },
@@ -33,19 +30,26 @@ const intensityVariant = {
 
 
 export default function ProfilePage() {
+  const [profileData, setProfileData] = useState<ProfileFormValues>({
+    username: 'ur.hades_',
+    fullName: 'Jane Doe',
+    bio: 'Pushing limits and breaking sweat.',
+    fitnessLevel: 'intermediate',
+  });
+
   return (
     <div className="space-y-8">
       {/* Profile Header */}
       <div className="flex flex-col items-center gap-4 sm:flex-row">
         <Avatar className="h-24 w-24 border-4 border-primary">
           <AvatarImage src="https://picsum.photos/seed/user-avatar/100/100" />
-          <AvatarFallback>JD</AvatarFallback>
+          <AvatarFallback>{profileData.fullName.split(' ').map(n => n[0]).join('')}</AvatarFallback>
         </Avatar>
         <div className="text-center sm:text-left">
-          <h1 className="text-3xl font-bold">ur.hades_</h1>
-          <p className="text-muted-foreground">Jane Doe</p>
+          <h1 className="text-3xl font-bold">{profileData.username}</h1>
+          <p className="text-muted-foreground">{profileData.fullName}</p>
           <p className="text-sm text-muted-foreground">
-            Pushing limits and breaking sweat.
+            {profileData.bio}
           </p>
         </div>
         <Button variant="outline" size="icon" className="ml-auto hidden sm:flex">
@@ -108,7 +112,7 @@ export default function ProfilePage() {
                     <CardDescription>Manage your personal information and preferences.</CardDescription>
                 </CardHeader>
                 <CardContent>
-                    <ProfileForm />
+                    <ProfileForm initialData={profileData} onUpdate={setProfileData} />
                 </CardContent>
             </Card>
         </div>

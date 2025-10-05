@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -26,27 +27,32 @@ import { useToast } from '@/hooks/use-toast';
 
 const profileFormSchema = z.object({
   username: z.string().min(2, 'Username must be at least 2 characters.'),
-  fullName: z.string().optional(),
+  fullName: z.string().min(2, 'Full name must be at least 2 characters.'),
   bio: z.string().max(160, 'Bio must not exceed 160 characters.').optional(),
   fitnessLevel: z.enum(['beginner', 'intermediate', 'advanced']),
 });
 
-type ProfileFormValues = z.infer<typeof profileFormSchema>;
+export type ProfileFormValues = z.infer<typeof profileFormSchema>;
 
-export function ProfileForm() {
+interface ProfileFormProps {
+  initialData: ProfileFormValues;
+  onUpdate: (data: ProfileFormValues) => void;
+}
+
+export function ProfileForm({ initialData, onUpdate }: ProfileFormProps) {
   const { toast } = useToast();
 
   const form = useForm<ProfileFormValues>({
     resolver: zodResolver(profileFormSchema),
-    defaultValues: {
-      username: 'ur.hades_',
-      fullName: 'Jane Doe',
-      bio: 'Pushing limits and breaking sweat.',
-      fitnessLevel: 'intermediate',
-    },
+    defaultValues: initialData,
   });
+  
+  useEffect(() => {
+    form.reset(initialData);
+  }, [initialData, form]);
 
   function onSubmit(data: ProfileFormValues) {
+    onUpdate(data);
     toast({
       title: 'Profile Updated',
       description: 'Your profile has been successfully updated.',
