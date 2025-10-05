@@ -65,6 +65,11 @@ export default {
           border: 'hsl(var(--sidebar-border))',
           ring: 'hsl(var(--sidebar-ring))',
         },
+         rarity: {
+          rare: 'hsl(var(--rarity-rare))',
+          epic: 'hsl(var(--rarity-epic))',
+          legendary: 'hsl(var(--rarity-legendary))',
+        },
       },
       borderRadius: {
         lg: 'var(--radius)',
