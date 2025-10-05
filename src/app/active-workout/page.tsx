@@ -233,6 +233,7 @@ function ActiveWorkoutComponent() {
       setTimeLeft(workoutPlan[nextIndex].duration);
       setRepCount(0); // Reset reps for next exercise
       repStateRef.current = 'down'; // Reset rep state
+      setIsPaused(false); // Automatically start the next exercise timer
     } else {
       setIsWorkoutFinished(true);
       setIsPaused(true);
@@ -427,5 +428,3 @@ export default function ActiveWorkoutPage() {
     </Suspense>
   )
 }
-
-    
