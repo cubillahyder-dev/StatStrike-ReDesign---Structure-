@@ -28,6 +28,13 @@ export const programs = [
     category: 'Flexibility',
     image: PlaceHolderImages.find(img => img.id === 'program-flexibility'),
   },
+  {
+    id: 'sparring-session',
+    title: 'Sparring Session',
+    description: 'Hone your skills with a simulated fight. Focus on technique, timing, and footwork.',
+    category: 'Combat',
+    image: PlaceHolderImages.find(img => img.id === 'program-sparring'),
+  },
 ];
 
 export const workoutPlans: Record<string, Exercise[]> = {
@@ -71,5 +78,15 @@ export const workoutPlans: Record<string, Exercise[]> = {
     { name: 'Pigeon Pose', duration: 60, type: 'exercise' },
     { name: 'Rest', duration: 30, type: 'cool-down' },
     { name: 'Savasana', duration: 180, type: 'cool-down' },
+  ],
+  'sparring-session': [
+    { name: 'Shadow Boxing', duration: 180, type: 'warmup' },
+    { name: 'Rest', duration: 60, type: 'rest' },
+    { name: 'Round 1', duration: 180, type: 'exercise' },
+    { name: 'Rest', duration: 60, type: 'rest' },
+    { name: 'Round 2', duration: 180, type: 'exercise' },
+    { name: 'Rest', duration: 60, type: 'rest' },
+    { name: 'Round 3', duration: 180, type: 'exercise' },
+    { name: 'Light Stretching', duration: 120, type: 'cool-down' },
   ],
 };
