@@ -14,6 +14,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { Checkbox } from '@/components/ui/checkbox';
 
 export const metadata: Metadata = {
   title: 'Login | StatStrike',
@@ -44,12 +45,16 @@ export default function LoginPage() {
               />
             </div>
             <div className="grid gap-2">
-                <Label htmlFor="password">Password</Label>
+              <Label htmlFor="password">Password</Label>
               <Input id="password" type="password" required />
-              <div className="flex items-center">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center space-x-2">
+                  <Checkbox id="remember" />
+                  <Label htmlFor="remember" className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">Remember me</Label>
+                </div>
                 <Link
                   href="/forgot-password"
-                  className="ml-auto inline-block text-sm underline"
+                  className="inline-block text-sm underline"
                 >
                   Forgot your password?
                 </Link>
