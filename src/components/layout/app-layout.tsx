@@ -27,10 +27,12 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           <SidebarHeader className="border-b border-sidebar-border p-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                   <h1 className="text-xl font-bold">StatStrike</h1>
+                   <h1 className="text-xl font-bold group-data-[collapsible=icon]:hidden">StatStrike</h1>
                 </div>
-                <SidebarTrigger>
-                    <X className="h-5 w-5" />
+                <SidebarTrigger asChild>
+                    <Button variant="ghost" size="icon">
+                      <X className="h-5 w-5" />
+                    </Button>
                 </SidebarTrigger>
               </div>
           </SidebarHeader>
@@ -57,12 +59,12 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                   </Avatar>
                   <span className="absolute bottom-0 right-0 block h-2.5 w-2.5 rounded-full bg-yellow-400 ring-2 ring-sidebar" />
                 </div>
-                <div className="flex flex-col overflow-hidden">
+                <div className="flex flex-col overflow-hidden group-data-[collapsible=icon]:hidden">
                     <span className="truncate text-sm font-medium">John Doe</span>
                     <span className="truncate text-xs text-muted-foreground">Pro Member</span>
                 </div>
                  <Link href="/login" passHref>
-                    <Button variant="ghost" size="icon" className="ml-auto">
+                    <Button variant="ghost" size="icon" className="ml-auto group-data-[collapsible=icon]:hidden">
                         <LogOut className="h-5 w-5" />
                     </Button>
                 </Link>
