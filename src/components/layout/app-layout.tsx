@@ -24,12 +24,12 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     <SidebarProvider>
       <Sidebar variant="inset" collapsible="icon">
         <div className="flex h-full flex-col">
-           <SidebarHeader className="flex items-center justify-start border-b border-sidebar-border p-4">
-            <h1 className="text-xl font-bold text-sidebar-border group-data-[state=collapsed]:hidden">
+           <SidebarHeader className="flex items-center justify-between border-b border-sidebar-border p-4">
+            <h1 className="text-xl font-bold text-sidebar-foreground group-data-[state=collapsed]:hidden">
               StatStrike
             </h1>
-            <SidebarTrigger>
-              <Button variant="ghost" size="icon" className="group-data-[state=collapsed]:hidden ml-auto">
+            <SidebarTrigger asChild>
+              <Button variant="ghost" size="icon" className="group-data-[state=collapsed]:hidden">
                 <X className="h-5 w-5" />
               </Button>
             </SidebarTrigger>
