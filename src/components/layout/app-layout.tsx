@@ -29,16 +29,16 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               StatStrike
             </h1>
             <div className="flex items-center">
-              <SidebarTrigger asChild className="group-data-[state=expanded]:hidden">
-                <Button variant="ghost" size="icon">
-                  <PanelLeft className="h-5 w-5" />
-                </Button>
-              </SidebarTrigger>
-              <SidebarTrigger asChild className="group-data-[state=collapsed]:hidden">
-                <Button variant="ghost" size="icon">
-                  <X className="h-5 w-5" />
-                </Button>
-              </SidebarTrigger>
+                <SidebarTrigger asChild className="group-data-[state=expanded]:hidden">
+                  <Button variant="ghost" size="icon">
+                    <PanelLeft className="h-5 w-5" />
+                  </Button>
+                </SidebarTrigger>
+                <SidebarTrigger asChild className="group-data-[state=collapsed]:hidden">
+                  <Button variant="ghost" size="icon">
+                    <X className="h-5 w-5" />
+                  </Button>
+                </SidebarTrigger>
             </div>
           </SidebarHeader>
 
@@ -79,9 +79,11 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       </Sidebar>
       <SidebarInset>
         <header className="sticky top-0 z-10 flex h-16 items-center border-b bg-background/80 px-4 backdrop-blur-sm sm:px-6">
-          <SidebarTrigger className="md:hidden">
-            <PanelLeft />
-          </SidebarTrigger>
+          <div className="md:hidden">
+            <SidebarTrigger>
+              <PanelLeft />
+            </SidebarTrigger>
+          </div>
            <div className="ml-auto flex items-center gap-4">
             <UserNav />
           </div>
