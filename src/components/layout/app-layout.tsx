@@ -27,7 +27,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           <SidebarHeader className="border-b border-sidebar-border p-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                   <h1 className="text-xl font-bold text-red-500">StatStrike</h1>
+                   <h1 className="text-xl font-bold">StatStrike</h1>
                 </div>
                 <SidebarTrigger>
                     <X className="h-5 w-5" />
