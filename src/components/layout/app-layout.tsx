@@ -1,3 +1,4 @@
+
 'use client';
 import { SidebarProvider, Sidebar, SidebarInset, SidebarTrigger, SidebarFooter, SidebarHeader, SidebarSeparator } from '@/components/ui/sidebar';
 import { MainNav } from './main-nav';
@@ -24,17 +25,13 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     <SidebarProvider>
       <Sidebar variant="inset" collapsible="icon">
         <div className="flex h-full flex-col">
-          <SidebarHeader className="border-b border-sidebar-border p-4">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                   <h1 className="text-xl font-bold group-data-[collapsible=icon]:hidden">StatStrike</h1>
-                </div>
-                <SidebarTrigger asChild>
-                    <Button variant="ghost" size="icon">
-                      <X className="h-5 w-5" />
-                    </Button>
-                </SidebarTrigger>
-              </div>
+          <SidebarHeader className="border-b border-sidebar-border p-4 flex items-center justify-between">
+              <h1 className="text-xl font-bold group-data-[collapsible=icon]:hidden">StatStrike</h1>
+              <SidebarTrigger asChild>
+                  <Button variant="ghost" size="icon">
+                    <X className="h-5 w-5" />
+                  </Button>
+              </SidebarTrigger>
           </SidebarHeader>
 
           <MainNav />
