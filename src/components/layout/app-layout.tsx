@@ -26,9 +26,8 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         <div className="flex h-full flex-col">
           <SidebarHeader className="border-b border-sidebar-border p-4">
               <div className="flex items-center justify-between">
-                <div>
-                  <h1 className="text-xl font-bold text-red-500">StatStrike</h1>
-                  <p className="text-sm text-muted-foreground">Training Tracker</p>
+                <div className="flex items-center gap-2">
+                   <h1 className="text-xl font-bold text-red-500">StatStrike</h1>
                 </div>
                 <SidebarTrigger>
                     <X className="h-5 w-5" />
@@ -72,11 +71,11 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         </div>
       </Sidebar>
       <SidebarInset>
-        <header className="sticky top-0 z-10 flex h-16 items-center justify-between border-b bg-background/80 px-4 backdrop-blur-sm sm:px-6 md:hidden">
-          <SidebarTrigger>
+        <header className="sticky top-0 z-10 flex h-16 items-center border-b bg-background/80 px-4 backdrop-blur-sm sm:px-6">
+          <SidebarTrigger className="md:hidden">
             <PanelLeft />
           </SidebarTrigger>
-          <div className="flex items-center gap-4 ml-auto">
+           <div className="ml-auto flex items-center gap-4">
             <UserNav />
           </div>
         </header>
