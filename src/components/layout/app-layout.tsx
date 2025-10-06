@@ -29,20 +29,16 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               StatStrike
             </h1>
             <div className="ml-auto flex items-center gap-2">
-              <div className="group-data-[state=expanded]:hidden">
-                <SidebarTrigger asChild>
-                  <Button variant="ghost" size="icon">
-                    <PanelLeft className="h-5 w-5" />
-                  </Button>
-                </SidebarTrigger>
-              </div>
-              <div className="group-data-[state=collapsed]:hidden">
-                <SidebarTrigger asChild>
-                  <Button variant="ghost" size="icon">
-                    <X className="h-5 w-5" />
-                  </Button>
-                </SidebarTrigger>
-              </div>
+              <SidebarTrigger asChild className="group-data-[state=expanded]:hidden">
+                <Button variant="ghost" size="icon">
+                  <PanelLeft className="h-5 w-5" />
+                </Button>
+              </SidebarTrigger>
+              <SidebarTrigger asChild className="group-data-[state=collapsed]:hidden">
+                <Button variant="ghost" size="icon">
+                  <X className="h-5 w-5" />
+                </Button>
+              </SidebarTrigger>
             </div>
           </SidebarHeader>
 
