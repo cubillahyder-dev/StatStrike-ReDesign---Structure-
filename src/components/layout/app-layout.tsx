@@ -29,16 +29,20 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               StatStrike
             </h1>
             <div className="flex items-center">
-                <SidebarTrigger asChild className="group-data-[state=expanded]:hidden">
+              <div className="group-data-[state=expanded]:hidden">
+                <SidebarTrigger asChild>
                   <Button variant="ghost" size="icon">
                     <PanelLeft className="h-5 w-5" />
                   </Button>
                 </SidebarTrigger>
-                <SidebarTrigger asChild className="group-data-[state=collapsed]:hidden">
+              </div>
+              <div className="group-data-[state=collapsed]:hidden">
+                <SidebarTrigger asChild>
                   <Button variant="ghost" size="icon">
                     <X className="h-5 w-5" />
                   </Button>
                 </SidebarTrigger>
+              </div>
             </div>
           </SidebarHeader>
 
@@ -80,8 +84,10 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       <SidebarInset>
         <header className="sticky top-0 z-10 flex h-16 items-center border-b bg-background/80 px-4 backdrop-blur-sm sm:px-6">
           <div className="md:hidden">
-            <SidebarTrigger>
-              <PanelLeft />
+            <SidebarTrigger asChild>
+              <Button variant="ghost" size="icon">
+                <PanelLeft />
+              </Button>
             </SidebarTrigger>
           </div>
            <div className="ml-auto flex items-center gap-4">
