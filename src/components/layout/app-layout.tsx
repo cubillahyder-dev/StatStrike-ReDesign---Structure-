@@ -1,4 +1,3 @@
-
 'use client';
 import { SidebarProvider, Sidebar, SidebarInset, SidebarTrigger, SidebarFooter, SidebarHeader, SidebarSeparator } from '@/components/ui/sidebar';
 import { MainNav } from './main-nav';
