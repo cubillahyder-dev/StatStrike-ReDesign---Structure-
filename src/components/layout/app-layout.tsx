@@ -29,7 +29,6 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             <h1 className="text-xl font-bold text-sidebar-foreground group-data-[state=collapsed]:hidden">
               StatStrike
             </h1>
-            <div className="flex items-center gap-2">
               <SidebarTrigger asChild className="group-data-[state=expanded]:hidden">
                 <Button variant="ghost" size="icon">
                   <PanelLeft className="h-5 w-5" />
@@ -40,7 +39,6 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                   <X className="h-5 w-5" />
                 </Button>
               </SidebarTrigger>
-            </div>
           </SidebarHeader>
 
           <MainNav />
