@@ -25,7 +25,7 @@ export default function LoginPage() {
   const loginImage = PlaceHolderImages.find(img => img.id === 'login-image');
 
   return (
-    <div className="w-full lg:grid lg:min-h-[600px] lg:grid-cols-2 xl:min-h-[800px]">
+    <div className="w-full lg:grid lg:grid-cols-2 min-h-screen">
        <div className="hidden bg-muted lg:block">
         {loginImage && (
           <Image
