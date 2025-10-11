@@ -38,7 +38,7 @@ export default function LoginPage() {
           />
         )}
       </div>
-      <div className="flex items-center justify-center py-12">
+      <div className="flex min-h-screen items-center justify-center py-12">
         <div className="mx-auto grid w-[350px] gap-6">
           <div className="grid gap-4 text-center">
             <Image

@@ -15,6 +15,9 @@ import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
 import { programs } from '@/lib/workout-data';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Dumbbell, Bot, Sparkles, Heart, ArrowRight } from 'lucide-react';
+import Link from 'next/link';
 
 export default function ProgramsPage() {
   const { toast } = useToast();
@@ -28,46 +31,111 @@ export default function ProgramsPage() {
     router.push(`/active-workout?program=${programId}`);
   };
 
+  const focusedStrikeSet = {
+    title: 'Focused Strike Set',
+    rounds: 5,
+    minutes: 15,
+    kcal: 200,
+    image: programs.find(p => p.id === 'sparring-session')?.image
+  };
+
   return (
     <div className="space-y-6">
-      <div className="space-y-2">
-        <h1 className="text-3xl font-bold tracking-tight">Workout Programs</h1>
-        <p className="text-muted-foreground">
-          Find the perfect plan to achieve your fitness goals.
-        </p>
-      </div>
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {programs.map((program) => (
-          <Card key={program.id} className="flex flex-col overflow-hidden">
-            {program.image && (
+      <Tabs defaultValue="workouts" className="w-full">
+        <TabsList className="grid w-full grid-cols-3 bg-card p-0">
+          <TabsTrigger value="workouts" className="py-3 data-[state=active]:bg-primary/20 data-[state=active]:text-primary">
+            <Dumbbell className="mr-2 h-5 w-5" />
+            Workouts
+          </TabsTrigger>
+          <TabsTrigger value="ai-coach" className="py-3 data-[state=active]:bg-primary/20 data-[state=active]:text-primary">
+            <Bot className="mr-2 h-5 w-5" />
+            A.I. Coach
+          </TabsTrigger>
+          <TabsTrigger value="custom" className="py-3 data-[state=active]:bg-primary/20 data-[state=active]:text-primary">
+            <Sparkles className="mr-2 h-5 w-5" />
+            Custom
+          </TabsTrigger>
+        </TabsList>
+        <TabsContent value="workouts">
+          {focusedStrikeSet.image && (
+            <Card className="mt-6 w-full max-w-md mx-auto overflow-hidden border-0 bg-card text-card-foreground shadow-lg">
               <div className="relative h-48 w-full">
-                <Image
-                  src={program.image.imageUrl}
-                  alt={program.image.description}
-                  fill
-                  className="object-cover"
-                  data-ai-hint={program.image.imageHint}
-                />
+                  <Image
+                    src={focusedStrikeSet.image.imageUrl}
+                    alt={focusedStrikeSet.image.description}
+                    fill
+                    className="object-cover brightness-50"
+                    data-ai-hint={focusedStrikeSet.image.imageHint}
+                  />
+                  <div className="absolute inset-0 flex flex-col justify-end p-6">
+                      <div className="flex items-center justify-between">
+                          <h2 className="text-3xl font-bold text-white uppercase tracking-wider">{focusedStrikeSet.title}</h2>
+                          <Button variant="ghost" size="icon" className="text-white hover:text-primary">
+                              <Heart />
+                          </Button>
+                      </div>
+                  </div>
               </div>
-            )}
-            <CardHeader>
-              <div className="flex items-center justify-between">
-                <CardTitle>{program.title}</CardTitle>
-                <Badge variant="secondary">{program.category}</Badge>
-              </div>
-              <CardDescription className="pt-2">{program.description}</CardDescription>
-            </CardHeader>
-            <CardFooter className="mt-auto">
-              <Button
-                className="w-full"
-                onClick={() => handleStartProgram(program.id, program.title)}
-              >
-                Start Program
-              </Button>
-            </CardFooter>
+              <CardContent className="p-6 bg-card">
+                  <div className="flex justify-between text-center">
+                      <div>
+                          <p className="text-3xl font-bold">{focusedStrikeSet.rounds}</p>
+                          <p className="text-xs text-muted-foreground uppercase">RNDS</p>
+                      </div>
+                      <div>
+                          <p className="text-3xl font-bold">{focusedStrikeSet.minutes}</p>
+                          <p className="text-xs text-muted-foreground uppercase">MIN</p>
+                      </div>
+                      <div>
+                          <p className="text-3xl font-bold">{focusedStrikeSet.kcal}</p>
+                          <p className="text-xs text-muted-foreground uppercase">KCAL</p>
+                      </div>
+                  </div>
+              </CardContent>
+              <CardFooter className="p-0">
+                  <Button 
+                    className="w-full h-14 rounded-none rounded-b-lg text-lg"
+                    onClick={() => handleStartProgram('sparring-session', 'Focused Strike Set')}
+                  >
+                      Start workout
+                      <ArrowRight className="ml-2 h-5 w-5" />
+                  </Button>
+              </CardFooter>
           </Card>
-        ))}
-      </div>
+          )}
+
+        </TabsContent>
+        <TabsContent value="ai-coach">
+            <Card className="mt-6">
+                <CardHeader>
+                    <CardTitle>A.I. Coach</CardTitle>
+                    <CardDescription>Get a personalized workout plan generated by our AI.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <p>Our A.I. Coach will help you create a custom workout routine tailored to your goals and fitness level.</p>
+                </CardContent>
+                <CardFooter>
+                    <Button asChild>
+                        <Link href="/create-workout">Create AI Workout</Link>
+                    </Button>
+                </CardFooter>
+            </Card>
+        </TabsContent>
+        <TabsContent value="custom">
+            <Card className="mt-6">
+                <CardHeader>
+                    <CardTitle>Custom Workouts</CardTitle>
+                    <CardDescription>Create your own workout routines.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <p>Build your own workout from scratch. Add exercises, set durations, and save for later.</p>
+                </CardContent>
+                <CardFooter>
+                    <Button variant="secondary">Create Custom Workout</Button>
+                </CardFooter>
+            </Card>
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }

@@ -18,7 +18,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 
   // Do not render the sidebar on the login or signup pages
   if (pathname === '/login' || pathname === '/signup') {
-    return <main>{children}</main>;
+    return <main className="bg-background">{children}</main>;
   }
 
   return (
@@ -29,18 +29,16 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             <h1 className="text-xl font-bold text-sidebar-foreground group-data-[state=collapsed]:hidden">
               StatStrike
             </h1>
-            <div>
-              <SidebarTrigger asChild className="group-data-[state=expanded]:hidden">
-                <Button variant="ghost" size="icon">
-                  <PanelLeft className="h-5 w-5" />
-                </Button>
-              </SidebarTrigger>
-              <SidebarTrigger asChild className="group-data-[state=collapsed]:hidden">
-                <Button variant="ghost" size="icon">
-                  <X className="h-5 w-5" />
-                </Button>
-              </SidebarTrigger>
-            </div>
+            <SidebarTrigger asChild className="group-data-[state=expanded]:hidden">
+              <Button variant="ghost" size="icon">
+                <PanelLeft className="h-5 w-5" />
+              </Button>
+            </SidebarTrigger>
+            <SidebarTrigger asChild className="group-data-[state=collapsed]:hidden">
+              <Button variant="ghost" size="icon">
+                <X className="h-5 w-5" />
+              </Button>
+            </SidebarTrigger>
           </SidebarHeader>
 
           <MainNav />
@@ -79,7 +77,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         </div>
       </Sidebar>
       <SidebarInset>
-        <header className="sticky top-0 z-10 flex h-16 items-center border-b bg-background/80 px-4 backdrop-blur-sm sm:px-6">
+        <header className="sticky top-0 z-10 flex h-16 items-center border-b bg-background/80 px-4 backdrop-blur-sm sm:px-6 md:hidden">
           <div className="md:hidden">
             <SidebarTrigger asChild>
               <Button variant="ghost" size="icon">
@@ -91,7 +89,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             <UserNav />
           </div>
         </header>
-        <main className="flex-1 p-4 sm:p-6">{children}</main>
+        <main className="flex-1 p-4 sm:p-6 mb-20 md:mb-0">{children}</main>
       </SidebarInset>
     </SidebarProvider>
   );

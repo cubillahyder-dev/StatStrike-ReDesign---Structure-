@@ -15,6 +15,7 @@ import {
   Home,
   Activity,
   Target,
+  BarChart,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -29,24 +30,26 @@ import {
 import { useIsMobile } from '@/hooks/use-mobile';
 import { Button } from '../ui/button';
 import { Badge } from '../ui/badge';
+import Image from 'next/image';
 
 const mainMenuItems = [
-  { href: '/dashboard', label: 'Dashboard', icon: Home },
-  { href: '/programs', label: 'Programs', icon: LayoutGrid },
+  { href: '/dashboard', label: 'Home', icon: Home },
+  { href: '/programs', label: 'Routines', icon: Dumbbell },
+  { href: '/schedule', label: 'Schedule', icon: Calendar },
+  { href: '/workouts', label: 'Stats', icon: BarChart },
   { href: '/profile', label: 'Profile', icon: User },
-  { href: '/workouts', label: 'Workout Log', icon: Activity },
 ];
 
 const trainingMenuItems = [
-  { href: '/schedule', label: 'Schedule', icon: Calendar },
   { href: '/achievements', label: 'Achievements', icon: Trophy },
   { href: '/goals', label: 'Goals', icon: Target },
 ]
 
 const mobileMenuItems = [
-    { href: '/dashboard', label: 'Dashboard', icon: BarChart2 },
-    { href: '/programs', label: 'Programs', icon: LayoutGrid },
-    { href: '/community', label: 'Community', icon: Users },
+    { href: '/dashboard', label: 'Home', icon: Home },
+    { href: '/programs', label: 'Routines', icon: Dumbbell },
+    { href: '/schedule', label: 'Schedule', icon: Calendar },
+    { href: '/workouts', label: 'Stats', icon: BarChart },
     { href: '/profile', label: 'Profile', icon: User },
 ]
 
@@ -56,23 +59,16 @@ export function MainNav() {
 
   if (isMobile) {
     return (
-        <div className="fixed bottom-0 left-0 z-50 w-full h-16 bg-background border-t">
-            <div className="grid h-full max-w-lg grid-cols-5 mx-auto font-medium">
+        <div className="fixed bottom-0 left-0 z-50 w-full h-20 bg-card border-t">
+            <div className="grid h-full grid-cols-5 mx-auto">
                 {mobileMenuItems.map((item) => (
-                    <Link href={item.href} key={item.href} className="inline-flex flex-col items-center justify-center px-5 hover:bg-gray-50 dark:hover:bg-gray-800 group">
-                        <item.icon className={`w-5 h-5 mb-1 ${pathname === item.href ? 'text-primary' : 'text-gray-500 dark:text-gray-400'}`} />
-                        <span className={`text-xs ${pathname === item.href ? 'text-primary' : 'text-gray-500 dark:text-gray-400'}`}>
+                    <Link href={item.href} key={item.href} className="inline-flex flex-col items-center justify-center px-5 hover:bg-muted/50 group">
+                        <item.icon className={`w-6 h-6 mb-1 ${pathname === item.href || (item.href === '/programs' && pathname.startsWith('/active-workout')) ? 'text-primary' : 'text-gray-500 dark:text-gray-400'}`} />
+                        <span className={`text-xs ${pathname === item.href || (item.href === '/programs' && pathname.startsWith('/active-workout')) ? 'text-primary' : 'text-gray-500 dark:text-gray-400'}`}>
                             {item.label}
                         </span>
                     </Link>
                 ))}
-                 <div className="flex items-center justify-center">
-                    <Button asChild className="absolute -top-6 w-14 h-14 rounded-full shadow-lg" size="icon">
-                        <Link href="/create-workout">
-                            <Plus className="w-8 h-8" />
-                        </Link>
-                    </Button>
-                </div>
             </div>
         </div>
     )
@@ -93,7 +89,6 @@ export function MainNav() {
                 >
                   <item.icon className="mr-2 h-5 w-5" />
                   <span>{item.label}</span>
-                  {item.badge && <Badge variant="destructive" className="ml-auto bg-red-500/20 text-red-500 border border-red-500/50">{item.badge}</Badge>}
                 </SidebarMenuButton>
               </Link>
             </SidebarMenuItem>
