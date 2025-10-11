@@ -6,22 +6,34 @@ import { Button } from '@/components/ui/button';
 import {
   Card,
   CardContent,
-  CardDescription,
   CardFooter,
-  CardHeader,
-  CardTitle,
 } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
 import { programs } from '@/lib/workout-data';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Dumbbell, Bot, Sparkles, Heart, ArrowRight } from 'lucide-react';
+import { Dumbbell, Bot, Sparkles, Heart, ArrowRight, ChevronDown } from 'lucide-react';
 import Link from 'next/link';
+import { useState } from 'react';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+
+const TABS = {
+  WORKOUTS: { id: 'workouts', label: 'Workouts', icon: Dumbbell },
+  AI_COACH: { id: 'ai-coach', label: 'A.I. Coach', icon: Bot },
+  CUSTOM: { id: 'custom', label: 'Custom', icon: Sparkles },
+} as const;
+
+type TabId = keyof typeof TABS;
+
 
 export default function ProgramsPage() {
   const { toast } = useToast();
   const router = useRouter();
+  const [activeTab, setActiveTab] = useState<TabId>('WORKOUTS');
 
   const handleStartProgram = (programId: string, programTitle: string) => {
     toast({
@@ -39,103 +51,115 @@ export default function ProgramsPage() {
     image: programs.find(p => p.id === 'sparring-session')?.image
   };
 
-  return (
-    <div className="space-y-6">
-      <Tabs defaultValue="workouts" className="w-full">
-        <TabsList className="grid w-full grid-cols-3 bg-card p-0">
-          <TabsTrigger value="workouts" className="py-3 data-[state=active]:bg-primary/20 data-[state=active]:text-primary">
-            <Dumbbell className="mr-2 h-5 w-5" />
-            Workouts
-          </TabsTrigger>
-          <TabsTrigger value="ai-coach" className="py-3 data-[state=active]:bg-primary/20 data-[state=active]:text-primary">
-            <Bot className="mr-2 h-5 w-5" />
-            A.I. Coach
-          </TabsTrigger>
-          <TabsTrigger value="custom" className="py-3 data-[state=active]:bg-primary/20 data-[state=active]:text-primary">
-            <Sparkles className="mr-2 h-5 w-5" />
-            Custom
-          </TabsTrigger>
-        </TabsList>
-        <TabsContent value="workouts">
-          {focusedStrikeSet.image && (
-            <Card className="mt-6 w-full max-w-md mx-auto overflow-hidden border-0 bg-card text-card-foreground shadow-lg">
-              <div className="relative h-48 w-full">
-                  <Image
-                    src={focusedStrikeSet.image.imageUrl}
-                    alt={focusedStrikeSet.image.description}
-                    fill
-                    className="object-cover brightness-50"
-                    data-ai-hint={focusedStrikeSet.image.imageHint}
-                  />
-                  <div className="absolute inset-0 flex flex-col justify-end p-6">
-                      <div className="flex items-center justify-between">
-                          <h2 className="text-3xl font-bold text-white uppercase tracking-wider">{focusedStrikeSet.title}</h2>
-                          <Button variant="ghost" size="icon" className="text-white hover:text-primary">
-                              <Heart />
-                          </Button>
-                      </div>
-                  </div>
-              </div>
-              <CardContent className="p-6 bg-card">
-                  <div className="flex justify-between text-center">
-                      <div>
-                          <p className="text-3xl font-bold">{focusedStrikeSet.rounds}</p>
-                          <p className="text-xs text-muted-foreground uppercase">RNDS</p>
-                      </div>
-                      <div>
-                          <p className="text-3xl font-bold">{focusedStrikeSet.minutes}</p>
-                          <p className="text-xs text-muted-foreground uppercase">MIN</p>
-                      </div>
-                      <div>
-                          <p className="text-3xl font-bold">{focusedStrikeSet.kcal}</p>
-                          <p className="text-xs text-muted-foreground uppercase">KCAL</p>
-                      </div>
-                  </div>
-              </CardContent>
-              <CardFooter className="p-0">
-                  <Button 
-                    className="w-full h-14 rounded-none rounded-b-lg text-lg"
-                    onClick={() => handleStartProgram('sparring-session', 'Focused Strike Set')}
-                  >
-                      Start workout
-                      <ArrowRight className="ml-2 h-5 w-5" />
-                  </Button>
-              </CardFooter>
-          </Card>
-          )}
-
-        </TabsContent>
-        <TabsContent value="ai-coach">
-            <Card className="mt-6">
-                <CardHeader>
-                    <CardTitle>A.I. Coach</CardTitle>
-                    <CardDescription>Get a personalized workout plan generated by our AI.</CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <p>Our A.I. Coach will help you create a custom workout routine tailored to your goals and fitness level.</p>
+  const renderContent = () => {
+    switch (activeTab) {
+      case 'WORKOUTS':
+        return (
+          <>
+            {focusedStrikeSet.image && (
+              <Card className="w-full overflow-hidden border-0 bg-card text-card-foreground shadow-lg rounded-lg">
+                <div className="relative h-48 w-full">
+                    <Image
+                      src={focusedStrikeSet.image.imageUrl}
+                      alt={focusedStrikeSet.image.description}
+                      fill
+                      className="object-cover brightness-50"
+                      data-ai-hint={focusedStrikeSet.image.imageHint}
+                    />
+                    <div className="absolute inset-0 flex flex-col justify-end p-6 bg-gradient-to-t from-black/60 to-transparent">
+                        <div className="flex items-center justify-between">
+                            <h2 className="text-3xl font-bold text-white uppercase tracking-wider">{focusedStrikeSet.title}</h2>
+                            <Button variant="ghost" size="icon" className="text-white hover:text-primary">
+                                <Heart />
+                            </Button>
+                        </div>
+                    </div>
+                </div>
+                <CardContent className="p-6 bg-card">
+                    <div className="flex justify-between text-center">
+                        <div>
+                            <p className="text-3xl font-bold">{focusedStrikeSet.rounds}</p>
+                            <p className="text-xs text-muted-foreground uppercase">RNDS</p>
+                        </div>
+                        <div>
+                            <p className="text-3xl font-bold">{focusedStrikeSet.minutes}</p>
+                            <p className="text-xs text-muted-foreground uppercase">MIN</p>
+                        </div>
+                        <div>
+                            <p className="text-3xl font-bold">{focusedStrikeSet.kcal}</p>
+                            <p className="text-xs text-muted-foreground uppercase">KCAL</p>
+                        </div>
+                    </div>
                 </CardContent>
-                <CardFooter>
-                    <Button asChild>
-                        <Link href="/create-workout">Create AI Workout</Link>
+                <CardFooter className="p-0">
+                    <Button 
+                      className="w-full h-14 rounded-none rounded-b-lg text-lg bg-primary hover:bg-primary/90 text-primary-foreground"
+                      onClick={() => handleStartProgram('sparring-session', 'Focused Strike Set')}
+                    >
+                        Start workout
+                        <ArrowRight className="ml-2 h-5 w-5" />
                     </Button>
                 </CardFooter>
             </Card>
-        </TabsContent>
-        <TabsContent value="custom">
-            <Card className="mt-6">
-                <CardHeader>
-                    <CardTitle>Custom Workouts</CardTitle>
-                    <CardDescription>Create your own workout routines.</CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <p>Build your own workout from scratch. Add exercises, set durations, and save for later.</p>
-                </CardContent>
-                <CardFooter>
-                    <Button variant="secondary">Create Custom Workout</Button>
-                </CardFooter>
-            </Card>
-        </TabsContent>
-      </Tabs>
+            )}
+          </>
+        );
+      case 'AI_COACH':
+        return (
+          <Card className="w-full">
+            <CardContent className="p-6 text-center">
+              <Bot className="mx-auto h-12 w-12 text-primary" />
+              <h2 className="mt-4 text-2xl font-bold">A.I. Coach</h2>
+              <p className="mt-2 text-muted-foreground">Get a personalized workout plan generated by our AI.</p>
+              <Button asChild className="mt-6">
+                <Link href="/create-workout">Create AI Workout</Link>
+              </Button>
+            </CardContent>
+          </Card>
+        );
+      case 'CUSTOM':
+        return (
+          <Card className="w-full">
+            <CardContent className="p-6 text-center">
+              <Sparkles className="mx-auto h-12 w-12 text-primary" />
+              <h2 className="mt-4 text-2xl font-bold">Custom Workouts</h2>
+              <p className="mt-2 text-muted-foreground">Create your own workout routines.</p>
+              <Button variant="secondary" className="mt-6">Create Custom Workout</Button>
+            </CardContent>
+          </Card>
+        );
+      default:
+        return null;
+    }
+  };
+  
+  const ActiveIcon = TABS[activeTab].icon;
+
+  return (
+    <div className="space-y-4">
+      <div className="flex justify-between items-center px-4">
+         <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="outline" className="flex items-center gap-2">
+              <ActiveIcon className="h-5 w-5 text-primary" />
+              <span className="font-semibold">{TABS[activeTab].label}</span>
+              <ChevronDown className="h-4 w-4" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent className="w-56">
+            {Object.values(TABS).map((tab) => (
+              <DropdownMenuItem key={tab.id} onSelect={() => setActiveTab(tab.id as TabId)}>
+                <tab.icon className="mr-2 h-4 w-4" />
+                <span>{tab.label}</span>
+              </DropdownMenuItem>
+            ))}
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
+
+      <div className="px-4">
+        {renderContent()}
+      </div>
     </div>
   );
 }
