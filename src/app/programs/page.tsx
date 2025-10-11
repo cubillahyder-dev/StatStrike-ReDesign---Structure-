@@ -9,11 +9,11 @@ import {
   CardFooter,
 } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { programs } from '@/lib/workout-data';
 import { Dumbbell, Bot, Sparkles, Heart, ArrowRight, ChevronDown } from 'lucide-react';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -33,7 +33,18 @@ type TabId = keyof typeof TABS;
 export default function ProgramsPage() {
   const { toast } = useToast();
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const tab = searchParams.get('tab');
+
   const [activeTab, setActiveTab] = useState<TabId>('WORKOUTS');
+  
+  useEffect(() => {
+    const tabId = (tab || 'workouts').toUpperCase().replace('-', '_') as TabId;
+    if (TABS[tabId]) {
+      setActiveTab(tabId);
+    }
+  }, [tab]);
+
 
   const handleStartProgram = (programId: string, programTitle: string) => {
     toast({
@@ -42,6 +53,11 @@ export default function ProgramsPage() {
     });
     router.push(`/active-workout?program=${programId}`);
   };
+  
+  const handleTabChange = (tabId: TabId) => {
+    setActiveTab(tabId);
+    router.push(`/programs?tab=${TABS[tabId].id}`);
+  }
 
   const focusedStrikeSet = {
     title: 'Focused Strike Set',
@@ -137,26 +153,6 @@ export default function ProgramsPage() {
 
   return (
     <div className="space-y-4">
-      <div className="flex justify-between items-center px-4">
-         <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="outline" className="flex items-center gap-2">
-              <ActiveIcon className="h-5 w-5 text-primary" />
-              <span className="font-semibold">{TABS[activeTab].label}</span>
-              <ChevronDown className="h-4 w-4" />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent className="w-56">
-            {Object.values(TABS).map((tab) => (
-              <DropdownMenuItem key={tab.id} onSelect={() => setActiveTab(tab.id as TabId)}>
-                <tab.icon className="mr-2 h-4 w-4" />
-                <span>{tab.label}</span>
-              </DropdownMenuItem>
-            ))}
-          </DropdownMenuContent>
-        </DropdownMenu>
-      </div>
-
       <div className="px-4">
         {renderContent()}
       </div>

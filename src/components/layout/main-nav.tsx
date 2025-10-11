@@ -16,6 +16,9 @@ import {
   Activity,
   Target,
   BarChart,
+  Bot,
+  Sparkles,
+  ChevronDown,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -31,10 +34,18 @@ import { useIsMobile } from '@/hooks/use-mobile';
 import { Button } from '../ui/button';
 import { Badge } from '../ui/badge';
 import Image from 'next/image';
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from '@/components/ui/collapsible';
+import { useState } from 'react';
+import { cn } from '@/lib/utils';
+
 
 const mainMenuItems = [
   { href: '/dashboard', label: 'Home', icon: Home },
-  { href: '/programs', label: 'Routines', icon: Dumbbell },
+  // { href: '/programs', label: 'Routines', icon: Dumbbell },
   { href: '/schedule', label: 'Schedule', icon: Calendar },
   { href: '/workouts', label: 'Stats', icon: BarChart },
   { href: '/profile', label: 'Profile', icon: User },
@@ -56,6 +67,7 @@ const mobileMenuItems = [
 export function MainNav() {
   const pathname = usePathname();
   const isMobile = useIsMobile();
+  const [isRoutinesOpen, setIsRoutinesOpen] = useState(pathname.startsWith('/programs'));
 
   if (isMobile) {
     return (
@@ -93,6 +105,53 @@ export function MainNav() {
               </Link>
             </SidebarMenuItem>
           ))}
+           <Collapsible open={isRoutinesOpen} onOpenChange={setIsRoutinesOpen}>
+                <CollapsibleTrigger asChild>
+                  <SidebarMenuButton
+                    isActive={pathname.startsWith('/programs')}
+                    className="w-full justify-start"
+                  >
+                    <Dumbbell className="mr-2 h-5 w-5" />
+                    <span>Routines</span>
+                    <ChevronDown className={cn("ml-auto h-4 w-4 shrink-0 transition-transform", isRoutinesOpen && "rotate-180")} />
+                  </SidebarMenuButton>
+                </CollapsibleTrigger>
+                <CollapsibleContent className="space-y-1 py-1 pl-7">
+                  <Link href="/programs?tab=workouts" passHref>
+                     <SidebarMenuButton
+                        isActive={pathname === '/programs' && (new URLSearchParams(window.location.search).get('tab') === 'workouts' || !new URLSearchParams(window.location.search).get('tab'))}
+                        className="w-full justify-start h-8"
+                        variant="ghost"
+                        as="a"
+                      >
+                       <Dumbbell className="mr-2 h-4 w-4" />
+                       <span>Workouts</span>
+                     </SidebarMenuButton>
+                  </Link>
+                   <Link href="/programs?tab=ai-coach" passHref>
+                     <SidebarMenuButton
+                        isActive={pathname === '/programs' && new URLSearchParams(window.location.search).get('tab') === 'ai-coach'}
+                        className="w-full justify-start h-8"
+                        variant="ghost"
+                        as="a"
+                      >
+                       <Bot className="mr-2 h-4 w-4" />
+                       <span>A.I. Coach</span>
+                     </SidebarMenuButton>
+                  </Link>
+                   <Link href="/programs?tab=custom" passHref>
+                     <SidebarMenuButton
+                        isActive={pathname === '/programs' && new URLSearchParams(window.location.search).get('tab') === 'custom'}
+                        className="w-full justify-start h-8"
+                        variant="ghost"
+                        as="a"
+                      >
+                       <Sparkles className="mr-2 h-4 w-4" />
+                       <span>Custom</span>
+                     </SidebarMenuButton>
+                  </Link>
+                </CollapsibleContent>
+              </Collapsible>
         </SidebarMenu>
       </SidebarGroup>
       <SidebarSeparator />
