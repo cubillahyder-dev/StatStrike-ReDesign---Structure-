@@ -13,7 +13,7 @@
     --popover: 0 0% 100%;
     --popover-foreground: 0 0% 3.9%;
 
-    --primary: 0 84.2% 60.2%;
+    --primary: 0 72% 51%;
     --primary-foreground: 0 0% 98%;
 
     --secondary: 0 0% 96.1%;
@@ -25,12 +25,12 @@
     --accent: 0 0% 96.1%;
     --accent-foreground: 0 0% 9%;
 
-    --destructive: 0 84.2% 60.2%;
+    --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 98%;
 
     --border: 0 0% 89.8%;
     --input: 0 0% 89.8%;
-    --ring: 0 84.2% 60.2%;
+    --ring: 0 72% 51%;
 
     --radius: 0.5rem;
 
@@ -38,24 +38,24 @@
     --sidebar-background: 240 10% 3.9%;
     --sidebar-foreground: 0 0% 98%;
     --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-accent: 0 84.2% 60.2%;
+    --sidebar-accent: 0 72% 51%;
     --sidebar-accent-foreground: 0 0% 98%;
-    --sidebar-ring: 0 84.2% 60.2%;
-    --sidebar-primary: 0 84.2% 60.2%;
+    --sidebar-ring: 0 72% 51%;
+    --sidebar-primary: 0 72% 51%;
     --sidebar-primary-foreground: 0 0% 98%;
   }
 
   .dark {
-    --background: 0 0% 3.9%;
+    --background: 0 0% 8%;
     --foreground: 0 0% 98%;
 
-    --card: 0 0% 10%;
+    --card: 0 0% 12%;
     --card-foreground: 0 0% 98%;
 
     --popover: 0 0% 3.9%;
     --popover-foreground: 0 0% 98%;
 
-    --primary: 0 84.2% 60.2%;
+    --primary: 0 72% 51%;
     --primary-foreground: 0 0% 98%;
 
     --secondary: 0 0% 14.9%;
@@ -67,21 +67,21 @@
     --accent: 0 0% 14.9%;
     --accent-foreground: 0 0% 98%;
 
-    --destructive: 0 62.8% 30.6%;
+    --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 98%;
 
     --border: 0 0% 20%;
     --input: 0 0% 14.9%;
-    --ring: 0 84.2% 60.2%;
+    --ring: 0 72% 51%;
     
     /* Custom Sidebar Colors */
-    --sidebar-background: 0 0% 3.9%;
+    --sidebar-background: 0 0% 8%;
     --sidebar-foreground: 0 0% 98%;
     --sidebar-border: 0 0% 20%;
-    --sidebar-accent: 0 84.2% 60.2%;
+    --sidebar-accent: 0 72% 51%;
     --sidebar-accent-foreground: 0 0% 98%;
-    --sidebar-ring: 0 84.2% 60.2%;
-    --sidebar-primary: 0 84.2% 60.2%;
+    --sidebar-ring: 0 72% 51%;
+    --sidebar-primary: 0 72% 51%;
     --sidebar-primary-foreground: 0 0% 98%;
   }
 }
