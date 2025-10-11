@@ -13,7 +13,7 @@
     --popover: 0 0% 3.9%;
     --popover-foreground: 0 0% 98%;
 
-    --primary: 0 72% 51%;
+    --primary: 0 84% 60%;
     --primary-foreground: 0 0% 98%;
 
     --secondary: 0 0% 14.9%;
@@ -25,23 +25,23 @@
     --accent: 0 0% 14.9%;
     --accent-foreground: 0 0% 98%;
 
-    --destructive: 0 72% 51%;
+    --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
 
     --border: 0 0% 20%;
     --input: 0 0% 14.9%;
-    --ring: 0 72% 51%;
+    --ring: 0 84% 60%;
 
     --radius: 0.5rem;
 
     /* Custom Sidebar Colors */
-    --sidebar-background: 0 0% 8%;
+    --sidebar-background: 0 0% 4%;
     --sidebar-foreground: 0 0% 98%;
     --sidebar-border: 0 0% 20%;
-    --sidebar-accent: 0 72% 51%;
+    --sidebar-accent: 0 84% 60%;
     --sidebar-accent-foreground: 0 0% 98%;
-    --sidebar-ring: 0 72% 51%;
-    --sidebar-primary: 0 72% 51%;
+    --sidebar-ring: 0 84% 60%;
+    --sidebar-primary: 0 84% 60%;
     --sidebar-primary-foreground: 0 0% 98%;
   }
 
@@ -55,7 +55,7 @@
     --popover: 0 0% 3.9%;
     --popover-foreground: 0 0% 98%;
 
-    --primary: 0 72% 51%;
+    --primary: 0 84% 60%;
     --primary-foreground: 0 0% 98%;
 
     --secondary: 0 0% 14.9%;
@@ -67,21 +67,21 @@
     --accent: 0 0% 14.9%;
     --accent-foreground: 0 0% 98%;
 
-    --destructive: 0 72% 51%;
+    --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
 
     --border: 0 0% 20%;
     --input: 0 0% 14.9%;
-    --ring: 0 72% 51%;
+    --ring: 0 84% 60%;
     
     /* Custom Sidebar Colors */
-    --sidebar-background: 0 0% 8%;
+    --sidebar-background: 0 0% 4%;
     --sidebar-foreground: 0 0% 98%;
     --sidebar-border: 0 0% 20%;
-    --sidebar-accent: 0 72% 51%;
+    --sidebar-accent: 0 84% 60%;
     --sidebar-accent-foreground: 0 0% 98%;
-    --sidebar-ring: 0 72% 51%;
-    --sidebar-primary: 0 72% 51%;
+    --sidebar-ring: 0 84% 60%;
+    --sidebar-primary: 0 84% 60%;
     --sidebar-primary-foreground: 0 0% 98%;
   }
 }
