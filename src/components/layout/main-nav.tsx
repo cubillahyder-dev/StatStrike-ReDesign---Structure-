@@ -1,4 +1,3 @@
-
 'use client';
 
 import {
@@ -39,7 +38,7 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from '@/components/ui/collapsible';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
 
 
@@ -66,8 +65,13 @@ const mobileMenuItems = [
 
 export function MainNav() {
   const pathname = usePathname();
+  const searchParams = usePathname();
   const isMobile = useIsMobile();
   const [isRoutinesOpen, setIsRoutinesOpen] = useState(pathname.startsWith('/programs'));
+
+  useEffect(() => {
+    setIsRoutinesOpen(pathname.startsWith('/programs'));
+  }, [pathname]);
 
   if (isMobile) {
     return (
@@ -106,20 +110,32 @@ export function MainNav() {
             </SidebarMenuItem>
           ))}
            <Collapsible open={isRoutinesOpen} onOpenChange={setIsRoutinesOpen}>
-                <CollapsibleTrigger asChild>
-                  <SidebarMenuButton
-                    isActive={pathname.startsWith('/programs')}
-                    className="w-full justify-start"
-                  >
-                    <Dumbbell className="mr-2 h-5 w-5" />
-                    <span>Routines</span>
-                    <ChevronDown className={cn("ml-auto h-4 w-4 shrink-0 transition-transform", isRoutinesOpen && "rotate-180")} />
-                  </SidebarMenuButton>
-                </CollapsibleTrigger>
+                <SidebarMenuItem>
+                    <Link href="/programs?tab=workouts" passHref>
+                        <SidebarMenuButton
+                            isActive={pathname.startsWith('/programs')}
+                            className="w-full justify-start"
+                            as="a"
+                        >
+                            <Dumbbell className="mr-2 h-5 w-5" />
+                            <span>Routines</span>
+                            <CollapsibleTrigger asChild>
+                                <div className="ml-auto">
+                                    <ChevronDown
+                                        className={cn(
+                                        'h-4 w-4 shrink-0 transition-transform',
+                                        isRoutinesOpen && 'rotate-180'
+                                        )}
+                                    />
+                                </div>
+                            </CollapsibleTrigger>
+                        </SidebarMenuButton>
+                    </Link>
+                </SidebarMenuItem>
                 <CollapsibleContent className="space-y-1 py-1 pl-7">
                   <Link href="/programs?tab=workouts" passHref>
                      <SidebarMenuButton
-                        isActive={pathname === '/programs' && (new URLSearchParams(window.location.search).get('tab') === 'workouts' || !new URLSearchParams(window.location.search).get('tab'))}
+                        isActive={pathname === '/programs' && (searchParams.includes('workouts') || !searchParams.includes('ai-coach') && !searchParams.includes('custom'))}
                         className="w-full justify-start h-8"
                         variant="ghost"
                         as="a"
@@ -130,7 +146,7 @@ export function MainNav() {
                   </Link>
                    <Link href="/programs?tab=ai-coach" passHref>
                      <SidebarMenuButton
-                        isActive={pathname === '/programs' && new URLSearchParams(window.location.search).get('tab') === 'ai-coach'}
+                        isActive={pathname === '/programs' && searchParams.includes('ai-coach')}
                         className="w-full justify-start h-8"
                         variant="ghost"
                         as="a"
@@ -141,7 +157,7 @@ export function MainNav() {
                   </Link>
                    <Link href="/programs?tab=custom" passHref>
                      <SidebarMenuButton
-                        isActive={pathname === '/programs' && new URLSearchParams(window.location.search).get('tab') === 'custom'}
+                        isActive={pathname === '/programs' && searchParams.includes('custom')}
                         className="w-full justify-start h-8"
                         variant="ghost"
                         as="a"
