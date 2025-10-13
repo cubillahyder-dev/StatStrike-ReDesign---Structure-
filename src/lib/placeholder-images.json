@@ -27,7 +27,7 @@
     {
       "id": "program-kicking",
       "description": "A person kicking a punching bag.",
-      "imageUrl": "/Focused_kick.jpg",
+      "imageUrl": "/Focused_kicks.jpg",
       "imageHint": "kickboxing training"
     },
     {
@@ -45,7 +45,7 @@
     {
       "id": "community-post-3",
       "description": "A scenic view from a morning run.",
-      "imageUrl": "https://images.unsplash.com/photo-1660296146402-ce70cb473615?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxydW5uaW5nJTIwdHJhaWx8ZW58MHx8fHwxNzU5NjM1MTc5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1660296146402-ce70cb473615?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxydW5uaW5nJTIwdHJhaWx8ZW58MHx8fHwxNzU5NjM1MTc5fDA&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "running trail"
     },
     {
@@ -63,25 +63,25 @@
     {
       "id": "login-image",
       "description": "A person working out in a modern gym.",
-      "imageUrl": "https://images.unsplash.com/photo-1571902943202-507ec2618e8f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxneW18ZW58MHx8fHwxNzU5NzA1OTUxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1571902943202-507ec2618e8f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxneW18ZW58MHx8fHwxNzU5NzA1OTUxfDA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "gym workout"
     },
     {
       "id": "achievement-combat",
       "description": "Two people boxing.",
-      "imageUrl": "https://images.unsplash.com/photo-1593510987185-569235a2fe65?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxib3hpbmd8ZW58MHx8fHwxNzU5NzkxMTYxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1593510987185-569235a2fe65?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxib3hpbmd8ZW58MHx8fHwxNzU5NzkxMTYxfDA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "boxing match"
     },
     {
       "id": "achievement-strength",
       "description": "A person lifting a heavy barbell.",
-      "imageUrl": "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx3ZWlnaHQlMjB0cmFpbmluZ3xlbnwwfHx8fDE3NTk3OTEzNDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx3ZWlnaHQlMjB0cmFpbmluZ3xlbnwwfHx8fDE3NTk3OTEzNDB8MA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "weight training"
     },
     {
       "id": "achievement-endurance",
       "description": "A long-distance runner on a trail.",
-      "imageUrl": "https://images.unsplash.com/photo-1475140828566-b850ac7487ea?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxlbmR1cmFuY2UlMjBydW5uaW5nfGVufDB8fHx8MTc1OTc5MTM3N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1475140828566-b850ac7487ea?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxlbmR1cmFuY2UlMjBydW5uaW5nfGVufDB8fHx8MTc1OTc5MTM3N3ww&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "endurance running"
     }
   ]
