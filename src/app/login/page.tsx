@@ -44,8 +44,8 @@ export default function LoginPage() {
             <Image
               src="/Statstrike_logo.jpg"
               alt="StatStrike Logo"
-              width={120}
-              height={120}
+              width={200}
+              height={200}
               className="mx-auto"
             />
             <h1 className="text-3xl font-bold">Login</h1>
