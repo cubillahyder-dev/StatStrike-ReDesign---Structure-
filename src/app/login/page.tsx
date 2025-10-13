@@ -42,7 +42,7 @@ export default function LoginPage() {
         <div className="mx-auto grid w-[350px] gap-6">
           <div className="grid gap-4 text-center">
             <Image
-              src="/logo.png"
+              src="/Statstrike_logo.jpg"
               alt="StatStrike Logo"
               width={100}
               height={100}
