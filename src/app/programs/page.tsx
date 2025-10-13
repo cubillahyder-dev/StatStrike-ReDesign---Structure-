@@ -21,6 +21,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const TABS = {
   WORKOUTS: { id: 'workouts', label: 'Workouts', icon: Dumbbell },
@@ -67,12 +68,20 @@ export default function ProgramsPage() {
     kcal: 200,
     image: programs.find(p => p.id === 'sparring-session')?.image
   };
+  
+  const focusedKickSet = {
+    title: 'Focused Kick Set',
+    rounds: 4,
+    minutes: 12,
+    kcal: 180,
+    image: PlaceHolderImages.find(img => img.id === 'program-kicking'),
+  };
 
   const renderContent = () => {
     switch (activeTab) {
       case 'WORKOUTS':
         return (
-          <>
+          <div className="space-y-4">
             {focusedStrikeSet.image && (
               <Card className="relative w-full overflow-hidden border-0 bg-card text-card-foreground shadow-lg rounded-lg">
                 <div className="absolute inset-0">
@@ -122,7 +131,56 @@ export default function ProgramsPage() {
                 </div>
             </Card>
             )}
-          </>
+            {focusedKickSet.image && (
+              <Card className="relative w-full overflow-hidden border-0 bg-card text-card-foreground shadow-lg rounded-lg">
+                <div className="absolute inset-0">
+                    <Image
+                      src={focusedKickSet.image.imageUrl}
+                      alt={focusedKickSet.image.description}
+                      fill
+                      className="object-cover brightness-50"
+                      data-ai-hint={focusedKickSet.image.imageHint}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                </div>
+                <div className="relative flex flex-col h-full">
+                    <CardContent className="p-6 flex-1">
+                        <div className="flex items-center justify-between">
+                            <h2 className="text-3xl font-bold text-white uppercase tracking-wider">{focusedKickSet.title}</h2>
+                            <Button variant="ghost" size="icon" className="text-white hover:text-primary">
+                                <Heart />
+                            </Button>
+                        </div>
+                    </CardContent>
+                    <CardContent className="p-6 bg-transparent">
+                        <div className="flex justify-between text-center text-white">
+                            <div>
+                                <p className="text-3xl font-bold">{focusedKickSet.rounds}</p>
+                                <p className="text-xs text-muted-foreground uppercase">RNDS</p>
+                            </div>
+                            <div>
+                                <p className="text-3xl font-bold">{focusedKickSet.minutes}</p>
+                                <p className="text-xs text-muted-foreground uppercase">MIN</p>
+                            </div>
+                            <div>
+                                <p className="text-3xl font-bold">{focusedKickSet.kcal}</p>
+                                <p className="text-xs text-muted-foreground uppercase">KCAL</p>
+                            </div>
+                        </div>
+                    </CardContent>
+                    <CardFooter className="p-0">
+                        <Button 
+                          className="w-full h-14 rounded-none rounded-b-lg text-lg bg-primary hover:bg-primary/90 text-primary-foreground"
+                          onClick={() => handleStartProgram('sparring-session', 'Focused Kick Set')}
+                        >
+                            Start workout
+                            <ArrowRight className="ml-2 h-5 w-5" />
+                        </Button>
+                    </CardFooter>
+                </div>
+            </Card>
+            )}
+          </div>
         );
       case 'AI_COACH':
         return (
