@@ -20,9 +20,9 @@
     },
     {
       "id": "program-sparring",
-      "description": "Two people sparring in a boxing ring.",
-      "imageUrl": "https://images.unsplash.com/photo-1535942811562-15d2e0323a2f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxib3hpbmclMjBtYXRjaHxlbnwwfHx8fDE3NTk4NDY1MjB8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "sparring boxing"
+      "description": "A boxer's glove hitting a red punching bag, creating a cloud of dust on impact.",
+      "imageUrl": "https://storage.googleapis.com/aifirebase/images/8a3f8a42-d52f-48eb-b1c4-90a61a6b054c.jpeg",
+      "imageHint": "boxing punch"
     },
     {
       "id": "community-post-1",
