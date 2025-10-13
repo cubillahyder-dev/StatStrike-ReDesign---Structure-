@@ -73,8 +73,8 @@ export default function ProgramsPage() {
         return (
           <>
             {focusedStrikeSet.image && (
-              <Card className="w-full overflow-hidden border-0 bg-card text-card-foreground shadow-lg rounded-lg">
-                <div className="relative h-48 w-full">
+              <Card className="relative w-full overflow-hidden border-0 bg-card text-card-foreground shadow-lg rounded-lg">
+                <div className="absolute inset-0">
                     <Image
                       src={focusedStrikeSet.image.imageUrl}
                       alt={focusedStrikeSet.image.description}
@@ -82,40 +82,43 @@ export default function ProgramsPage() {
                       className="object-cover brightness-50"
                       data-ai-hint={focusedStrikeSet.image.imageHint}
                     />
-                    <div className="absolute inset-0 flex flex-col justify-end p-6 bg-gradient-to-t from-black/60 to-transparent">
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                </div>
+                <div className="relative flex flex-col h-full">
+                    <CardContent className="p-6 flex-1">
                         <div className="flex items-center justify-between">
                             <h2 className="text-3xl font-bold text-white uppercase tracking-wider">{focusedStrikeSet.title}</h2>
                             <Button variant="ghost" size="icon" className="text-white hover:text-primary">
                                 <Heart />
                             </Button>
                         </div>
-                    </div>
+                    </CardContent>
+                    <CardContent className="p-6 bg-transparent">
+                        <div className="flex justify-between text-center text-white">
+                            <div>
+                                <p className="text-3xl font-bold">{focusedStrikeSet.rounds}</p>
+                                <p className="text-xs text-muted-foreground uppercase">RNDS</p>
+                            </div>
+                            <div>
+                                <p className="text-3xl font-bold">{focusedStrikeSet.minutes}</p>
+                                <p className="text-xs text-muted-foreground uppercase">MIN</p>
+                            </div>
+                            <div>
+                                <p className="text-3xl font-bold">{focusedStrikeSet.kcal}</p>
+                                <p className="text-xs text-muted-foreground uppercase">KCAL</p>
+                            </div>
+                        </div>
+                    </CardContent>
+                    <CardFooter className="p-0">
+                        <Button 
+                          className="w-full h-14 rounded-none rounded-b-lg text-lg bg-primary hover:bg-primary/90 text-primary-foreground"
+                          onClick={() => handleStartProgram('sparring-session', 'Focused Strike Set')}
+                        >
+                            Start workout
+                            <ArrowRight className="ml-2 h-5 w-5" />
+                        </Button>
+                    </CardFooter>
                 </div>
-                <CardContent className="p-6 bg-card">
-                    <div className="flex justify-between text-center">
-                        <div>
-                            <p className="text-3xl font-bold">{focusedStrikeSet.rounds}</p>
-                            <p className="text-xs text-muted-foreground uppercase">RNDS</p>
-                        </div>
-                        <div>
-                            <p className="text-3xl font-bold">{focusedStrikeSet.minutes}</p>
-                            <p className="text-xs text-muted-foreground uppercase">MIN</p>
-                        </div>
-                        <div>
-                            <p className="text-3xl font-bold">{focusedStrikeSet.kcal}</p>
-                            <p className="text-xs text-muted-foreground uppercase">KCAL</p>
-                        </div>
-                    </div>
-                </CardContent>
-                <CardFooter className="p-0">
-                    <Button 
-                      className="w-full h-14 rounded-none rounded-b-lg text-lg bg-primary hover:bg-primary/90 text-primary-foreground"
-                      onClick={() => handleStartProgram('sparring-session', 'Focused Strike Set')}
-                    >
-                        Start workout
-                        <ArrowRight className="ml-2 h-5 w-5" />
-                    </Button>
-                </CardFooter>
             </Card>
             )}
           </>
