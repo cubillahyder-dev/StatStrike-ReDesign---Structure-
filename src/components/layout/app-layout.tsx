@@ -32,7 +32,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 
   return (
       <div className="flex min-h-screen w-full">
-         <div className="hidden border-r bg-sidebar md:flex md:flex-col w-[280px]">
+         <div className="sticky top-0 hidden h-screen border-r bg-sidebar md:flex md:flex-col w-[280px]">
             <div className="flex h-full max-h-screen flex-col gap-2">
                  <div className="flex h-16 items-center border-b px-6">
                     <Link href="/" className="flex items-center gap-2 font-semibold">
@@ -75,7 +75,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                 </div>
             </div>
         </div>
-        <div className="flex flex-col flex-1">
+        <div className="flex flex-col flex-1 overflow-auto">
              <header className="sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-background/80 px-6 backdrop-blur-sm">
                 <div className="flex-1">
                     {/* Header content can go here if needed */}
@@ -87,4 +87,5 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       </div>
   );
 }
+
 
