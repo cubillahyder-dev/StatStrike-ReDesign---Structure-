@@ -75,7 +75,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                 </div>
             </div>
         </div>
-        <div className="flex flex-col flex-1 overflow-auto">
+        <div className="flex flex-1 flex-col">
              <header className="sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-background/80 px-6 backdrop-blur-sm">
                 <div className="flex-1">
                     {/* Header content can go here if needed */}
@@ -87,5 +87,6 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       </div>
   );
 }
+
 
 
