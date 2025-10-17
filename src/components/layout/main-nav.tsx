@@ -39,6 +39,7 @@ const mainMenuItems = [
   { href: '/dashboard', label: 'Home', icon: Home },
   { href: '/schedule', label: 'Schedule', icon: Calendar },
   { href: '/workouts', label: 'Stats', icon: BarChart },
+  { href: '/community', label: 'Community', icon: Users },
   { href: '/profile', label: 'Profile', icon: User },
 ];
 
@@ -51,7 +52,7 @@ const mobileMenuItems = [
   { href: '/dashboard', label: 'Home', icon: Home },
   { href: '/programs', label: 'Routines', icon: Dumbbell },
   { href: '/schedule', label: 'Schedule', icon: Calendar },
-  { href: '/workouts', label: 'Stats', icon: BarChart },
+  { href: '/community', label: 'Community', icon: Users },
   { href: '/profile', label: 'Profile', icon: User },
 ];
 
