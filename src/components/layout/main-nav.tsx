@@ -1,4 +1,3 @@
-
 'use client';
 
 import {
@@ -39,7 +38,6 @@ const mainMenuItems = [
   { href: '/dashboard', label: 'Home', icon: Home },
   { href: '/schedule', label: 'Schedule', icon: Calendar },
   { href: '/workouts', label: 'Stats', icon: BarChart },
-  { href: '/community', label: 'Community', icon: Users },
   { href: '/profile', label: 'Profile', icon: User },
 ];
 
@@ -52,7 +50,6 @@ const mobileMenuItems = [
   { href: '/dashboard', label: 'Home', icon: Home },
   { href: '/programs', label: 'Routines', icon: Dumbbell },
   { href: '/schedule', label: 'Schedule', icon: Calendar },
-  { href: '/community', label: 'Community', icon: Users },
   { href: '/profile', label: 'Profile', icon: User },
 ];
 
@@ -69,7 +66,7 @@ export function MainNav() {
   if (isMobile) {
     return (
       <div className="fixed bottom-0 left-0 z-50 h-20 w-full border-t bg-card">
-        <div className="mx-auto grid h-full grid-cols-5">
+        <div className="mx-auto grid h-full grid-cols-4">
           {mobileMenuItems.map((item) => (
             <Link
               href={item.href}
