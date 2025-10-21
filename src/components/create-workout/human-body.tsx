@@ -71,9 +71,7 @@ export function HumanBody({ selectedMuscles = [], onMuscleChange }: HumanBodyPro
                 <MusclePath name="shoulders" isSelected={selectedMuscles.includes('shoulders')} onMuscleClick={handleClick} d="M145 80 L155 130 L120 90 Z" />
 
                 {/* Chest */}
-                <MusclePath name="chest" isSelected={selectedMuscles.includes('chest')} onMuscleClick={handleClick} d="M80 90 L100 65 L120 90 L100 160 Z" />
-                <MusclePath name="chest" isSelected={selectedMuscles.includes('chest')} onMuscleClick={handleClick} d="M80 90 L100 160 L90 170 Z" />
-                <MusclePath name="chest" isSelected={selectedMuscles.includes('chest')} onMuscleClick={handleClick} d="M120 90 L100 160 L110 170 Z" />
+                <MusclePath name="chest" isSelected={selectedMuscles.includes('chest')} onMuscleClick={handleClick} d="M80,90 L120,90 L120,100 L100,160 L80,100 Z" />
 
 
                 {/* Biceps */}
