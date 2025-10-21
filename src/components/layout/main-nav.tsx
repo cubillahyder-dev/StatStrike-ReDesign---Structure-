@@ -37,6 +37,7 @@ import { Separator } from '@/components/ui/separator';
 
 const mainMenuItems = [
   { href: '/dashboard', label: 'Home', icon: Home },
+  { href: '/create-workout', label: 'A.I. Coach', icon: Bot },
 ];
 
 const workoutMenuItems = [
@@ -54,6 +55,7 @@ const profileMenuItems = [
 const mobileMenuItems = [
   { href: '/dashboard', label: 'Home', icon: Home },
   { href: '/programs', label: 'Workout', icon: Dumbbell },
+  { href: '/create-workout', label: 'A.I. Coach', icon: Bot },
   { href: '/profile', label: 'Profile', icon: User },
 ];
 
@@ -75,7 +77,7 @@ export function MainNav() {
   if (isMobile) {
     return (
       <div className="fixed bottom-0 left-0 z-50 h-20 w-full border-t bg-card">
-        <div className="mx-auto grid h-full max-w-lg grid-cols-3">
+        <div className="mx-auto grid h-full max-w-lg grid-cols-4">
           {mobileMenuItems.map((item) => {
             const isActive = item.href === '/dashboard' ? pathname === item.href : pathname.startsWith(item.href);
             return (
