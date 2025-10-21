@@ -390,158 +390,148 @@ export default function ProgramsPage() {
             ))}
           </div>
         </TabsContent>
-        <TabsContent value="schedule">
-            <Tabs defaultValue="upcoming" className="space-y-4">
-              <TabsList>
-                <TabsTrigger value="upcoming">Upcoming</TabsTrigger>
-                <TabsTrigger value="history">History</TabsTrigger>
-              </TabsList>
-              <TabsContent value="upcoming">
-                 <Card>
-                    <CardHeader>
-                      <CardTitle>Workout Calendar</CardTitle>
-                      <CardDescription>
-                        View your schedule and click a date to add a workout.
-                      </CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                      <Calendar
-                        mode="multiple"
-                        selected={scheduledDays}
-                        onDayClick={handleDayClick}
-                        className="p-0 [&_button]:h-12 [&_button]:w-12 [&_td]:w-12"
-                        components={{
-                          DayContent: ({ date }) => {
-                            const workoutsOnDay = scheduledWorkouts.filter(
-                              (w) => format(new Date(w.date), 'yyyy-MM-dd') === format(date, 'yyyy-MM-dd')
-                            );
-                            return (
-                              <div className="relative h-full w-full">
-                                <span className="relative z-10">{format(date, 'd')}</span>
-                                {workoutsOnDay.length > 0 && (
-                                    <div className="absolute bottom-1 left-1/2 -translate-x-1/2 flex space-x-1">
-                                        {workoutsOnDay.slice(0, 3).map((w, i) => (
-                                            <div key={i} className="h-1.5 w-1.5 rounded-full bg-primary" />
-                                        ))}
-                                    </div>
-                                )}
-                              </div>
-                            );
-                          },
-                        }}
-                      />
-                    </CardContent>
-                  </Card>
-                  <Card>
-                    <CardHeader>
-                      <CardTitle>Upcoming Workouts</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      {scheduledWorkouts.filter(w => new Date(w.date) >= new Date()).length > 0 ? (
-                        <ul className="space-y-2">
-                          {scheduledWorkouts.filter(w => new Date(w.date) >= new Date()).map(w => (
-                             <li key={w.id} className="flex items-center justify-between p-2 rounded-md hover:bg-muted/50">
-                               <div>
-                                 <p className="font-semibold">{w.exercise}</p>
-                                 <p className="text-sm text-muted-foreground">{format(new Date(w.date), "PPP 'at' p")}</p>
-                               </div>
-                               <Button variant="ghost" size="icon" onClick={() => handleDelete(w.id)}>
-                                 <Trash2 className="h-4 w-4" />
-                               </Button>
-                             </li>
-                           ))}
-                        </ul>
-                      ) : (
-                        <p className="text-muted-foreground text-center">No upcoming workouts scheduled.</p>
-                      )}
-                    </CardContent>
-                  </Card>
-              </TabsContent>
-              <TabsContent value="history">
-                 <Card>
-                    <CardHeader>
-                      <CardTitle>Workout History</CardTitle>
-                      <CardDescription>Review your past workout sessions.</CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                      <Table>
-                        <TableHeader>
-                          <TableRow>
-                            <TableHead>Exercise</TableHead>
-                            <TableHead>Date</TableHead>
-                            <TableHead>Duration</TableHead>
-                            <TableHead>Intensity</TableHead>
-                          </TableRow>
-                        </TableHeader>
-                        <TableBody>
-                          {paginatedHistory.map((workout, index) => (
-                            <TableRow key={index}>
-                              <TableCell className="font-medium">{workout.exercise}</TableCell>
-                              <TableCell>{workout.date}</TableCell>
-                              <TableCell>{workout.duration}</TableCell>
-                              <TableCell className="capitalize">{workout.intensity}</TableCell>
-                            </TableRow>
-                          ))}
-                        </TableBody>
-                      </Table>
-                      {workoutHistory.length === 0 && (
-                        <div className="text-center p-8 text-muted-foreground">
-                          You have no workout history yet.
-                        </div>
-                      )}
-                    </CardContent>
-                    {totalPages > 1 && (
-                      <CardFooter className="flex items-center justify-between">
-                        <Button
-                          variant="outline"
-                          onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
-                          disabled={currentPage === 1}
-                        >
-                          <ChevronLeft className="mr-2" />
-                          Previous
-                        </Button>
-                        <span className="text-sm text-muted-foreground">
-                          Page {currentPage} of {totalPages}
-                        </span>
-                        <Button
-                          variant="outline"
-                          onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
-                          disabled={currentPage === totalPages}
-                        >
-                          Next
-                          <ChevronRight className="ml-2" />
-                        </Button>
-                      </CardFooter>
+        <TabsContent value="schedule" className="space-y-4">
+            <Card>
+                <CardHeader>
+                    <CardTitle>Workout Calendar</CardTitle>
+                    <CardDescription>
+                    View your schedule and click a date to add a workout.
+                    </CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <Calendar
+                    mode="multiple"
+                    selected={scheduledDays}
+                    onDayClick={handleDayClick}
+                    className="p-0 [&_button]:h-12 [&_button]:w-12 [&_td]:w-12"
+                    components={{
+                        DayContent: ({ date }) => {
+                        const workoutsOnDay = scheduledWorkouts.filter(
+                            (w) => format(new Date(w.date), 'yyyy-MM-dd') === format(date, 'yyyy-MM-dd')
+                        );
+                        return (
+                            <div className="relative h-full w-full">
+                            <span className="relative z-10">{format(date, 'd')}</span>
+                            {workoutsOnDay.length > 0 && (
+                                <div className="absolute bottom-1 left-1/2 -translate-x-1/2 flex space-x-1">
+                                    {workoutsOnDay.slice(0, 3).map((w, i) => (
+                                        <div key={i} className="h-1.5 w-1.5 rounded-full bg-primary" />
+                                    ))}
+                                </div>
+                            )}
+                            </div>
+                        );
+                        },
+                    }}
+                    />
+                </CardContent>
+            </Card>
+            <Card>
+                <CardHeader>
+                    <CardTitle>Upcoming Workouts</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    {scheduledWorkouts.filter(w => new Date(w.date) >= new Date()).length > 0 ? (
+                    <ul className="space-y-2">
+                        {scheduledWorkouts.filter(w => new Date(w.date) >= new Date()).map(w => (
+                            <li key={w.id} className="flex items-center justify-between p-2 rounded-md hover:bg-muted/50">
+                            <div>
+                                <p className="font-semibold">{w.exercise}</p>
+                                <p className="text-sm text-muted-foreground">{format(new Date(w.date), "PPP 'at' p")}</p>
+                            </div>
+                            <Button variant="ghost" size="icon" onClick={() => handleDelete(w.id)}>
+                                <Trash2 className="h-4 w-4" />
+                            </Button>
+                            </li>
+                        ))}
+                    </ul>
+                    ) : (
+                    <p className="text-muted-foreground text-center">No upcoming workouts scheduled.</p>
                     )}
-                 </Card>
-              </TabsContent>
-            </Tabs>
+                </CardContent>
+            </Card>
+            <Card>
+                <CardHeader>
+                    <CardTitle>Workout History</CardTitle>
+                    <CardDescription>Review your past workout sessions.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <Table>
+                    <TableHeader>
+                        <TableRow>
+                        <TableHead>Exercise</TableHead>
+                        <TableHead>Date</TableHead>
+                        <TableHead>Duration</TableHead>
+                        <TableHead>Intensity</TableHead>
+                        </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                        {paginatedHistory.map((workout, index) => (
+                        <TableRow key={index}>
+                            <TableCell className="font-medium">{workout.exercise}</TableCell>
+                            <TableCell>{workout.date}</TableCell>
+                            <TableCell>{workout.duration}</TableCell>
+                            <TableCell className="capitalize">{workout.intensity}</TableCell>
+                        </TableRow>
+                        ))}
+                    </TableBody>
+                    </Table>
+                    {workoutHistory.length === 0 && (
+                    <div className="text-center p-8 text-muted-foreground">
+                        You have no workout history yet.
+                    </div>
+                    )}
+                </CardContent>
+                {totalPages > 1 && (
+                    <CardFooter className="flex items-center justify-between">
+                    <Button
+                        variant="outline"
+                        onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+                        disabled={currentPage === 1}
+                    >
+                        <ChevronLeft className="mr-2" />
+                        Previous
+                    </Button>
+                    <span className="text-sm text-muted-foreground">
+                        Page {currentPage} of {totalPages}
+                    </span>
+                    <Button
+                        variant="outline"
+                        onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
+                        disabled={currentPage === totalPages}
+                    >
+                        Next
+                        <ChevronRight className="ml-2" />
+                    </Button>
+                    </CardFooter>
+                )}
+            </Card>
             <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
                 <DialogContent>
-                  <DialogHeader>
+                    <DialogHeader>
                     <DialogTitle>Schedule or Log a Workout</DialogTitle>
                     <DialogDescription>
-                      Selected date: {date ? format(date, 'PPP') : 'No date selected'}.
+                        Selected date: {date ? format(date, 'PPP') : 'No date selected'}.
                     </DialogDescription>
-                  </DialogHeader>
-                  <div className="space-y-4 py-4">
-                     <div className="space-y-2">
+                    </DialogHeader>
+                    <div className="space-y-4 py-4">
+                        <div className="space-y-2">
                         <Label htmlFor="exercise-type">Exercise Type</Label>
                         <Input id="exercise-type" placeholder="e.g. Bench Press, Running" value={exercise} onChange={e => setExercise(e.target.value)} />
                     </div>
-                     <div className="space-y-2">
+                        <div className="space-y-2">
                         <Label htmlFor="time">Time</Label>
                         <Input id="time" type="time" value={time} onChange={e => setTime(e.target.value)} />
-                     </div>
-                     <p className="text-sm text-muted-foreground pt-2">For past workouts, please fill in duration and intensity.</p>
+                        </div>
+                        <p className="text-sm text-muted-foreground pt-2">For past workouts, please fill in duration and intensity.</p>
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <div className="space-y-2">
-                          <Label htmlFor="duration-hours">Hours</Label>
-                          <Input id="duration-hours" type="number" placeholder="e.g., 1" value={durationHours} onChange={e => setDurationHours(e.target.value)} />
+                            <Label htmlFor="duration-hours">Hours</Label>
+                            <Input id="duration-hours" type="number" placeholder="e.g., 1" value={durationHours} onChange={e => setDurationHours(e.target.value)} />
                         </div>
                         <div className="space-y-2">
-                          <Label htmlFor="duration-minutes">Minutes</Label>
-                          <Input id="duration-minutes" type="number" placeholder="e.g., 30" value={durationMinutes} onChange={e => setDurationMinutes(e.target.value)} />
+                            <Label htmlFor="duration-minutes">Minutes</Label>
+                            <Input id="duration-minutes" type="number" placeholder="e.g., 30" value={durationMinutes} onChange={e => setDurationMinutes(e.target.value)} />
                         </div>
                     </div>
                     <div className="space-y-2">
@@ -566,13 +556,13 @@ export default function ProgramsPage() {
                         onChange={e => setNotes(e.target.value)}
                         />
                     </div>
-                  </div>
-                  <DialogFooter>
+                    </div>
+                    <DialogFooter>
                     <Button variant="outline" onClick={() => setIsFormOpen(false)}>Cancel</Button>
                     <Button onClick={handleSaveWorkout}>Save</Button>
-                  </DialogFooter>
+                    </DialogFooter>
                 </DialogContent>
-          </Dialog>
+            </Dialog>
         </TabsContent>
         <TabsContent value="ai-coach">
          <Card className="w-full">
@@ -592,7 +582,3 @@ export default function ProgramsPage() {
     </div>
   );
 }
-
-    
-
-    
