@@ -45,11 +45,11 @@ export function HumanBody({ selectedMuscles = [], onMuscleChange }: HumanBodyPro
   };
   
   return (
-    <div className="flex justify-center items-start gap-4">
+    <div className="flex justify-center items-start gap-8">
       {/* Front View */}
       <svg
-        width="200"
-        height="400"
+        width="150"
+        height="300"
         viewBox="0 0 200 400"
         xmlns="http://www.w3.org/2000/svg"
         onClick={(e:any) => e.stopPropagation()}
@@ -117,8 +117,8 @@ export function HumanBody({ selectedMuscles = [], onMuscleChange }: HumanBodyPro
 
       {/* Back View */}
       <svg
-        width="200"
-        height="400"
+        width="150"
+        height="300"
         viewBox="0 0 200 400"
         xmlns="http://www.w3.org/2000/svg"
         onClick={(e: any) => e.stopPropagation()}
