@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useEffect } from 'react';
@@ -26,7 +27,6 @@ import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 
 const profileFormSchema = z.object({
-  username: z.string().min(2, 'Username must be at least 2 characters.'),
   fullName: z.string().min(2, 'Full name must be at least 2 characters.'),
   bio: z.string().max(160, 'Bio must not exceed 160 characters.').optional(),
   fitnessLevel: z.enum(['beginner', 'intermediate', 'advanced']),
@@ -62,19 +62,6 @@ export function ProfileForm({ initialData, onUpdate }: ProfileFormProps) {
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-        <FormField
-          control={form.control}
-          name="username"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Username</FormLabel>
-              <FormControl>
-                <Input placeholder="Your username" {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
         <FormField
           control={form.control}
           name="fullName"

@@ -60,7 +60,6 @@ const userPosts = [
 
 export default function ProfilePage() {
   const [profileData, setProfileData] = useState<ProfileFormValues>({
-    username: 'John Doe',
     fullName: 'John Doe',
     bio: 'Pushing limits and breaking sweat.',
     fitnessLevel: 'intermediate',
@@ -75,7 +74,7 @@ export default function ProfilePage() {
           <AvatarFallback>{profileData.fullName.split(' ').map(n => n[0]).join('')}</AvatarFallback>
         </Avatar>
         <div className="text-center sm:text-left">
-          <h1 className="text-3xl font-bold">{profileData.username}</h1>
+          <h1 className="text-3xl font-bold">{profileData.fullName}</h1>
           <p className="text-sm text-muted-foreground">
             {profileData.bio}
           </p>
