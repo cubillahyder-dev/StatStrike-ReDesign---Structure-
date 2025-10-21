@@ -19,6 +19,14 @@ import { ProfileForm, type ProfileFormValues } from '@/components/profile/profil
 import { Badge } from '@/components/ui/badge';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog';
 
 const recentWorkouts = [
     { exercise: 'Heavy Bag', duration: '30 min', intensity: 'High', date: 'Today' },
@@ -73,9 +81,22 @@ export default function ProfilePage() {
             {profileData.bio}
           </p>
         </div>
-        <Button variant="outline" size="icon" className="ml-auto hidden sm:flex">
-          <Edit className="h-4 w-4" />
-        </Button>
+        <Dialog>
+          <DialogTrigger asChild>
+            <Button variant="outline" size="icon" className="ml-auto shrink-0">
+              <Edit className="h-4 w-4" />
+            </Button>
+          </DialogTrigger>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Edit Profile</DialogTitle>
+              <DialogDescription>
+                Make changes to your profile here. Click save when you're done.
+              </DialogDescription>
+            </DialogHeader>
+            <ProfileForm initialData={profileData} onUpdate={setProfileData} />
+          </DialogContent>
+        </Dialog>
       </div>
 
       <Separator />
@@ -124,19 +145,8 @@ export default function ProfilePage() {
         </Card>
       </div>
 
-      {/* Profile Details and Recent Activity */}
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-        <div className="lg:col-span-2">
-            <Card>
-                <CardHeader>
-                    <CardTitle>Profile Details</CardTitle>
-                    <CardDescription>Manage your personal information and preferences.</CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <ProfileForm initialData={profileData} onUpdate={setProfileData} />
-                </CardContent>
-            </Card>
-        </div>
+      {/* Recent Activity */}
+      <div className="grid grid-cols-1 gap-8">
         <div>
            <Card>
                 <CardHeader>
