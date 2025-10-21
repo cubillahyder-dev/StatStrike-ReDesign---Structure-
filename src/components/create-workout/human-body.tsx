@@ -54,7 +54,7 @@ export function HumanBody({ selectedMuscles = [], onMuscleChange }: HumanBodyPro
             xmlns="http://www.w3.org/2000/svg"
         >
         {/* Front View */}
-        <g transform="translate(40, 0)">
+        <g transform="translate(10, 0)">
             {/* Shoulders */}
             <MusclePath name="shoulders" isSelected={selectedMuscles.includes('shoulders')} onMuscleClick={handleClick} d="M110 115 C 80 130, 80 170, 110 180 L 130 175 L 135 120 Z" />
             <MusclePath name="shoulders" isSelected={selectedMuscles.includes('shoulders')} onMuscleClick={handleClick} d="M290 115 C 320 130, 320 170, 290 180 L 270 175 L 265 120 Z" />
@@ -78,7 +78,7 @@ export function HumanBody({ selectedMuscles = [], onMuscleChange }: HumanBodyPro
         </g>
         
         {/* Back View */}
-        <g transform="translate(260, 0)">
+        <g transform="translate(230, 0)">
             {/* Traps */}
             <MusclePath name="traps" isSelected={selectedMuscles.includes('traps')} onMuscleClick={handleClick} d="M120 120 C 130 150, 150 160, 150 160 H 250 C 250 160, 270 150, 280 120 L 240 115 L 200 130 L 160 115 Z" />
             {/* Shoulders (Rear Delts) */}
