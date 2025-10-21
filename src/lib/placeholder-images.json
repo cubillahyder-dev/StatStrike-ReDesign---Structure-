@@ -15,7 +15,7 @@
     {
       "id": "program-flexibility",
       "description": "A person doing yoga poses.",
-      "imageUrl": "https://images.unsplash.com/photo-1552196634-24a18d82ac56?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx5b2dhJTIwc3RyZXRjaHxlbnwwfHx8fDE3NTk2MzUxODB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1552196634-24a18d82ac56?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx5b2dhJTIwc3RyZXRjaHxlbnwwfHx8fDE3NTk2MzUxODB8MA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "yoga stretch"
     },
     {
@@ -57,7 +57,7 @@
     {
       "id": "user-avatar-1",
       "description": "Avatar for a user.",
-      "imageUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NTk2MjQ1ODZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NTk2MjQ1ODZ8MA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "person portrait"
     },
     {
@@ -83,6 +83,12 @@
       "description": "A long-distance runner on a trail.",
       "imageUrl": "https://images.unsplash.com/photo-1475140828566-b850ac7487ea?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxlbmR1cmFuY2UlMjBydW5uaW5nfGVufDB8fHx8MTc1OTc5MTM3N3ww&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "endurance running"
+    },
+    {
+      "id": "human-anatomy",
+      "description": "A diagram of human anatomy for workout selection.",
+      "imageUrl": "/human-anatomy.png",
+      "imageHint": "human anatomy"
     }
   ]
 }

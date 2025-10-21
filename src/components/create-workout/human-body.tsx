@@ -2,6 +2,7 @@
 import { cn } from '@/lib/utils';
 import React from 'react';
 import Image from 'next/image';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 type Muscle =
   | 'chest'
@@ -45,14 +46,17 @@ export function HumanBody({ selectedMuscles = [], onMuscleChange }: HumanBodyPro
     onMuscleChange(muscle, isSelected);
   };
   
+  const anatomyImage = PlaceHolderImages.find(img => img.id === 'human-anatomy');
+
   return (
     <div className="relative w-full max-w-[300px] mx-auto aspect-[1/1.6]">
-        <Image 
-            src="/human-anatomy.png"
-            alt="Human anatomy"
+        {anatomyImage && <Image 
+            src={anatomyImage.imageUrl}
+            alt={anatomyImage.description}
             fill
             className="object-contain pointer-events-none"
-        />
+            data-ai-hint={anatomyImage.imageHint}
+        />}
         <svg
             className="absolute top-0 left-0 w-full h-full"
             viewBox="0 0 500 800"
