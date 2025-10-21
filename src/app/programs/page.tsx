@@ -14,7 +14,7 @@ import {
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
 import { programs } from '@/lib/workout-data';
-import { Dumbbell, Bot, Sparkles, Heart, ArrowRight, ChevronDown, Calendar as CalendarIcon, Clock, Trash2, History, Plus, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Bot, ArrowRight, Trash2, History, Plus, ChevronLeft, ChevronRight } from 'lucide-react';
 import Link from 'next/link';
 import { useState, useEffect, useMemo } from 'react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -56,6 +56,7 @@ type ScheduledWorkout = {
   id: string;
   exercise: string;
   date: string; // ISO string
+  notes?: string;
 };
 
 type Workout = {
@@ -174,6 +175,7 @@ export default function ProgramsPage() {
         id: `workout-${Date.now()}`,
         exercise,
         date: scheduledDateTime.toISOString(),
+        notes,
       };
       
       const updatedScheduled = [...scheduledWorkouts, newScheduledWorkout].sort((a,b) => new Date(a.date).getTime() - new Date(b.date).getTime());
@@ -277,9 +279,6 @@ export default function ProgramsPage() {
                     <CardContent className="p-6 flex-1">
                         <div className="flex items-center justify-between">
                             <h2 className="text-3xl font-bold text-white uppercase tracking-wider">{focusedStrikeSet.title}</h2>
-                            <Button variant="ghost" size="icon" className="text-white hover:text-primary">
-                                <Heart />
-                            </Button>
                         </div>
                     </CardContent>
                     <CardContent className="p-6 bg-transparent">
@@ -326,9 +325,6 @@ export default function ProgramsPage() {
                     <CardContent className="p-6 flex-1">
                         <div className="flex items-center justify-between">
                             <h2 className="text-3xl font-bold text-white uppercase tracking-wider">{focusedKickSet.title}</h2>
-                            <Button variant="ghost" size="icon" className="text-white hover:text-primary">
-                                <Heart />
-                            </Button>
                         </div>
                     </CardContent>
                     <CardContent className="p-6 bg-transparent">
@@ -441,12 +437,15 @@ export default function ProgramsPage() {
                 </CardHeader>
                 <CardContent>
                     {scheduledWorkouts.filter(w => new Date(w.date) >= new Date()).length > 0 ? (
-                    <ul className="space-y-2">
+                    <ul className="space-y-4">
                         {scheduledWorkouts.filter(w => new Date(w.date) >= new Date()).map(w => (
-                            <li key={w.id} className="flex items-center justify-between p-2 rounded-md hover:bg-muted/50">
-                            <div>
+                            <li key={w.id} className="flex items-start justify-between p-3 rounded-md hover:bg-muted/50">
+                            <div className="flex-1">
                                 <p className="font-semibold">{w.exercise}</p>
                                 <p className="text-sm text-muted-foreground">{format(new Date(w.date), "PPP 'at' p")}</p>
+                                {w.notes && (
+                                    <p className="text-sm text-muted-foreground mt-1 italic">Note: "{w.notes}"</p>
+                                )}
                             </div>
                             <Button variant="ghost" size="icon" onClick={() => handleDelete(w.id)}>
                                 <Trash2 className="h-4 w-4" />
@@ -455,7 +454,7 @@ export default function ProgramsPage() {
                         ))}
                     </ul>
                     ) : (
-                    <p className="text-muted-foreground text-center">No upcoming workouts scheduled.</p>
+                    <p className="text-muted-foreground text-center py-4">No upcoming workouts scheduled.</p>
                     )}
                 </CardContent>
             </Card>
@@ -594,5 +593,4 @@ export default function ProgramsPage() {
   );
 }
 
-
-
+    
