@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function CreateWorkoutPage() {
   return (
-    <div className="mx-auto max-w-4xl space-y-6">
+    <div className="mx-auto max-w-5xl space-y-6">
       <div className="space-y-2 text-center">
         <Sparkles className="mx-auto h-12 w-12 text-primary" />
         <h1 className="text-3xl font-bold tracking-tight">AI Personal Trainer</h1>

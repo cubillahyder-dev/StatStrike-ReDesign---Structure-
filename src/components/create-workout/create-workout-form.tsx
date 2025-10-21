@@ -122,31 +122,29 @@ export function CreateWorkoutForm() {
         <CardContent className="pt-6">
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-                <div className="space-y-6">
-                   <FormField
-                    control={form.control}
-                    name="muscleGroups"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Target Muscle Groups</FormLabel>
-                        <FormControl>
-                          <HumanBody 
-                            selectedMuscles={field.value}
-                            onMuscleChange={(muscle, isSelected) => {
-                              const current = field.value || [];
-                              const newMuscles = isSelected
-                                ? [...current, muscle]
-                                : current.filter(m => m !== muscle);
-                              field.onChange(newMuscles);
-                            }}
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+                <FormField
+                  control={form.control}
+                  name="muscleGroups"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Target Muscle Groups</FormLabel>
+                      <FormControl>
+                        <HumanBody 
+                          selectedMuscles={field.value as any[]}
+                          onMuscleChange={(muscle, isSelected) => {
+                            const current = field.value || [];
+                            const newMuscles = isSelected
+                              ? [...current, muscle]
+                              : current.filter(m => m !== muscle);
+                            field.onChange(newMuscles);
+                          }}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
                  <div className="space-y-6">
                     <FormField
                     control={form.control}
@@ -192,11 +190,11 @@ export function CreateWorkoutForm() {
                   />
                    <div className="space-y-2">
                       <FormLabel>Selected Muscles</FormLabel>
-                      <div className="flex flex-wrap gap-2">
+                      <div className="flex flex-wrap gap-2 min-h-6">
                         {selectedMuscles.length > 0 ? selectedMuscles.map(muscle => (
-                          <Badge key={muscle} variant="secondary" className="capitalize">{muscle}</Badge>
+                          <Badge key={muscle} variant="secondary" className="capitalize">{muscle.replace(/_/g, ' ')}</Badge>
                         )) : (
-                          <p className="text-sm text-muted-foreground">No muscles selected.</p>
+                          <p className="text-sm text-muted-foreground">Click on the anatomy model to select muscles.</p>
                         )}
                       </div>
                    </div>
