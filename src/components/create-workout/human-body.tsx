@@ -1,3 +1,4 @@
+
 'use client';
 import { cn } from '@/lib/utils';
 import React from 'react';
@@ -48,6 +49,7 @@ export function HumanBody({ selectedMuscles = [], onMuscleChange }: HumanBodyPro
   
   return (
     <div className="flex flex-col md:flex-row justify-center items-start gap-8 md:gap-16 w-full">
+      {/* Front View */}
       <div className="w-full max-w-[250px] text-center">
         <h3 className="text-lg font-semibold mb-2">Front</h3>
         <div className="relative aspect-[250/500]">
@@ -93,6 +95,7 @@ export function HumanBody({ selectedMuscles = [], onMuscleChange }: HumanBodyPro
         </div>
       </div>
       
+      {/* Back View */}
       <div className="w-full max-w-[250px] text-center">
         <h3 className="text-lg font-semibold mb-2">Back</h3>
         <div className="relative aspect-[250/500]">
