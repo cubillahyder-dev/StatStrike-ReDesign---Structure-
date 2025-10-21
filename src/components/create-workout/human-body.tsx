@@ -129,7 +129,7 @@ export function HumanBody({ selectedMuscles = [], onMuscleChange }: HumanBodyPro
                 <MusclePath name="glutes" isSelected={selectedMuscles.includes('glutes')} onMuscleClick={handleClick} d="M85 235 L115 235 L115 280 L85 280 Z" />
                 
                 {/* Hamstrings */}
-                <MusclePath name="hamstrings" isSelected={selectedMusacles.includes('hamstrings')} onMuscleClick={handleClick} d="M85 285 L115 285 L115 350 L85 350 Z" />
+                <MusclePath name="hamstrings" isSelected={selectedMuscles.includes('hamstrings')} onMuscleClick={handleClick} d="M85 285 L115 285 L115 350 L85 350 Z" />
                 
                 {/* Calves */}
                 <MusclePath name="calves" isSelected={selectedMuscles.includes('calves')} onMuscleClick={handleClick} d="M90 360 L 110 360 L 110 420 L 90 420 Z" />
@@ -140,5 +140,3 @@ export function HumanBody({ selectedMuscles = [], onMuscleChange }: HumanBodyPro
     </div>
   );
 }
-
-    
