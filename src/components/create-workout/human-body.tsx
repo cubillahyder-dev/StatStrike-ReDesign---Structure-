@@ -53,7 +53,7 @@ export function HumanBody({ selectedMuscles = [], onMuscleChange }: HumanBodyPro
         <div className="relative aspect-[250/500]">
           <svg
               className="absolute top-0 left-0 w-full h-full"
-              viewBox="0 0 250 500"
+              viewBox="0 0 250 550"
               xmlns="http://www.w3.org/2000/svg"
           >
             <g transform="translate(15, 20)">
@@ -71,7 +71,7 @@ export function HumanBody({ selectedMuscles = [], onMuscleChange }: HumanBodyPro
                 {/* Abs */}
                 <MusclePath name="abs" isSelected={selectedMuscles.includes('abs')} onMuscleClick={handleClick} d="M80 195 H 140 L 135 280 C 130 290, 110 295, 110 295 C 110 295, 90 290, 85 280 Z" />
                 {/* Quads */}
-                <MusclePath name="quads" isSelected={selectedMuscles.includes('quads')} onMuscleClick={handleClick} d="M85 300 H 135 L 125 430 C 120 440, 110 445, 110 445 C 110 445, 100 440, 95 430 Z" />
+                <MusclePath name="quads" isSelected={selectedMuscles.includes('quads')} onMuscleClick={handleClick} d="M85 300 L 135 300 L 130 430 C 125 440, 110 445, 110 445 C 110 445, 95 440, 90 430 Z" />
                 {/* Calves */}
                 <MusclePath name="calves" isSelected={selectedMuscles.includes('calves')} onMuscleClick={handleClick} d="M85 450 L 70 520 L 100 520 L 100 450 Z" />
                 <MusclePath name="calves" isSelected={selectedMuscles.includes('calves')} onMuscleClick={handleClick} d="M135 450 L 150 520 L 120 520 L 120 450 Z" />
@@ -85,7 +85,7 @@ export function HumanBody({ selectedMuscles = [], onMuscleChange }: HumanBodyPro
         <div className="relative aspect-[250/500]">
            <svg
               className="absolute top-0 left-0 w-full h-full"
-              viewBox="0 0 250 500"
+              viewBox="0 0 250 550"
               xmlns="http://www.w3.org/2000/svg"
             >
               <g transform="translate(15, 20)">
