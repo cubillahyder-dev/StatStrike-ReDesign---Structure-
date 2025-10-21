@@ -29,7 +29,7 @@ export type GeneratePersonalizedWorkoutInput = z.infer<
 >;
 
 const GeneratePersonalizedWorkoutOutputSchema = z.object({
-  workoutRoutine: z.string().describe('The generated workout routine.'),
+  workoutRoutine: z.string().describe('The generated workout routine. This should be formatted in Markdown. Include specific exercises, sets, reps, and rest times. For example: ### Day 1: Chest & Triceps\n\n**Barbell Bench Press**\n- 4 sets of 8-12 reps\n- Rest: 60-90 seconds'),
 });
 export type GeneratePersonalizedWorkoutOutput = z.infer<
   typeof GeneratePersonalizedWorkoutOutputSchema
@@ -47,13 +47,28 @@ const prompt = ai.definePrompt({
   output: {schema: GeneratePersonalizedWorkoutOutputSchema},
   prompt: `You are an expert personal trainer.
 
-You will use this information to generate a workout routine.
+You will use this information to generate a detailed, structured workout routine.
 
 User Preferences: {{{preferences}}}
 Fitness Level: {{{fitnessLevel}}}
 Logged Data: {{{loggedData}}}
 
-Generate a workout routine that is tailored to the user's preferences, fitness level, and logged data. Be specific about sets, reps, and provide instructions for each exercise.
+Generate a workout routine that is tailored to the user's preferences, fitness level, and logged data. 
+The output should be formatted in Markdown. 
+Be specific about sets, reps, and provide instructions for each exercise. Organize the response by day or muscle group.
+
+Example Format:
+### Day 1: Chest & Triceps
+
+**Barbell Bench Press**
+- 4 sets of 8-12 reps
+- Rest: 60-90 seconds
+
+**Incline Dumbbell Press**
+- 3 sets of 10-15 reps
+- Rest: 60 seconds
+
+... continue for all exercises.
 
 Workout Routine:`,
 });

@@ -28,9 +28,11 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Loader2, Sparkles, Save } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
+import { HumanBody } from './human-body';
+import { Badge } from '../ui/badge';
 
 const formSchema = z.object({
-  preferences: z.string().min(10, 'Please describe your preferences in more detail.'),
+  muscleGroups: z.array(z.string()).min(1, 'Please select at least one muscle group.'),
   fitnessLevel: z.enum(['beginner', 'intermediate', 'advanced']),
   loggedData: z.string().optional(),
 });
@@ -52,7 +54,7 @@ export function CreateWorkoutForm() {
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      preferences: '',
+      muscleGroups: [],
       loggedData: '',
     },
   });
@@ -61,7 +63,12 @@ export function CreateWorkoutForm() {
     setIsLoading(true);
     setWorkoutRoutine(null);
     try {
-      const result = await generateWorkoutAction(values);
+      const input = {
+          preferences: `Target muscle groups: ${values.muscleGroups.join(', ')}`,
+          fitnessLevel: values.fitnessLevel,
+          loggedData: values.loggedData,
+      }
+      const result = await generateWorkoutAction(input);
       if (result?.workoutRoutine) {
         setWorkoutRoutine(result.workoutRoutine);
       } else {
@@ -107,74 +114,95 @@ export function CreateWorkoutForm() {
     router.push('/programs');
   };
 
+  const selectedMuscles = form.watch('muscleGroups');
+
   return (
     <div className="space-y-8">
       <Card>
         <CardContent className="pt-6">
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-              <FormField
-                control={form.control}
-                name="fitnessLevel"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Fitness Level</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
-                      <FormControl>
-                        <SelectTrigger>
-                          <SelectValue placeholder="Select your fitness level" />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        <SelectItem value="beginner">Beginner</SelectItem>
-                        <SelectItem value="intermediate">Intermediate</SelectItem>
-                        <SelectItem value="advanced">Advanced</SelectItem>
-                      </SelectContent>
-                    </Select>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="preferences"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Workout Preferences</FormLabel>
-                    <FormControl>
-                      <Textarea
-                        placeholder="e.g., I want to focus on building my chest and arms. I prefer using dumbbells and barbells, and I can work out 3 times a week."
-                        rows={4}
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormDescription>
-                      Describe your goals, preferred workout types, available equipment, and frequency.
-                    </FormDescription>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="loggedData"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Workout History (Optional)</FormLabel>
-                    <FormControl>
-                      <Textarea
-                        placeholder="e.g., Last week I bench pressed 135lbs for 3 sets of 8. My squats feel weak."
-                        rows={3}
-                        {...field}
-                      />
-                    </FormControl>
-                     <FormDescription>
-                      Provide any recent workout data for better personalization.
-                    </FormDescription>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div className="space-y-6">
+                   <FormField
+                    control={form.control}
+                    name="muscleGroups"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Target Muscle Groups</FormLabel>
+                        <FormControl>
+                          <HumanBody 
+                            selectedMuscles={field.value}
+                            onMuscleChange={(muscle, isSelected) => {
+                              const current = field.value || [];
+                              const newMuscles = isSelected
+                                ? [...current, muscle]
+                                : current.filter(m => m !== muscle);
+                              field.onChange(newMuscles);
+                            }}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+                 <div className="space-y-6">
+                    <FormField
+                    control={form.control}
+                    name="fitnessLevel"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Fitness Level</FormLabel>
+                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                          <FormControl>
+                            <SelectTrigger>
+                              <SelectValue placeholder="Select your fitness level" />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent>
+                            <SelectItem value="beginner">Beginner</SelectItem>
+                            <SelectItem value="intermediate">Intermediate</SelectItem>
+                            <SelectItem value="advanced">Advanced</SelectItem>
+                          </SelectContent>
+                        </Select>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="loggedData"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Workout History (Optional)</FormLabel>
+                        <FormControl>
+                          <Textarea
+                            placeholder="e.g., Last week I bench pressed 135lbs for 3 sets of 8. My squats feel weak."
+                            rows={3}
+                            {...field}
+                          />
+                        </FormControl>
+                        <FormDescription>
+                          Provide any recent workout data for better personalization.
+                        </FormDescription>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                   <div className="space-y-2">
+                      <FormLabel>Selected Muscles</FormLabel>
+                      <div className="flex flex-wrap gap-2">
+                        {selectedMuscles.length > 0 ? selectedMuscles.map(muscle => (
+                          <Badge key={muscle} variant="secondary" className="capitalize">{muscle}</Badge>
+                        )) : (
+                          <p className="text-sm text-muted-foreground">No muscles selected.</p>
+                        )}
+                      </div>
+                   </div>
+                 </div>
+              </div>
+             
               <Button type="submit" disabled={isLoading} className="w-full">
                 {isLoading ? (
                   <>
