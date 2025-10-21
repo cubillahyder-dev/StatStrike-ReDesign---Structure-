@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -8,6 +9,7 @@ import {
   Card,
   CardContent,
   CardDescription,
+  CardFooter,
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
@@ -15,6 +17,8 @@ import { Separator } from '@/components/ui/separator';
 import { Activity, Edit, Flame, Timer, Trophy } from 'lucide-react';
 import { ProfileForm, type ProfileFormValues } from '@/components/profile/profile-form';
 import { Badge } from '@/components/ui/badge';
+import Image from 'next/image';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const recentWorkouts = [
     { exercise: 'Heavy Bag', duration: '30 min', intensity: 'High', date: 'Today' },
@@ -27,6 +31,23 @@ const intensityVariant = {
     Medium: 'secondary',
     Low: 'outline',
 } as const;
+
+const userPosts = [
+  {
+    id: 1,
+    username: 'John Doe',
+    avatar: 'https://picsum.photos/seed/user-avatar/40/40',
+    caption: 'Great morning run! Feeling energized for the day.',
+    image: PlaceHolderImages.find(img => img.id === 'community-post-3'),
+  },
+  {
+    id: 2,
+    username: 'John Doe',
+    avatar: 'https://picsum.photos/seed/user-avatar/40/40',
+    caption: 'Hit a new PR on bench press today! #beastmode',
+    image: PlaceHolderImages.find(img => img.id === 'community-post-1'),
+  },
+];
 
 
 export default function ProfilePage() {
@@ -140,6 +161,42 @@ export default function ProfilePage() {
                 </CardContent>
             </Card>
         </div>
+      </div>
+      
+      {/* Personal Feed */}
+      <div className="space-y-6">
+          <h2 className="text-2xl font-bold tracking-tight">Your Feed</h2>
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+             {userPosts.length > 0 ? userPosts.map((post) => (
+              <Card key={post.id} className="overflow-hidden">
+                {post.image && (
+                  <CardContent className="p-0">
+                    <div className="relative aspect-square w-full">
+                      <Image
+                        src={post.image.imageUrl}
+                        alt={post.image.description}
+                        fill
+                        className="object-cover"
+                        data-ai-hint={post.image.imageHint}
+                      />
+                    </div>
+                  </CardContent>
+                )}
+                <CardFooter className="flex items-start gap-3 p-4">
+                  <Avatar>
+                    <AvatarImage src={post.avatar} />
+                    <AvatarFallback>{post.username.charAt(0)}</AvatarFallback>
+                  </Avatar>
+                  <div className="text-sm">
+                    <p className="font-semibold">{post.username}</p>
+                    <p className="text-muted-foreground">{post.caption}</p>
+                  </div>
+                </CardFooter>
+              </Card>
+            )) : (
+              <p className="text-muted-foreground col-span-full text-center">You haven't posted anything yet.</p>
+            )}
+          </div>
       </div>
     </div>
   );
