@@ -37,10 +37,10 @@ import { Separator } from '@/components/ui/separator';
 
 const mainMenuItems = [
   { href: '/dashboard', label: 'Home', icon: Home },
-  { href: '/create-workout', label: 'A.I. Coach', icon: Bot },
 ];
 
 const workoutMenuItems = [
+    { href: '/create-workout', label: 'A.I. Coach', icon: Bot },
     { href: '/programs', label: 'Routines', icon: Dumbbell },
     { href: '/workouts', label: 'Stats', icon: BarChart },
     { href: '/goals', label: 'Goals', icon: Target },
@@ -63,12 +63,12 @@ export function MainNav() {
   const pathname = usePathname();
   const searchParams = usePathname();
   const isMobile = useIsMobile();
-  const isWorkoutSection = pathname.startsWith('/programs') || pathname.startsWith('/workouts') || pathname.startsWith('/goals');
+  const isWorkoutSection = pathname.startsWith('/programs') || pathname.startsWith('/workouts') || pathname.startsWith('/goals') || pathname.startsWith('/create-workout');
   const [isWorkoutOpen, setIsWorkoutOpen] = useState(isWorkoutSection);
   const [isProfileOpen, setIsProfileOpen] = useState(pathname.startsWith('/profile') || pathname.startsWith('/achievements'));
 
   useEffect(() => {
-    const isWorkout = pathname.startsWith('/programs') || pathname.startsWith('/workouts') || pathname.startsWith('/goals');
+    const isWorkout = pathname.startsWith('/programs') || pathname.startsWith('/workouts') || pathname.startsWith('/goals') || pathname.startsWith('/create-workout');
     setIsWorkoutOpen(isWorkout);
     const isProfile = pathname.startsWith('/profile') || pathname.startsWith('/achievements');
     setIsProfileOpen(isProfile);
@@ -213,5 +213,3 @@ export function MainNav() {
     </div>
   );
 }
-
-    
