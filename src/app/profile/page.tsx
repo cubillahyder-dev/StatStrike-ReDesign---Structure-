@@ -76,7 +76,6 @@ export default function ProfilePage() {
         </Avatar>
         <div className="text-center sm:text-left">
           <h1 className="text-3xl font-bold">{profileData.username}</h1>
-          <p className="text-muted-foreground">{profileData.fullName}</p>
           <p className="text-sm text-muted-foreground">
             {profileData.bio}
           </p>
