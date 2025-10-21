@@ -133,7 +133,6 @@ export default function ProgramsPage() {
           <TabsTrigger value="workouts">Workouts</TabsTrigger>
           <TabsTrigger value="schedule">Schedule</TabsTrigger>
           <TabsTrigger value="ai-coach">A.I. Coach</TabsTrigger>
-          <TabsTrigger value="custom">Custom</TabsTrigger>
         </TabsList>
         <TabsContent value="workouts">
           <div className="space-y-4">
@@ -376,16 +375,6 @@ export default function ProgramsPage() {
                   <Plus className="mr-2" /> Create AI Workout
                 </Link>
               </Button>
-            </CardContent>
-          </Card>
-        </TabsContent>
-        <TabsContent value="custom">
-           <Card className="w-full">
-            <CardContent className="p-6 text-center">
-              <Sparkles className="mx-auto h-12 w-12 text-primary" />
-              <h2 className="mt-4 text-2xl font-bold">Custom Workouts</h2>
-              <p className="mt-2 text-muted-foreground">Create your own workout routines.</p>
-              <Button variant="secondary" className="mt-6">Create Custom Workout</Button>
             </CardContent>
           </Card>
         </TabsContent>
