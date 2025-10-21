@@ -408,7 +408,7 @@ export default function ProgramsPage() {
                     mode="multiple"
                     selected={scheduledDays}
                     onDayClick={handleDayClick}
-                    className="p-0 [&_button]:h-12 [&_button]:w-12"
+                    className="p-0"
                     components={{
                         DayContent: ({ date }) => {
                         const workoutsOnDay = scheduledWorkouts.filter(
@@ -565,11 +565,11 @@ export default function ProgramsPage() {
                         />
                     </div>
                     </div>
-                    <DialogFooter>
-                    <Button variant="outline" onClick={() => setIsFormOpen(false)}>Cancel</Button>
-                    <Button onClick={handleSaveWorkout}>
-                        {isSchedulingFuture ? 'Set Schedule' : 'Log Workout'}
-                    </Button>
+                    <DialogFooter className="flex-row justify-end gap-2">
+                      <Button variant="outline" onClick={() => setIsFormOpen(false)}>Cancel</Button>
+                      <Button onClick={handleSaveWorkout}>
+                          {isSchedulingFuture ? 'Set Schedule' : 'Log Workout'}
+                      </Button>
                     </DialogFooter>
                 </DialogContent>
             </Dialog>
