@@ -258,6 +258,7 @@ export default function ProgramsPage() {
        <Tabs defaultValue="workouts" className="space-y-4">
         <TabsList>
           <TabsTrigger value="workouts">Workouts</TabsTrigger>
+          <TabsTrigger value="custom">Custom</TabsTrigger>
           <TabsTrigger value="schedule">Schedule</TabsTrigger>
           <TabsTrigger value="ai-coach">A.I. Coach</TabsTrigger>
         </TabsList>
@@ -355,45 +356,62 @@ export default function ProgramsPage() {
                 </div>
             </Card>
             )}
-            {customWorkouts.map((workout) => (
-              <Card key={workout.id}>
-                <CardHeader>
-                  <CardTitle>{workout.title}</CardTitle>
-                  <CardDescription>Custom AI-generated workout.</CardDescription>
-                </CardHeader>
-                <CardContent className="whitespace-pre-wrap font-mono text-sm p-4 bg-muted/50 rounded-md">
-                  {workout.routine.substring(0, 150)}...
-                </CardContent>
-                <CardFooter className="flex justify-between pt-4">
-                  <Button disabled>
-                    <ArrowRight className="mr-2 h-5 w-5" />
-                    Start Workout
-                  </Button>
-                  <AlertDialog>
-                    <AlertDialogTrigger asChild>
-                      <Button variant="destructive" size="icon">
-                        <Trash2 className="h-4 w-4" />
-                      </Button>
-                    </AlertDialogTrigger>
-                    <AlertDialogContent>
-                      <AlertDialogHeader>
-                        <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-                        <AlertDialogDescription>
-                          This will permanently delete your custom workout template.
-                        </AlertDialogDescription>
-                      </AlertDialogHeader>
-                      <AlertDialogFooter>
-                        <AlertDialogCancel>Cancel</AlertDialogCancel>
-                        <AlertDialogAction onClick={() => handleDeleteCustomWorkout(workout.id)}>
-                          Delete
-                        </AlertDialogAction>
-                      </AlertDialogFooter>
-                    </AlertDialogContent>
-                  </AlertDialog>
-                </CardFooter>
-              </Card>
-            ))}
           </div>
+        </TabsContent>
+         <TabsContent value="custom">
+            <div className="space-y-4">
+              {customWorkouts.length > 0 ? (
+                customWorkouts.map((workout) => (
+                  <Card key={workout.id}>
+                    <CardHeader>
+                      <CardTitle>{workout.title}</CardTitle>
+                      <CardDescription>Custom AI-generated workout.</CardDescription>
+                    </CardHeader>
+                    <CardContent className="whitespace-pre-wrap font-mono text-sm p-4 bg-muted/50 rounded-md">
+                      {workout.routine.substring(0, 150)}...
+                    </CardContent>
+                    <CardFooter className="flex justify-between pt-4">
+                      <Button disabled>
+                        <ArrowRight className="mr-2 h-5 w-5" />
+                        Start Workout
+                      </Button>
+                      <AlertDialog>
+                        <AlertDialogTrigger asChild>
+                          <Button variant="destructive" size="icon">
+                            <Trash2 className="h-4 w-4" />
+                          </Button>
+                        </AlertDialogTrigger>
+                        <AlertDialogContent>
+                          <AlertDialogHeader>
+                            <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                            <AlertDialogDescription>
+                              This will permanently delete your custom workout template.
+                            </AlertDialogDescription>
+                          </AlertDialogHeader>
+                          <AlertDialogFooter>
+                            <AlertDialogCancel>Cancel</AlertDialogCancel>
+                            <AlertDialogAction onClick={() => handleDeleteCustomWorkout(workout.id)}>
+                              Delete
+                            </AlertDialogAction>
+                          </AlertDialogFooter>
+                        </AlertDialogContent>
+                      </AlertDialog>
+                    </CardFooter>
+                  </Card>
+                ))
+              ) : (
+                <Card className="text-center p-8 border-2 border-dashed">
+                    <Bot className="mx-auto h-12 w-12 text-muted-foreground" />
+                    <h3 className="mt-4 text-xl font-semibold">No Custom Workouts Yet</h3>
+                    <p className="mt-2 text-muted-foreground">Create a personalized workout with our A.I. Coach!</p>
+                    <Button asChild className="mt-6">
+                        <Link href="/create-workout">
+                            <Plus className="mr-2" /> Create AI Workout
+                        </Link>
+                    </Button>
+                </Card>
+              )}
+            </div>
         </TabsContent>
         <TabsContent value="schedule" className="space-y-4">
             <Card>
@@ -592,5 +610,3 @@ export default function ProgramsPage() {
     </div>
   );
 }
-
-    
