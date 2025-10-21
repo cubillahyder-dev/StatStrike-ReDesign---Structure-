@@ -48,7 +48,6 @@ type CustomWorkout = {
 }
 
 export function CreateWorkoutForm() {
-  const [workoutRoutine, setWorkoutRoutine] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
   const router = useRouter();
@@ -60,43 +59,11 @@ export function CreateWorkoutForm() {
     },
   });
 
-  async function onSubmit(values: FormValues) {
-    setIsLoading(true);
-    setWorkoutRoutine(null);
-    try {
-      const input = {
-          preferences: `Target muscle groups: ${values.muscleGroups.join(', ')}`,
-          fitnessLevel: values.fitnessLevel,
-      }
-      const result = await generateWorkoutAction(input);
-      if (result?.workoutRoutine) {
-        setWorkoutRoutine(result.workoutRoutine);
-      } else {
-        toast({
-          variant: 'destructive',
-          title: 'Error',
-          description: 'Failed to generate workout. Please try again.',
-        });
-      }
-    } catch (error) {
-      console.error(error);
-      toast({
-        variant: 'destructive',
-        title: 'Error',
-        description: 'An unexpected error occurred. Please try again.',
-      });
-    } finally {
-      setIsLoading(false);
-    }
-  }
-
-  const handleSaveWorkout = () => {
+  const handleSaveWorkout = (workoutRoutine: string, muscleGroups: string[], fitnessLevel: string) => {
     if (!workoutRoutine) return;
 
-    const title = prompt("Enter a title for your workout template:", "My Custom Workout");
-    if (!title) return; // User cancelled prompt
+    const title = `${fitnessLevel.charAt(0).toUpperCase() + fitnessLevel.slice(1)} ${muscleGroups.join(', ').replace(/_/g, ' ')} Workout`;
 
-    // Mock data for rounds, minutes, kcal for the new template design
     const newWorkout: CustomWorkout = {
       id: `custom-${Date.now()}`,
       title,
@@ -117,6 +84,35 @@ export function CreateWorkoutForm() {
     
     router.push('/programs');
   };
+
+  async function onSubmit(values: FormValues) {
+    setIsLoading(true);
+    try {
+      const input = {
+          preferences: `Target muscle groups: ${values.muscleGroups.join(', ')}`,
+          fitnessLevel: values.fitnessLevel,
+      }
+      const result = await generateWorkoutAction(input);
+      if (result?.workoutRoutine) {
+        handleSaveWorkout(result.workoutRoutine, values.muscleGroups, values.fitnessLevel);
+      } else {
+        toast({
+          variant: 'destructive',
+          title: 'Error',
+          description: 'Failed to generate workout. Please try again.',
+        });
+      }
+    } catch (error) {
+      console.error(error);
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: 'An unexpected error occurred. Please try again.',
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  }
 
   const selectedMuscles = form.watch('muscleGroups');
 
@@ -208,28 +204,6 @@ export function CreateWorkoutForm() {
             <p className="font-semibold">Your personalized workout is being created...</p>
             <p className="text-sm text-muted-foreground">This may take a moment.</p>
         </div>
-      )}
-
-      {workoutRoutine && (
-        <Card className="bg-primary/5">
-          <CardHeader>
-            <CardTitle className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <Sparkles className="h-6 w-6 text-primary" />
-                Your Personalized Workout Routine
-              </div>
-              <Button onClick={handleSaveWorkout}>
-                <Save className="mr-2 h-4 w-4" />
-                Save Template
-              </Button>
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="prose prose-sm max-w-none whitespace-pre-wrap rounded-md bg-background/50 p-4 font-sans text-foreground">
-                {workoutRoutine}
-            </div>
-          </CardContent>
-        </Card>
       )}
     </div>
   );
