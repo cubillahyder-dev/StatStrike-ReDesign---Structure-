@@ -83,7 +83,8 @@ export default function ProgramsPage() {
   const [customWorkouts, setCustomWorkouts] = useState<CustomWorkout[]>([]);
   
   const [exercise, setExercise] = useState('');
-  const [duration, setDuration] = useState('');
+  const [durationHours, setDurationHours] = useState('');
+  const [durationMinutes, setDurationMinutes] = useState('');
   const [intensity, setIntensity] = useState('');
   const [notes, setNotes] = useState('');
   const [date, setDate] = useState<Date | undefined>(new Date());
@@ -179,7 +180,8 @@ export default function ProgramsPage() {
 
     } else {
       // Log a past workout
-      if (!duration || !intensity) {
+      const totalMinutes = (parseInt(durationHours || '0') * 60) + parseInt(durationMinutes || '0');
+      if (totalMinutes === 0 || !intensity) {
          toast({
             variant: "destructive",
             title: "Missing fields",
@@ -189,7 +191,7 @@ export default function ProgramsPage() {
       }
       const newWorkout: Workout = {
         exercise,
-        duration: `${duration} min`,
+        duration: `${totalMinutes} min`,
         intensity,
         date: format(scheduledDateTime, "yyyy-MM-dd"),
       };
@@ -206,7 +208,8 @@ export default function ProgramsPage() {
 
     // Reset form and close dialog
     setExercise('');
-    setDuration('');
+    setDurationHours('');
+    setDurationMinutes('');
     setIntensity('');
     setNotes('');
     setDate(new Date());
@@ -436,10 +439,15 @@ export default function ProgramsPage() {
                      <p className="text-sm text-muted-foreground pt-2">For past workouts, please fill in duration and intensity.</p>
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <div className="space-y-2">
-                          <Label htmlFor="duration">Duration (minutes)</Label>
-                          <Input id="duration" type="number" placeholder="e.g., 60" value={duration} onChange={e => setDuration(e.target.value)} />
+                          <Label htmlFor="duration-hours">Hours</Label>
+                          <Input id="duration-hours" type="number" placeholder="e.g., 1" value={durationHours} onChange={e => setDurationHours(e.target.value)} />
                         </div>
                         <div className="space-y-2">
+                          <Label htmlFor="duration-minutes">Minutes</Label>
+                          <Input id="duration-minutes" type="number" placeholder="e.g., 30" value={durationMinutes} onChange={e => setDurationMinutes(e.target.value)} />
+                        </div>
+                    </div>
+                    <div className="space-y-2">
                         <Label htmlFor="intensity">Intensity</Label>
                         <Select onValueChange={setIntensity} value={intensity}>
                             <SelectTrigger id="intensity">
@@ -451,7 +459,6 @@ export default function ProgramsPage() {
                             <SelectItem value="high">High</SelectItem>
                             </SelectContent>
                         </Select>
-                        </div>
                     </div>
                     <div className="space-y-2">
                         <Label htmlFor="notes">Notes</Label>
