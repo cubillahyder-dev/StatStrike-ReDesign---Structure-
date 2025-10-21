@@ -28,7 +28,7 @@ const MusclePath: React.FC<MuscleGroupProps> = ({ name, isSelected, onMuscleClic
     {...props}
     className={cn(
       'cursor-pointer transition-all duration-200 ease-in-out fill-primary/20 hover:fill-primary/40',
-      isSelected ? 'fill-primary/60' : 'fill-transparent',
+      isSelected ? 'fill-primary/80' : 'fill-transparent',
     )}
     stroke="hsl(var(--foreground))"
     strokeWidth="1.5"
@@ -47,7 +47,7 @@ export function HumanBody({ selectedMuscles = [], onMuscleChange }: HumanBodyPro
   };
   
   return (
-    <div className="flex flex-col sm:flex-row justify-center items-center gap-8 w-full">
+    <div className="flex flex-col sm:flex-row justify-center items-start gap-8 w-full">
       <div className="w-full max-w-[250px] text-center">
         <h3 className="text-lg font-semibold mb-2">Front</h3>
         <div className="relative aspect-[250/500]">
@@ -56,25 +56,25 @@ export function HumanBody({ selectedMuscles = [], onMuscleChange }: HumanBodyPro
               viewBox="0 0 250 500"
               xmlns="http://www.w3.org/2000/svg"
           >
-            <g transform="translate(15, 0)">
+            <g transform="translate(15, 20)">
                 {/* Shoulders */}
-                <MusclePath name="shoulders" isSelected={selectedMuscles.includes('shoulders')} onMuscleClick={handleClick} d="M110 115 C 80 130, 80 170, 110 180 L 130 175 L 135 120 Z" />
-                <MusclePath name="shoulders" isSelected={selectedMuscles.includes('shoulders')} onMuscleClick={handleClick} d="M110 115 C 80 130, 80 170, 110 180 L 130 175 L 135 120 Z" transform="translate(200, 0) scale(-1, 1)" />
+                <MusclePath name="shoulders" isSelected={selectedMuscles.includes('shoulders')} onMuscleClick={handleClick} d="M50 85C15 95, 20 135, 50 145 L 70 140 L 75 90 Z" />
+                <MusclePath name="shoulders" isSelected={selectedMuscles.includes('shoulders')} onMuscleClick={handleClick} d="M170 85C205 95, 200 135, 170 145 L 150 140 L 145 90 Z" />
                 {/* Chest */}
-                <MusclePath name="chest" isSelected={selectedMuscles.includes('chest')} onMuscleClick={handleClick} d="M140 140 C 150 142, 190 130, 200 135 C 210 130, 250 142, 260 140 L 255 200 C 250 220, 200 230, 200 230 C 200 230, 150 220, 145 200 Z" />
+                <MusclePath name="chest" isSelected={selectedMuscles.includes('chest')} onMuscleClick={handleClick} d="M80 110 C 90 112, 110 110, 110 110 C 110 110, 130 112, 140 110 L 135 170 C 130 190, 110 200, 110 200 C 110 200, 90 190, 85 170 Z" />
                 {/* Biceps */}
-                <MusclePath name="biceps" isSelected={selectedMuscles.includes('biceps')} onMuscleClick={handleClick} d="M105 180 C 90 200, 95 240, 110 250 L 130 245 L 135 180 Z" />
-                <MusclePath name="biceps" isSelected={selectedMuscles.includes('biceps')} onMuscleClick={handleClick} d="M105 180 C 90 200, 95 240, 110 250 L 130 245 L 135 180 Z" transform="translate(275, 0) scale(-1, 1)" />
+                <MusclePath name="biceps" isSelected={selectedMuscles.includes('biceps')} onMuscleClick={handleClick} d="M45 145 C 30 165, 35 205, 50 215 L 70 210 L 75 145 Z" />
+                <MusclePath name="biceps" isSelected={selectedMuscles.includes('biceps')} onMuscleClick={handleClick} d="M175 145 C 190 165, 185 205, 170 215 L 150 210 L 145 145 Z" />
                 {/* Forearms */}
-                <MusclePath name="forearms" isSelected={selectedMuscles.includes('forearms')} onMuscleClick={handleClick} d="M85 260 C 70 280, 75 320, 90 330 L 115 325 L 120 255 Z" />
-                <MusclePath name="forearms" isSelected={selectedMuscles.includes('forearms')} onMuscleClick={handleClick} d="M85 260 C 70 280, 75 320, 90 330 L 115 325 L 120 255 Z" transform="translate(295, 0) scale(-1, 1)" />
+                <MusclePath name="forearms" isSelected={selectedMuscles.includes('forearms')} onMuscleClick={handleClick} d="M25 225 C 10 245, 15 285, 30 295 L 55 290 L 60 220 Z" />
+                <MusclePath name="forearms" isSelected={selectedMuscles.includes('forearms')} onMuscleClick={handleClick} d="M195 225 C 210 245, 205 285, 190 295 L 165 290 L 160 220 Z" />
                 {/* Abs */}
-                <MusclePath name="abs" isSelected={selectedMuscles.includes('abs')} onMuscleClick={handleClick} d="M160 225 H 240 L 235 310 C 230 320, 200 325, 200 325 C 200 325, 170 320, 165 310 Z" />
+                <MusclePath name="abs" isSelected={selectedMuscles.includes('abs')} onMuscleClick={handleClick} d="M80 195 H 140 L 135 280 C 130 290, 110 295, 110 295 C 110 295, 90 290, 85 280 Z" />
                 {/* Quads */}
-                <MusclePath name="quads" isSelected={selectedMuscles.includes('quads')} onMuscleClick={handleClick} d="M165 330 H 235 L 225 460 C 220 470, 200 475, 200 475 C 200 475, 180 470, 175 460 Z" />
+                <MusclePath name="quads" isSelected={selectedMuscles.includes('quads')} onMuscleClick={handleClick} d="M85 300 H 135 L 125 430 C 120 440, 110 445, 110 445 C 110 445, 100 440, 95 430 Z" />
                 {/* Calves */}
-                <MusclePath name="calves" isSelected={selectedMuscles.includes('calves')} onMuscleClick={handleClick} d="M165 480 L 150 550 L 180 550 L 180 480 Z" />
-                <MusclePath name="calves" isSelected={selectedMuscles.includes('calves')} onMuscleClick={handleClick} d="M165 480 L 150 550 L 180 550 L 180 480 Z" transform="translate(260, 0) scale(-1, 1)" />
+                <MusclePath name="calves" isSelected={selectedMuscles.includes('calves')} onMuscleClick={handleClick} d="M85 450 L 70 520 L 100 520 L 100 450 Z" />
+                <MusclePath name="calves" isSelected={selectedMuscles.includes('calves')} onMuscleClick={handleClick} d="M135 450 L 150 520 L 120 520 L 120 450 Z" />
             </g>
           </svg>
         </div>
@@ -88,31 +88,31 @@ export function HumanBody({ selectedMuscles = [], onMuscleChange }: HumanBodyPro
               viewBox="0 0 250 500"
               xmlns="http://www.w3.org/2000/svg"
             >
-              <g transform="translate(10, 0)">
+              <g transform="translate(15, 20)">
                   {/* Traps */}
-                  <MusclePath name="traps" isSelected={selectedMuscles.includes('traps')} onMuscleClick={handleClick} d="M120 120 C 130 150, 150 160, 150 160 H 250 C 250 160, 270 150, 280 120 L 240 115 L 200 130 L 160 115 Z" />
+                  <MusclePath name="traps" isSelected={selectedMuscles.includes('traps')} onMuscleClick={handleClick} d="M60 90 C 70 120, 80 130, 80 130 H 140 C 140 130, 150 120, 160 90 L 140 85 L 110 100 L 80 85 Z" />
                   {/* Shoulders (Rear Delts) */}
-                  <MusclePath name="shoulders" isSelected={selectedMuscles.includes('shoulders')} onMuscleClick={handleClick} d="M110 115 C 80 130, 80 170, 110 180 L 130 175 L 135 120 Z" />
-                  <MusclePath name="shoulders" isSelected={selectedMuscles.includes('shoulders')} onMuscleClick={handleClick} d="M110 115 C 80 130, 80 170, 110 180 L 130 175 L 135 120 Z" transform="translate(290, 0) scale(-1, 1)" />
+                  <MusclePath name="shoulders" isSelected={selectedMuscles.includes('shoulders')} onMuscleClick={handleClick} d="M50 85C15 95, 20 135, 50 145 L 70 140 L 75 90 Z" />
+                  <MusclePath name="shoulders" isSelected={selectedMuscles.includes('shoulders')} onMuscleClick={handleClick} d="M170 85C205 95, 200 135, 170 145 L 150 140 L 145 90 Z" />
                   {/* Triceps */}
-                  <MusclePath name="triceps" isSelected={selectedMuscles.includes('triceps')} onMuscleClick={handleClick} d="M105 180 C 90 200, 95 240, 110 250 L 130 245 L 135 180 Z" />
-                  <MusclePath name="triceps" isSelected={selectedMuscles.includes('triceps')} onMuscleClick={handleClick} d="M105 180 C 90 200, 95 240, 110 250 L 130 245 L 135 180 Z" transform="translate(275, 0) scale(-1, 1)" />
+                  <MusclePath name="triceps" isSelected={selectedMuscles.includes('triceps')} onMuscleClick={handleClick} d="M45 145 C 30 165, 35 205, 50 215 L 70 210 L 75 145 Z" />
+                  <MusclePath name="triceps" isSelected={selectedMuscles.includes('triceps')} onMuscleClick={handleClick} d="M175 145 C 190 165, 185 205, 170 215 L 150 210 L 145 145 Z" />
                   {/* Forearms */}
-                  <MusclePath name="forearms" isSelected={selectedMuscles.includes('forearms')} onMuscleClick={handleClick} d="M85 260 C 70 280, 75 320, 90 330 L 115 325 L 120 255 Z" />
-                  <MusclePath name="forearms" isSelected={selectedMuscles.includes('forearms')} onMuscleClick={handleClick} d="M85 260 C 70 280, 75 320, 90 330 L 115 325 L 120 255 Z" transform="translate(295, 0) scale(-1, 1)" />
+                  <MusclePath name="forearms" isSelected={selectedMuscles.includes('forearms')} onMuscleClick={handleClick} d="M25 225 C 10 245, 15 285, 30 295 L 55 290 L 60 220 Z" />
+                  <MusclePath name="forearms" isSelected={selectedMuscles.includes('forearms')} onMuscleClick={handleClick} d="M195 225 C 210 245, 205 285, 190 295 L 165 290 L 160 220 Z" />
                   {/* Lats */}
-                  <MusclePath name="lats" isSelected={selectedMuscles.includes('lats')} onMuscleClick={handleClick} d="M140 165 C 120 200, 125 280, 150 300 L 170 290 L 170 165 Z" />
-                  <MusclePath name="lats" isSelected={selectedMuscles.includes('lats')} onMuscleClick={handleClick} d="M140 165 C 120 200, 125 280, 150 300 L 170 290 L 170 165 Z" transform="translate(280, 0) scale(-1, 1)" />
+                  <MusclePath name="lats" isSelected={selectedMuscles.includes('lats')} onMuscleClick={handleClick} d="M80 135 C 60 170, 65 250, 80 270 L 90 260 L 90 135 Z" />
+                  <MusclePath name="lats" isSelected={selectedMuscles.includes('lats')} onMuscleClick={handleClick} d="M140 135 C 160 170, 155 250, 140 270 L 130 260 L 130 135 Z" />
                   {/* Lower Back */}
-                  <MusclePath name="lower_back" isSelected={selectedMuscles.includes('lower_back')} onMuscleClick={handleClick} d="M175 300 H 225 L 220 330 H 180 Z" />
+                  <MusclePath name="lower_back" isSelected={selectedMuscles.includes('lower_back')} onMuscleClick={handleClick} d="M95 270 H 125 L 120 300 H 100 Z" />
                   {/* Glutes */}
-                  <MusclePath name="glutes" isSelected={selectedMuscles.includes('glutes')} onMuscleClick={handleClick} d="M150 335 C 140 380, 170 400, 200 400 C 230 400, 260 380, 250 335 H 150 Z" />
+                  <MusclePath name="glutes" isSelected={selectedMuscles.includes('glutes')} onMuscleClick={handleClick} d="M80 305 C 70 350, 90 370, 110 370 C 130 370, 150 350, 140 305 H 80 Z" />
                   {/* Hamstrings */}
-                  <MusclePath name="hamstrings" isSelected={selectedMuscles.includes('hamstrings')} onMuscleClick={handleClick} d="M160 400 L 170 470 L 200 475 L 200 400 Z" />
-                  <MusclePath name="hamstrings" isSelected={selectedMuscles.includes('hamstrings')} onMuscleClick={handleClick} d="M160 400 L 170 470 L 200 475 L 200 400 Z" transform="translate(240, 0) scale(-1, 1)" />
+                  <MusclePath name="hamstrings" isSelected={selectedMuscles.includes('hamstrings')} onMuscleClick={handleClick} d="M80 370 L 90 440 L 110 445 L 110 370 Z" />
+                  <MusclePath name="hamstrings" isSelected={selectedMuscles.includes('hamstrings')} onMuscleClick={handleClick} d="M140 370 L 130 440 L 110 445 L 110 370 Z" />
                   {/* Calves */}
-                  <MusclePath name="calves" isSelected={selectedMuscles.includes('calves')} onMuscleClick={handleClick} d="M165 480 L 150 550 L 180 550 L 180 480 Z" />
-                  <MusclePath name="calves" isSelected={selectedMuscles.includes('calves')} onMuscleClick={handleClick} d="M165 480 L 150 550 L 180 550 L 180 480 Z" transform="translate(260, 0) scale(-1, 1)" />
+                  <MusclePath name="calves" isSelected={selectedMuscles.includes('calves')} onMuscleClick={handleClick} d="M85 450 L 70 520 L 100 520 L 100 450 Z" />
+                  <MusclePath name="calves" isSelected={selectedMuscles.includes('calves')} onMuscleClick={handleClick} d="M135 450 L 150 520 L 120 520 L 120 450 Z" />
               </g>
             </svg>
         </div>
