@@ -23,7 +23,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Loader2, Sparkles, Save } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
@@ -34,7 +33,6 @@ import { Badge } from '../ui/badge';
 const formSchema = z.object({
   muscleGroups: z.array(z.string()).min(1, 'Please select at least one muscle group.'),
   fitnessLevel: z.enum(['beginner', 'intermediate', 'advanced']),
-  loggedData: z.string().optional(),
 });
 
 type FormValues = z.infer<typeof formSchema>;
@@ -55,7 +53,6 @@ export function CreateWorkoutForm() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       muscleGroups: [],
-      loggedData: '',
     },
   });
 
@@ -66,7 +63,6 @@ export function CreateWorkoutForm() {
       const input = {
           preferences: `Target muscle groups: ${values.muscleGroups.join(', ')}`,
           fitnessLevel: values.fitnessLevel,
-          loggedData: values.loggedData,
       }
       const result = await generateWorkoutAction(input);
       if (result?.workoutRoutine) {
@@ -164,26 +160,6 @@ export function CreateWorkoutForm() {
                           <SelectItem value="advanced">Advanced</SelectItem>
                         </SelectContent>
                       </Select>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="loggedData"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Workout History (Optional)</FormLabel>
-                      <FormControl>
-                        <Textarea
-                          placeholder="e.g., Last week I bench pressed 135lbs for 3 sets of 8. My squats feel weak."
-                          rows={3}
-                          {...field}
-                        />
-                      </FormControl>
-                      <FormDescription>
-                        Provide any recent workout data for better personalization.
-                      </FormDescription>
                       <FormMessage />
                     </FormItem>
                   )}

@@ -1,7 +1,7 @@
 'use server';
 
 /**
- * @fileOverview AI agent that generates a personalized workout routine based on user input, preferences, fitness level, and logged data.
+ * @fileOverview AI agent that generates a personalized workout routine based on user input, preferences, and fitness level.
  *
  * - generatePersonalizedWorkout - A function that handles the workout routine generation process.
  * - GeneratePersonalizedWorkoutInput - The input type for the generatePersonalizedWorkout function.
@@ -18,11 +18,6 @@ const GeneratePersonalizedWorkoutInputSchema = z.object({
   fitnessLevel: z
     .string()
     .describe('The users fitness level e.g. beginner, intermediate, advanced.'),
-  loggedData: z
-    .string()
-    .describe(
-      'The users workout history, including exercise types, duration, intensity, and notes.'
-    ),
 });
 export type GeneratePersonalizedWorkoutInput = z.infer<
   typeof GeneratePersonalizedWorkoutInputSchema
@@ -51,9 +46,8 @@ You will use this information to generate a detailed, structured workout routine
 
 User Preferences: {{{preferences}}}
 Fitness Level: {{{fitnessLevel}}}
-Logged Data: {{{loggedData}}}
 
-Generate a workout routine that is tailored to the user's preferences, fitness level, and logged data. 
+Generate a workout routine that is tailored to the user's preferences and fitness level. 
 The output should be formatted in Markdown. 
 Be specific about sets, reps, and provide instructions for each exercise. Organize the response by day or muscle group.
 
