@@ -1,4 +1,3 @@
-
 'use client';
 
 import {
@@ -41,6 +40,7 @@ const mainMenuItems = [
 
 const workoutMenuItems = [
     { href: '/programs', label: 'Routines', icon: Dumbbell },
+    { href: '/community', label: 'Log', icon: Plus },
     { href: '/workouts', label: 'Stats', icon: BarChart },
     { href: '/goals', label: 'Goals', icon: Target },
 ];
@@ -54,6 +54,7 @@ const profileMenuItems = [
 const mobileMenuItems = [
   { href: '/dashboard', label: 'Home', icon: Home },
   { href: '/programs', label: 'Workout', icon: Dumbbell },
+  { href: '/community', label: 'Log', icon: Plus },
   { href: '/profile', label: 'Profile', icon: User },
 ];
 
@@ -61,18 +62,21 @@ export function MainNav() {
   const pathname = usePathname();
   const searchParams = usePathname();
   const isMobile = useIsMobile();
-  const [isWorkoutOpen, setIsWorkoutOpen] = useState(pathname.startsWith('/programs') || pathname.startsWith('/workouts') || pathname.startsWith('/goals'));
+  const isWorkoutSection = pathname.startsWith('/programs') || pathname.startsWith('/workouts') || pathname.startsWith('/goals') || pathname.startsWith('/community');
+  const [isWorkoutOpen, setIsWorkoutOpen] = useState(isWorkoutSection);
   const [isProfileOpen, setIsProfileOpen] = useState(pathname.startsWith('/profile') || pathname.startsWith('/achievements'));
 
   useEffect(() => {
-    setIsWorkoutOpen(pathname.startsWith('/programs') || pathname.startsWith('/workouts') || pathname.startsWith('/goals'));
-    setIsProfileOpen(pathname.startsWith('/profile') || pathname.startsWith('/achievements'));
+    const isWorkout = pathname.startsWith('/programs') || pathname.startsWith('/workouts') || pathname.startsWith('/goals') || pathname.startsWith('/community');
+    setIsWorkoutOpen(isWorkout);
+    const isProfile = pathname.startsWith('/profile') || pathname.startsWith('/achievements');
+    setIsProfileOpen(isProfile);
   }, [pathname]);
 
   if (isMobile) {
     return (
       <div className="fixed bottom-0 left-0 z-50 h-20 w-full border-t bg-card">
-        <div className="mx-auto grid h-full max-w-lg grid-cols-3">
+        <div className="mx-auto grid h-full max-w-lg grid-cols-4">
           {mobileMenuItems.map((item) => {
             const isActive = item.href === '/dashboard' ? pathname === item.href : pathname.startsWith(item.href);
             return (
