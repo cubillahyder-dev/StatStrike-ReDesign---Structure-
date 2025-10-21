@@ -398,7 +398,7 @@ export default function ProgramsPage() {
                     View your schedule and click a date to add a workout.
                     </CardDescription>
                 </CardHeader>
-                <CardContent>
+                <CardContent className="flex justify-center">
                     <Calendar
                     mode="multiple"
                     selected={scheduledDays}
@@ -582,3 +582,4 @@ export default function ProgramsPage() {
     </div>
   );
 }
+
