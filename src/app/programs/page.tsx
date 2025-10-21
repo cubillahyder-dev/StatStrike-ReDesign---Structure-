@@ -51,7 +51,7 @@ import {
 import { Textarea } from '@/components/ui/textarea';
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
-
+import { Slider } from '@/components/ui/slider';
 import { Calendar } from "@/components/ui/calendar"
 import { cn } from "@/lib/utils"
 
@@ -83,7 +83,7 @@ export default function ProgramsPage() {
   const [customWorkouts, setCustomWorkouts] = useState<CustomWorkout[]>([]);
   
   const [exercise, setExercise] = useState('');
-  const [duration, setDuration] = useState('');
+  const [duration, setDuration] = useState([45]);
   const [intensity, setIntensity] = useState('');
   const [notes, setNotes] = useState('');
   const [date, setDate] = useState<Date | undefined>(new Date());
@@ -189,7 +189,7 @@ export default function ProgramsPage() {
       }
       const newWorkout: Workout = {
         exercise,
-        duration: `${duration} min`,
+        duration: `${duration[0]} min`,
         intensity,
         date: format(scheduledDateTime, "yyyy-MM-dd"),
       };
@@ -206,7 +206,7 @@ export default function ProgramsPage() {
 
     // Reset form and close dialog
     setExercise('');
-    setDuration('');
+    setDuration([45]);
     setIntensity('');
     setNotes('');
     setDate(new Date());
@@ -436,8 +436,18 @@ export default function ProgramsPage() {
                      <p className="text-sm text-muted-foreground pt-2">For past workouts, please fill in duration and intensity.</p>
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <div className="space-y-2">
-                        <Label htmlFor="duration">Duration (minutes)</Label>
-                        <Input id="duration" type="number" placeholder="e.g. 45" value={duration} onChange={e => setDuration(e.target.value)} />
+                          <div className="flex justify-between">
+                            <Label htmlFor="duration">Duration (minutes)</Label>
+                            <span className="text-sm font-medium text-primary">{duration[0]} min</span>
+                          </div>
+                          <Slider
+                            id="duration"
+                            min={5}
+                            max={180}
+                            step={5}
+                            value={duration}
+                            onValueChange={setDuration}
+                          />
                         </div>
                         <div className="space-y-2">
                         <Label htmlFor="intensity">Intensity</Label>
@@ -489,4 +499,5 @@ export default function ProgramsPage() {
   );
 }
 
+    
     
