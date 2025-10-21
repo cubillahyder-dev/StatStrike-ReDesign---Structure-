@@ -1,8 +1,6 @@
 'use client';
 import { cn } from '@/lib/utils';
 import React from 'react';
-import Image from 'next/image';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 type Muscle =
   | 'chest'
@@ -29,9 +27,11 @@ const MusclePath: React.FC<MuscleGroupProps> = ({ name, isSelected, onMuscleClic
   <path
     {...props}
     className={cn(
-      'cursor-pointer transition-all duration-200 ease-in-out fill-transparent hover:fill-primary/30',
+      'cursor-pointer transition-all duration-200 ease-in-out fill-primary/30 hover:fill-primary/50',
       isSelected ? 'fill-primary/70' : 'fill-transparent',
     )}
+    stroke="hsl(var(--foreground))"
+    strokeWidth="2"
     onClick={() => onMuscleClick(name, !isSelected)}
   />
 );
@@ -46,17 +46,8 @@ export function HumanBody({ selectedMuscles = [], onMuscleChange }: HumanBodyPro
     onMuscleChange(muscle, isSelected);
   };
   
-  const anatomyImage = PlaceHolderImages.find(img => img.id === 'human-anatomy');
-
   return (
     <div className="relative w-full max-w-[400px] mx-auto aspect-[1024/924]">
-        {anatomyImage && <Image 
-            src={anatomyImage.imageUrl}
-            alt={anatomyImage.description}
-            fill
-            className="object-contain pointer-events-none"
-            data-ai-hint={anatomyImage.imageHint}
-        />}
         <svg
             className="absolute top-0 left-0 w-full h-full"
             viewBox="0 0 1024 924"

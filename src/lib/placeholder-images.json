@@ -83,12 +83,6 @@
       "description": "A long-distance runner on a trail.",
       "imageUrl": "https://images.unsplash.com/photo-1475140828566-b850ac7487ea?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxlbmR1cmFuY2UlMjBydW5uaW5nfGVufDB8fHx8MTc1OTc5MTM3N3ww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "endurance running"
-    },
-    {
-      "id": "human-anatomy",
-      "description": "A diagram of human anatomy for workout selection.",
-      "imageUrl": "https://storage.googleapis.com/static.studio.uxdy.de/human-anatomy.png",
-      "imageHint": "human anatomy"
     }
   ]
 }
