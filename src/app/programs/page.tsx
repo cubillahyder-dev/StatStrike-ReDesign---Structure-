@@ -8,11 +8,14 @@ import {
   Card,
   CardContent,
   CardFooter,
+  CardDescription,
+  CardHeader,
+  CardTitle,
 } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { programs } from '@/lib/workout-data';
-import { Dumbbell, Bot, Sparkles, Heart, ArrowRight, ChevronDown } from 'lucide-react';
+import { Dumbbell, Bot, Sparkles, Heart, ArrowRight, ChevronDown, Calendar, Clock, Trash2, History, Plus } from 'lucide-react';
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import {
@@ -22,31 +25,82 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
+import { format } from 'date-fns';
 
-const TABS = {
-  WORKOUTS: { id: 'workouts', label: 'Workouts', icon: Dumbbell },
-  AI_COACH: { id: 'ai-coach', label: 'A.I. Coach', icon: Bot },
-  CUSTOM: { id: 'custom', label: 'Custom', icon: Sparkles },
-} as const;
+type ScheduledWorkout = {
+  id: string;
+  exercise: string;
+  date: string; // ISO string
+};
 
-type TabId = keyof typeof TABS;
-
+type Workout = {
+  exercise: string;
+  duration: string;
+  intensity: string;
+  date: string;
+};
 
 export default function ProgramsPage() {
   const { toast } = useToast();
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const tab = searchParams.get('tab');
 
-  const [activeTab, setActiveTab] = useState<TabId>('WORKOUTS');
-  
+  const [scheduledWorkouts, setScheduledWorkouts] = useState<
+    ScheduledWorkout[]
+  >([]);
+  const [workoutHistory, setWorkoutHistory] = useState<Workout[]>([]);
+
   useEffect(() => {
-    const tabId = (tab || 'workouts').toUpperCase().replace('-', '_') as TabId;
-    if (TABS[tabId]) {
-      setActiveTab(tabId);
+    const storedScheduledWorkouts = localStorage.getItem('scheduledWorkouts');
+    if (storedScheduledWorkouts) {
+      const parsedWorkouts: ScheduledWorkout[] = JSON.parse(
+        storedScheduledWorkouts
+      );
+      const sortedWorkouts = parsedWorkouts.sort(
+        (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()
+      );
+      setScheduledWorkouts(sortedWorkouts);
     }
-  }, [tab]);
 
+    const storedWorkoutHistory = localStorage.getItem('workoutHistory');
+    if (storedWorkoutHistory) {
+      setWorkoutHistory(JSON.parse(storedWorkoutHistory));
+    }
+  }, []);
+
+  const handleDelete = (workoutId: string) => {
+    const updatedWorkouts = scheduledWorkouts.filter(w => w.id !== workoutId);
+    setScheduledWorkouts(updatedWorkouts);
+    localStorage.setItem('scheduledWorkouts', JSON.stringify(updatedWorkouts));
+  };
+
+  const handleClearHistory = () => {
+    setWorkoutHistory([]);
+    localStorage.removeItem('workoutHistory');
+    toast({
+      title: 'Workout History Cleared',
+      description: 'All your past workouts have been deleted.',
+    });
+  };
 
   const handleStartProgram = (programId: string, programTitle: string) => {
     toast({
@@ -56,11 +110,6 @@ export default function ProgramsPage() {
     router.push(`/active-workout?program=${programId}`);
   };
   
-  const handleTabChange = (tabId: TabId) => {
-    setActiveTab(tabId);
-    router.push(`/programs?tab=${TABS[tabId].id}`);
-  }
-
   const focusedStrikeSet = {
     title: 'Focused Strike Set',
     rounds: 5,
@@ -77,10 +126,16 @@ export default function ProgramsPage() {
     image: PlaceHolderImages.find(img => img.id === 'program-kicking'),
   };
 
-  const renderContent = () => {
-    switch (activeTab) {
-      case 'WORKOUTS':
-        return (
+  return (
+    <div className="space-y-4">
+       <Tabs defaultValue="workouts" className="space-y-4">
+        <TabsList>
+          <TabsTrigger value="workouts">Workouts</TabsTrigger>
+          <TabsTrigger value="schedule">Schedule</TabsTrigger>
+          <TabsTrigger value="ai-coach">A.I. Coach</TabsTrigger>
+          <TabsTrigger value="custom">Custom</TabsTrigger>
+        </TabsList>
+        <TabsContent value="workouts">
           <div className="space-y-4">
             {focusedStrikeSet.image && (
               <Card className="relative w-full overflow-hidden border-0 bg-card text-card-foreground shadow-lg rounded-lg">
@@ -181,23 +236,151 @@ export default function ProgramsPage() {
             </Card>
             )}
           </div>
-        );
-      case 'AI_COACH':
-        return (
-          <Card className="w-full">
+        </TabsContent>
+        <TabsContent value="schedule">
+            <div className="space-y-8">
+                <div>
+                    <h1 className="text-3xl font-bold tracking-tight">Your Schedule</h1>
+                    <p className="text-muted-foreground">
+                    A list of your upcoming workout sessions.
+                    </p>
+                </div>
+
+                {scheduledWorkouts.length > 0 ? (
+                    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                    {scheduledWorkouts.map(workout => (
+                        <Card key={workout.id}>
+                        <CardHeader>
+                            <CardTitle className="flex items-center justify-between">
+                            {workout.exercise}
+                            <Button
+                                variant="ghost"
+                                size="icon"
+                                onClick={() => handleDelete(workout.id)}
+                                className="h-8 w-8"
+                            >
+                                <Trash2 className="h-4 w-4 text-muted-foreground" />
+                            </Button>
+                            </CardTitle>
+                            <CardDescription>Upcoming Session</CardDescription>
+                        </CardHeader>
+                        <CardContent className="space-y-2">
+                            <div className="flex items-center text-sm text-muted-foreground">
+                            <Calendar className="mr-2 h-4 w-4" />
+                            <span>{format(new Date(workout.date), 'PPP')}</span>
+                            </div>
+                            <div className="flex items-center text-sm text-muted-foreground">
+                            <Clock className="mr-2 h-4 w-4" />
+                            <span>{format(new Date(workout.date), 'p')}</span>
+                            </div>
+                        </CardContent>
+                        </Card>
+                    ))}
+                    </div>
+                ) : (
+                    <Card className="flex h-64 flex-col items-center justify-center text-center">
+                    <CardHeader>
+                        <CardTitle>No Scheduled Workouts</CardTitle>
+                        <CardDescription>
+                        You have no upcoming workouts. Go to the workout log to schedule
+                        one!
+                        </CardDescription>
+                    </CardHeader>
+                    </Card>
+                )}
+
+                <div className="space-y-4">
+                    <div className="flex items-center gap-2">
+                    <History className="h-6 w-6 text-muted-foreground" />
+                    <h2 className="text-2xl font-bold tracking-tight">Workout History</h2>
+                    </div>
+                    <Card>
+                    <CardHeader className="flex flex-row items-center justify-between">
+                        <div>
+                        <CardTitle>Workout History</CardTitle>
+                        <CardDescription>
+                            A log of your previously completed workouts.
+                        </CardDescription>
+                        </div>
+                        {workoutHistory.length > 0 && (
+                        <AlertDialog>
+                            <AlertDialogTrigger asChild>
+                            <Button variant="destructive">
+                                <Trash2 className="mr-2 h-4 w-4" /> Clear History
+                            </Button>
+                            </AlertDialogTrigger>
+                            <AlertDialogContent>
+                            <AlertDialogHeader>
+                                <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                                <AlertDialogDescription>
+                                This action cannot be undone. This will permanently delete
+                                your workout history.
+                                </AlertDialogDescription>
+                            </AlertDialogHeader>
+                            <AlertDialogFooter>
+                                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                <AlertDialogAction onClick={handleClearHistory}>
+                                Delete
+                                </AlertDialogAction>
+                            </AlertDialogFooter>
+                            </AlertDialogContent>
+                        </AlertDialog>
+                        )}
+                    </CardHeader>
+                    <CardContent>
+                        <Table>
+                        <TableHeader>
+                            <TableRow>
+                            <TableHead>Exercise</TableHead>
+                            <TableHead>Duration</TableHead>
+                            <TableHead>Intensity</TableHead>
+                            <TableHead className="text-right">Date</TableHead>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            {workoutHistory.length > 0 ? (
+                            workoutHistory.map((workout, index) => (
+                                <TableRow key={index}>
+                                <TableCell className="font-medium">
+                                    {workout.exercise}
+                                </TableCell>
+                                <TableCell>{workout.duration}</TableCell>
+                                <TableCell>{workout.intensity}</TableCell>
+                                <TableCell className="text-right">
+                                    {workout.date}
+                                </TableCell>
+                                </TableRow>
+                            ))
+                            ) : (
+                            <TableRow>
+                                <TableCell colSpan={4} className="h-24 text-center">
+                                No workout history found.
+                                </TableCell>
+                            </TableRow>
+                            )}
+                        </TableBody>
+                        </Table>
+                    </CardContent>
+                    </Card>
+                </div>
+            </div>
+        </TabsContent>
+        <TabsContent value="ai-coach">
+         <Card className="w-full">
             <CardContent className="p-6 text-center">
               <Bot className="mx-auto h-12 w-12 text-primary" />
               <h2 className="mt-4 text-2xl font-bold">A.I. Coach</h2>
               <p className="mt-2 text-muted-foreground">Get a personalized workout plan generated by our AI.</p>
               <Button asChild className="mt-6">
-                <Link href="/create-workout">Create AI Workout</Link>
+                <Link href="/create-workout">
+                  <Plus className="mr-2" /> Create AI Workout
+                </Link>
               </Button>
             </CardContent>
           </Card>
-        );
-      case 'CUSTOM':
-        return (
-          <Card className="w-full">
+        </TabsContent>
+        <TabsContent value="custom">
+           <Card className="w-full">
             <CardContent className="p-6 text-center">
               <Sparkles className="mx-auto h-12 w-12 text-primary" />
               <h2 className="mt-4 text-2xl font-bold">Custom Workouts</h2>
@@ -205,19 +388,8 @@ export default function ProgramsPage() {
               <Button variant="secondary" className="mt-6">Create Custom Workout</Button>
             </CardContent>
           </Card>
-        );
-      default:
-        return null;
-    }
-  };
-  
-  const ActiveIcon = TABS[activeTab].icon;
-
-  return (
-    <div className="space-y-4">
-      <div className="px-4">
-        {renderContent()}
-      </div>
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }

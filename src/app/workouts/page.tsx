@@ -150,14 +150,6 @@ export default function WorkoutsPage() {
           </CardContent>
         </Card>
       </div>
-       <Link href="/create-workout">
-        <Button
-          className="fixed bottom-10 right-10 h-16 w-16 rounded-full shadow-lg"
-          size="icon"
-        >
-          <Plus className="h-8 w-8" />
-        </Button>
-      </Link>
     </div>
   );
 }
