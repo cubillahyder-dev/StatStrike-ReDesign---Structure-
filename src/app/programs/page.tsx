@@ -1,5 +1,3 @@
-
-
 'use client';
 
 import Image from 'next/image';
@@ -55,10 +53,17 @@ type ScheduledWorkout = {
 
 type Workout = {
   exercise: string;
+
   duration: string;
   intensity: string;
   date: string;
 };
+
+type CustomWorkout = {
+  id: string;
+  title: string;
+  routine: string;
+}
 
 export default function ProgramsPage() {
   const { toast } = useToast();
@@ -68,6 +73,7 @@ export default function ProgramsPage() {
     ScheduledWorkout[]
   >([]);
   const [workoutHistory, setWorkoutHistory] = useState<Workout[]>([]);
+  const [customWorkouts, setCustomWorkouts] = useState<CustomWorkout[]>([]);
 
   useEffect(() => {
     const storedScheduledWorkouts = localStorage.getItem('scheduledWorkouts');
@@ -85,12 +91,27 @@ export default function ProgramsPage() {
     if (storedWorkoutHistory) {
       setWorkoutHistory(JSON.parse(storedWorkoutHistory));
     }
+    
+    const storedCustomWorkouts = localStorage.getItem('customWorkouts');
+    if (storedCustomWorkouts) {
+      setCustomWorkouts(JSON.parse(storedCustomWorkouts));
+    }
   }, []);
 
   const handleDelete = (workoutId: string) => {
     const updatedWorkouts = scheduledWorkouts.filter(w => w.id !== workoutId);
     setScheduledWorkouts(updatedWorkouts);
     localStorage.setItem('scheduledWorkouts', JSON.stringify(updatedWorkouts));
+  };
+  
+  const handleDeleteCustomWorkout = (workoutId: string) => {
+    const updatedCustomWorkouts = customWorkouts.filter(w => w.id !== workoutId);
+    setCustomWorkouts(updatedCustomWorkouts);
+    localStorage.setItem('customWorkouts', JSON.stringify(updatedCustomWorkouts));
+    toast({
+        title: 'Workout Deleted',
+        description: 'The custom workout template has been removed.',
+    });
   };
 
   const handleClearHistory = () => {
@@ -234,6 +255,44 @@ export default function ProgramsPage() {
                 </div>
             </Card>
             )}
+            {customWorkouts.map((workout) => (
+              <Card key={workout.id}>
+                <CardHeader>
+                  <CardTitle>{workout.title}</CardTitle>
+                  <CardDescription>Custom AI-generated workout.</CardDescription>
+                </CardHeader>
+                <CardContent className="whitespace-pre-wrap font-mono text-sm p-4 bg-muted/50 rounded-md">
+                  {workout.routine.substring(0, 150)}...
+                </CardContent>
+                <CardFooter className="flex justify-between pt-4">
+                  <Button disabled>
+                    <ArrowRight className="mr-2 h-5 w-5" />
+                    Start Workout
+                  </Button>
+                  <AlertDialog>
+                    <AlertDialogTrigger asChild>
+                      <Button variant="destructive" size="icon">
+                        <Trash2 className="h-4 w-4" />
+                      </Button>
+                    </AlertDialogTrigger>
+                    <AlertDialogContent>
+                      <AlertDialogHeader>
+                        <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                        <AlertDialogDescription>
+                          This will permanently delete your custom workout template.
+                        </AlertDialogDescription>
+                      </AlertDialogHeader>
+                      <AlertDialogFooter>
+                        <AlertDialogCancel>Cancel</AlertDialogCancel>
+                        <AlertDialogAction onClick={() => handleDeleteCustomWorkout(workout.id)}>
+                          Delete
+                        </AlertDialogAction>
+                      </AlertDialogFooter>
+                    </AlertDialogContent>
+                  </AlertDialog>
+                </CardFooter>
+              </Card>
+            ))}
           </div>
         </TabsContent>
         <TabsContent value="schedule">

@@ -25,8 +25,9 @@ import {
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Loader2, Sparkles } from 'lucide-react';
+import { Loader2, Sparkles, Save } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { useRouter } from 'next/navigation';
 
 const formSchema = z.object({
   preferences: z.string().min(10, 'Please describe your preferences in more detail.'),
@@ -36,10 +37,17 @@ const formSchema = z.object({
 
 type FormValues = z.infer<typeof formSchema>;
 
+type CustomWorkout = {
+  id: string;
+  title: string;
+  routine: string;
+}
+
 export function CreateWorkoutForm() {
   const [workoutRoutine, setWorkoutRoutine] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
+  const router = useRouter();
 
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -74,6 +82,30 @@ export function CreateWorkoutForm() {
       setIsLoading(false);
     }
   }
+
+  const handleSaveWorkout = () => {
+    if (!workoutRoutine) return;
+
+    const title = prompt("Enter a title for your workout template:", "My Custom Workout");
+    if (!title) return; // User cancelled prompt
+
+    const newWorkout: CustomWorkout = {
+      id: `custom-${Date.now()}`,
+      title,
+      routine: workoutRoutine,
+    };
+
+    const existingWorkouts: CustomWorkout[] = JSON.parse(localStorage.getItem('customWorkouts') || '[]');
+    const updatedWorkouts = [...existingWorkouts, newWorkout];
+    localStorage.setItem('customWorkouts', JSON.stringify(updatedWorkouts));
+
+    toast({
+      title: 'Workout Saved!',
+      description: `"${title}" has been saved to your workout templates.`,
+    });
+    
+    router.push('/programs');
+  };
 
   return (
     <div className="space-y-8">
@@ -172,9 +204,15 @@ export function CreateWorkoutForm() {
       {workoutRoutine && (
         <Card className="bg-primary/5">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Sparkles className="h-6 w-6 text-primary" />
-              Your Personalized Workout Routine
+            <CardTitle className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <Sparkles className="h-6 w-6 text-primary" />
+                Your Personalized Workout Routine
+              </div>
+              <Button onClick={handleSaveWorkout}>
+                <Save className="mr-2 h-4 w-4" />
+                Save Template
+              </Button>
             </CardTitle>
           </CardHeader>
           <CardContent>
