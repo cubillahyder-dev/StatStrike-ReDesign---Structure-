@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -41,6 +42,9 @@ type CustomWorkout = {
   id: string;
   title: string;
   routine: string;
+  rounds: number;
+  minutes: number;
+  kcal: number;
 }
 
 export function CreateWorkoutForm() {
@@ -92,10 +96,14 @@ export function CreateWorkoutForm() {
     const title = prompt("Enter a title for your workout template:", "My Custom Workout");
     if (!title) return; // User cancelled prompt
 
+    // Mock data for rounds, minutes, kcal for the new template design
     const newWorkout: CustomWorkout = {
       id: `custom-${Date.now()}`,
       title,
       routine: workoutRoutine,
+      rounds: Math.floor(Math.random() * 3) + 3, // Randomly 3-5 rounds
+      minutes: Math.floor(Math.random() * 11) + 10, // Randomly 10-20 minutes
+      kcal: Math.floor(Math.random() * 101) + 150, // Randomly 150-250 kcal
     };
 
     const existingWorkouts: CustomWorkout[] = JSON.parse(localStorage.getItem('customWorkouts') || '[]');

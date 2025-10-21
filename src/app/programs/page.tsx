@@ -70,6 +70,9 @@ type CustomWorkout = {
   id: string;
   title: string;
   routine: string;
+  rounds: number;
+  minutes: number;
+  kcal: number;
 }
 
 const WORKOUTS_PER_PAGE = 5;
@@ -228,21 +231,43 @@ export default function ProgramsPage() {
 
   const scheduledDays = scheduledWorkouts.map(w => new Date(w.date));
   
-  const focusedStrikeSet = {
-    title: 'Focused Strike Set',
-    rounds: 5,
-    minutes: 15,
-    kcal: 200,
-    image: programs.find(p => p.id === 'sparring-session')?.image
-  };
-  
-  const focusedKickSet = {
-    title: 'Focused Kick Set',
-    rounds: 4,
-    minutes: 12,
-    kcal: 180,
-    image: PlaceHolderImages.find(img => img.id === 'program-kicking'),
-  };
+  const predefinedWorkouts = [
+    {
+      id: 'sparring-session',
+      title: 'Focused Strike Set',
+      rounds: 5,
+      minutes: 15,
+      kcal: 200,
+      image: programs.find(p => p.id === 'sparring-session')?.image
+    },
+    {
+      id: 'kicking-session',
+      title: 'Focused Kick Set',
+      rounds: 4,
+      minutes: 12,
+      kcal: 180,
+      image: PlaceHolderImages.find(img => img.id === 'program-kicking'),
+    },
+    {
+      id: 'strength-session',
+      title: 'Strength & Power',
+      rounds: 5,
+      minutes: 20,
+      kcal: 250,
+      image: PlaceHolderImages.find(img => img.id === 'program-strength'),
+    },
+    {
+      id: 'cardio-session',
+      title: 'Cardio Blast',
+      rounds: 3,
+      minutes: 10,
+      kcal: 150,
+      image: PlaceHolderImages.find(img => img.id === 'program-cardio'),
+    }
+  ];
+
+  const allWorkouts = [...predefinedWorkouts, ...customWorkouts.map(cw => ({...cw, image: PlaceHolderImages.find(img => img.id === 'program-strength')}))];
+
 
   const isSchedulingFuture = useMemo(() => {
     if (!date || !time) return false;
@@ -258,151 +283,84 @@ export default function ProgramsPage() {
        <Tabs defaultValue="workouts" className="space-y-4">
         <TabsList>
           <TabsTrigger value="workouts">Workouts</TabsTrigger>
-          <TabsTrigger value="custom">Custom</TabsTrigger>
           <TabsTrigger value="schedule">Schedule</TabsTrigger>
           <TabsTrigger value="ai-coach">A.I. Coach</TabsTrigger>
         </TabsList>
         <TabsContent value="workouts">
           <div className="space-y-4">
-            {focusedStrikeSet.image && (
-              <Card className="relative w-full overflow-hidden border-0 bg-card text-card-foreground shadow-lg rounded-lg">
-                <div className="absolute inset-0">
-                    <Image
-                      src={focusedStrikeSet.image.imageUrl}
-                      alt={focusedStrikeSet.image.description}
-                      fill
-                      className="object-cover brightness-50"
-                      data-ai-hint={focusedStrikeSet.image.imageHint}
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                </div>
-                <div className="relative flex flex-col h-full">
-                    <CardContent className="p-6 flex-1">
-                        <div className="flex items-center justify-between">
-                            <h2 className="text-3xl font-bold text-white uppercase tracking-wider">{focusedStrikeSet.title}</h2>
-                        </div>
-                    </CardContent>
-                    <CardContent className="p-6 bg-transparent">
-                        <div className="flex justify-between text-center text-white">
-                            <div>
-                                <p className="text-3xl font-bold">{focusedStrikeSet.rounds}</p>
-                                <p className="text-xs text-muted-foreground uppercase">RNDS</p>
-                            </div>
-                            <div>
-                                <p className="text-3xl font-bold">{focusedStrikeSet.minutes}</p>
-                                <p className="text-xs text-muted-foreground uppercase">MIN</p>
-                            </div>
-                            <div>
-                                <p className="text-3xl font-bold">{focusedStrikeSet.kcal}</p>
-                                <p className="text-xs text-muted-foreground uppercase">KCAL</p>
-                            </div>
-                        </div>
-                    </CardContent>
-                    <CardFooter className="p-0">
-                        <Button 
-                          className="w-full h-14 rounded-none rounded-b-lg text-lg bg-primary hover:bg-primary/90 text-primary-foreground"
-                          onClick={() => handleStartProgram('sparring-session', 'Focused Strike Set')}
-                        >
-                            Start workout
-                            <ArrowRight className="ml-2 h-5 w-5" />
-                        </Button>
-                    </CardFooter>
-                </div>
-            </Card>
-            )}
-            {focusedKickSet.image && (
-              <Card className="relative w-full overflow-hidden border-0 bg-card text-card-foreground shadow-lg rounded-lg">
-                <div className="absolute inset-0">
-                    <Image
-                      src={focusedKickSet.image.imageUrl}
-                      alt={focusedKickSet.image.description}
-                      fill
-                      className="object-cover brightness-50"
-                      data-ai-hint={focusedKickSet.image.imageHint}
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                </div>
-                <div className="relative flex flex-col h-full">
-                    <CardContent className="p-6 flex-1">
-                        <div className="flex items-center justify-between">
-                            <h2 className="text-3xl font-bold text-white uppercase tracking-wider">{focusedKickSet.title}</h2>
-                        </div>
-                    </CardContent>
-                    <CardContent className="p-6 bg-transparent">
-                        <div className="flex justify-between text-center text-white">
-                            <div>
-                                <p className="text-3xl font-bold">{focusedKickSet.rounds}</p>
-                                <p className="text-xs text-muted-foreground uppercase">RNDS</p>
-                            </div>
-                            <div>
-                                <p className="text-3xl font-bold">{focusedKickSet.minutes}</p>
-                                <p className="text-xs text-muted-foreground uppercase">MIN</p>
-                            </div>
-                            <div>
-                                <p className="text-3xl font-bold">{focusedKickSet.kcal}</p>
-                                <p className="text-xs text-muted-foreground uppercase">KCAL</p>
-                            </div>
-                        </div>
-                    </CardContent>
-                    <CardFooter className="p-0">
-                        <Button 
-                          className="w-full h-14 rounded-none rounded-b-lg text-lg bg-primary hover:bg-primary/90 text-primary-foreground"
-                          onClick={() => handleStartProgram('sparring-session', 'Focused Kick Set')}
-                        >
-                            Start workout
-                            <ArrowRight className="ml-2 h-5 w-5" />
-                        </Button>
-                    </CardFooter>
-                </div>
-            </Card>
-            )}
-          </div>
-        </TabsContent>
-         <TabsContent value="custom">
-            <div className="space-y-4">
-              {customWorkouts.length > 0 ? (
-                customWorkouts.map((workout) => (
-                  <Card key={workout.id}>
-                    <CardHeader>
-                      <CardTitle>{workout.title}</CardTitle>
-                      <CardDescription>Custom AI-generated workout.</CardDescription>
-                    </CardHeader>
-                    <CardContent className="whitespace-pre-wrap font-mono text-sm p-4 bg-muted/50 rounded-md">
-                      {workout.routine.substring(0, 150)}...
-                    </CardContent>
-                    <CardFooter className="flex justify-between pt-4">
-                      <Button disabled>
-                        <ArrowRight className="mr-2 h-5 w-5" />
-                        Start Workout
-                      </Button>
-                      <AlertDialog>
-                        <AlertDialogTrigger asChild>
-                          <Button variant="destructive" size="icon">
-                            <Trash2 className="h-4 w-4" />
+            {allWorkouts.map((workout) => (
+                <Card key={workout.id} className="relative w-full overflow-hidden border-0 bg-card text-card-foreground shadow-lg rounded-lg">
+                  {workout.image && (
+                    <div className="absolute inset-0">
+                        <Image
+                          src={workout.image.imageUrl}
+                          alt={workout.image.description}
+                          fill
+                          className="object-cover brightness-50"
+                          data-ai-hint={workout.image.imageHint}
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                    </div>
+                  )}
+                  <div className="relative flex flex-col h-full">
+                      <CardHeader className="flex-row justify-between items-start">
+                        <CardTitle className="text-3xl font-bold text-white uppercase tracking-wider">{workout.title}</CardTitle>
+                        {customWorkouts.some(cw => cw.id === workout.id) && (
+                          <AlertDialog>
+                            <AlertDialogTrigger asChild>
+                              <Button variant="ghost" size="icon" className="text-white hover:text-red-500 hover:bg-white/10">
+                                <Trash2 className="h-5 w-5" />
+                              </Button>
+                            </AlertDialogTrigger>
+                            <AlertDialogContent>
+                              <AlertDialogHeader>
+                                <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                                <AlertDialogDescription>
+                                  This will permanently delete your custom workout template.
+                                </AlertDialogDescription>
+                              </AlertDialogHeader>
+                              <AlertDialogFooter>
+                                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                <AlertDialogAction onClick={() => handleDeleteCustomWorkout(workout.id)}>
+                                  Delete
+                                </AlertDialogAction>
+                              </AlertDialogFooter>
+                            </AlertDialogContent>
+                          </AlertDialog>
+                        )}
+                      </CardHeader>
+                      <CardContent className="p-6 bg-transparent">
+                          <div className="flex justify-between text-center text-white">
+                              <div>
+                                  <p className="text-3xl font-bold">{workout.rounds}</p>
+                                  <p className="text-xs text-muted-foreground uppercase">RNDS</p>
+                              </div>
+                              <div>
+                                  <p className="text-3xl font-bold">{workout.minutes}</p>
+                                  <p className="text-xs text-muted-foreground uppercase">MIN</p>
+                              </div>
+                              <div>
+                                  <p className="text-3xl font-bold">{workout.kcal}</p>
+                                  <p className="text-xs text-muted-foreground uppercase">KCAL</p>
+                              </div>
+                          </div>
+                      </CardContent>
+                      <CardFooter className="p-0">
+                          <Button 
+                            className="w-full h-14 rounded-none rounded-b-lg text-lg bg-primary hover:bg-primary/90 text-primary-foreground"
+                            onClick={() => handleStartProgram(workout.id, workout.title)}
+                          >
+                              Start workout
+                              <ArrowRight className="ml-2 h-5 w-5" />
                           </Button>
-                        </AlertDialogTrigger>
-                        <AlertDialogContent>
-                          <AlertDialogHeader>
-                            <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-                            <AlertDialogDescription>
-                              This will permanently delete your custom workout template.
-                            </AlertDialogDescription>
-                          </AlertDialogHeader>
-                          <AlertDialogFooter>
-                            <AlertDialogCancel>Cancel</AlertDialogCancel>
-                            <AlertDialogAction onClick={() => handleDeleteCustomWorkout(workout.id)}>
-                              Delete
-                            </AlertDialogAction>
-                          </AlertDialogFooter>
-                        </AlertDialogContent>
-                      </AlertDialog>
-                    </CardFooter>
-                  </Card>
-                ))
-              ) : (
-                <Card className="text-center p-8 border-2 border-dashed">
+                      </CardFooter>
+                  </div>
+              </Card>
+              ))}
+              {allWorkouts.length === 0 && (
+                 <Card className="text-center p-8 border-2 border-dashed">
                     <Bot className="mx-auto h-12 w-12 text-muted-foreground" />
-                    <h3 className="mt-4 text-xl font-semibold">No Custom Workouts Yet</h3>
+                    <h3 className="mt-4 text-xl font-semibold">No Workouts Yet</h3>
                     <p className="mt-2 text-muted-foreground">Create a personalized workout with our A.I. Coach!</p>
                     <Button asChild className="mt-6">
                         <Link href="/create-workout">
@@ -411,7 +369,7 @@ export default function ProgramsPage() {
                     </Button>
                 </Card>
               )}
-            </div>
+          </div>
         </TabsContent>
         <TabsContent value="schedule" className="space-y-4">
             <Card>
