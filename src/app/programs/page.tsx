@@ -242,6 +242,15 @@ export default function ProgramsPage() {
     image: PlaceHolderImages.find(img => img.id === 'program-kicking'),
   };
 
+  const isSchedulingFuture = useMemo(() => {
+    if (!date || !time) return false;
+    const [hours, minutes] = time.split(':');
+    const scheduledDateTime = new Date(date);
+    scheduledDateTime.setHours(parseInt(hours, 10));
+    scheduledDateTime.setMinutes(parseInt(minutes, 10));
+    return scheduledDateTime > new Date();
+  }, [date, time]);
+
   return (
     <div className="space-y-4">
        <Tabs defaultValue="workouts" className="space-y-4">
@@ -559,7 +568,9 @@ export default function ProgramsPage() {
                     </div>
                     <DialogFooter>
                     <Button variant="outline" onClick={() => setIsFormOpen(false)}>Cancel</Button>
-                    <Button onClick={handleSaveWorkout}>Save</Button>
+                    <Button onClick={handleSaveWorkout}>
+                        {isSchedulingFuture ? 'Set Schedule' : 'Log Workout'}
+                    </Button>
                     </DialogFooter>
                 </DialogContent>
             </Dialog>
@@ -582,5 +593,6 @@ export default function ProgramsPage() {
     </div>
   );
 }
+
 
 
