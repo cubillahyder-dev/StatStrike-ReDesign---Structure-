@@ -22,6 +22,7 @@ import {
   Repeat,
   Video,
   VideoOff,
+  ChevronLeft,
 } from 'lucide-react';
 import {
   AlertDialog,
@@ -418,8 +419,14 @@ function ActiveWorkoutComponent() {
   }
 
   return (
-    <div className="flex justify-center items-center p-4">
-      <Card className="w-full max-w-md">
+    <div className="w-full max-w-md mx-auto">
+      <div className="mb-4">
+        <Button variant="ghost" onClick={() => router.back()}>
+          <ChevronLeft className="mr-2 h-4 w-4" />
+          Back to Workouts
+        </Button>
+      </div>
+      <Card>
          <CardContent className="p-4">
            <div className="relative mb-4">
             {!isSparring && (
@@ -549,3 +556,5 @@ export default function ActiveWorkoutPage() {
     </Suspense>
   )
 }
+
+    
