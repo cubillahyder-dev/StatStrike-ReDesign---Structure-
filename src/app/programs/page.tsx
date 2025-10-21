@@ -403,7 +403,7 @@ export default function ProgramsPage() {
                     mode="multiple"
                     selected={scheduledDays}
                     onDayClick={handleDayClick}
-                    className="p-0 [&_button]:h-12 [&_button]:w-12 [&_td]:w-12"
+                    className="p-0 [&_button]:h-12 [&_button]:w-12"
                     components={{
                         DayContent: ({ date }) => {
                         const workoutsOnDay = scheduledWorkouts.filter(
@@ -551,7 +551,7 @@ export default function ProgramsPage() {
                         <Label htmlFor="notes">Notes</Label>
                         <Textarea
                         id="notes"
-                        placeholder="Any notes about your performance, feelings, etc."
+                        placeholder="Notes for your upcoming workout, e.g., focus areas, goals."
                         value={notes} 
                         onChange={e => setNotes(e.target.value)}
                         />
@@ -582,4 +582,5 @@ export default function ProgramsPage() {
     </div>
   );
 }
+
 
