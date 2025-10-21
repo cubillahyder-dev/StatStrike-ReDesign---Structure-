@@ -62,11 +62,11 @@ export function HumanBody({ selectedMuscles = [], onMuscleChange }: HumanBodyPro
                 <path d="M100 20 C 95 20, 90 25, 90 35 L 90 45 L 110 45 L 110 35 C 110 25, 105 20, 100 20 Z M90 45 L 80 55 L 75 70 L 60 80 L 40 120 L 40 220 L 70 240 L 85 250 L 85 350 L 90 430 L 100 440 L 110 430 L 115 350 L 115 250 L 130 240 L 160 220 L 160 120 L 140 80 L 125 70 L 120 55 L 110 45 Z" className="fill-muted/50" stroke="hsl(var(--border))" strokeWidth="0.5"/>
                 
                 {/* Traps (Neck) */}
-                <MusclePath name="traps" isSelected={selectedMuscles.includes('traps')} onMuscleClick={handleClick} d="M90 45 L110 45 L 120 55 L 115 65 L 85 65 L 80 55 Z" />
+                <MusclePath name="traps" isSelected={selectedMuscles.includes('traps')} onMuscleClick={handleClick} d="M90 45 L 110 45 L 120 55 L 115 65 L 85 65 L 80 55 Z" />
 
                 {/* Shoulders */}
-                <MusclePath name="shoulders" isSelected={selectedMuscles.includes('shoulders')} onMuscleClick={handleClick} d="M80 55 L85 65 L 75 70 L 60 80 L 50 75 L 70 50 Z" />
-                <MusclePath name="shoulders" isSelected={selectedMuscles.includes('shoulders')} onMuscleClick={handleClick} d="M120 55 L115 65 L 125 70 L 140 80 L 150 75 L 130 50 Z" />
+                <MusclePath name="shoulders" isSelected={selectedMuscles.includes('shoulders')} onMuscleClick={handleClick} d="M80 55 L 85 65 L 75 70 L 60 80 L 50 75 L 70 50 Z" />
+                <MusclePath name="shoulders" isSelected={selectedMuscles.includes('shoulders')} onMuscleClick={handleClick} d="M120 55 L 115 65 L 125 70 L 140 80 L 150 75 L 130 50 Z" />
 
                 {/* Chest */}
                 <MusclePath name="chest" isSelected={selectedMuscles.includes('chest')} onMuscleClick={handleClick} d="M85 70 L115 70 L 110 140 L 90 140 Z" />
@@ -140,5 +140,7 @@ export function HumanBody({ selectedMuscles = [], onMuscleChange }: HumanBodyPro
     </div>
   );
 }
+
+    
 
     
