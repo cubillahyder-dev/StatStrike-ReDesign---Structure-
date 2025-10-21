@@ -121,83 +121,82 @@ export function CreateWorkoutForm() {
       <Card>
         <CardContent className="pt-6">
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-                <FormField
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+              <FormField
+                control={form.control}
+                name="muscleGroups"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-center block">Target Muscle Groups</FormLabel>
+                    <FormControl>
+                      <HumanBody 
+                        selectedMuscles={field.value as any[]}
+                        onMuscleChange={(muscle, isSelected) => {
+                          const current = field.value || [];
+                          const newMuscles = isSelected
+                            ? [...current, muscle]
+                            : current.filter(m => m !== muscle);
+                          field.onChange(newMuscles);
+                        }}
+                      />
+                    </FormControl>
+                    <FormMessage className="text-center" />
+                  </FormItem>
+                )}
+              />
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+                  <FormField
                   control={form.control}
-                  name="muscleGroups"
+                  name="fitnessLevel"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Target Muscle Groups</FormLabel>
-                      <FormControl>
-                        <HumanBody 
-                          selectedMuscles={field.value as any[]}
-                          onMuscleChange={(muscle, isSelected) => {
-                            const current = field.value || [];
-                            const newMuscles = isSelected
-                              ? [...current, muscle]
-                              : current.filter(m => m !== muscle);
-                            field.onChange(newMuscles);
-                          }}
-                        />
-                      </FormControl>
+                      <FormLabel>Fitness Level</FormLabel>
+                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Select your fitness level" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          <SelectItem value="beginner">Beginner</SelectItem>
+                          <SelectItem value="intermediate">Intermediate</SelectItem>
+                          <SelectItem value="advanced">Advanced</SelectItem>
+                        </SelectContent>
+                      </Select>
                       <FormMessage />
                     </FormItem>
                   )}
                 />
-                 <div className="space-y-6">
-                    <FormField
-                    control={form.control}
-                    name="fitnessLevel"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Fitness Level</FormLabel>
-                        <Select onValueChange={field.onChange} defaultValue={field.value}>
-                          <FormControl>
-                            <SelectTrigger>
-                              <SelectValue placeholder="Select your fitness level" />
-                            </SelectTrigger>
-                          </FormControl>
-                          <SelectContent>
-                            <SelectItem value="beginner">Beginner</SelectItem>
-                            <SelectItem value="intermediate">Intermediate</SelectItem>
-                            <SelectItem value="advanced">Advanced</SelectItem>
-                          </SelectContent>
-                        </Select>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name="loggedData"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Workout History (Optional)</FormLabel>
-                        <FormControl>
-                          <Textarea
-                            placeholder="e.g., Last week I bench pressed 135lbs for 3 sets of 8. My squats feel weak."
-                            rows={3}
-                            {...field}
-                          />
-                        </FormControl>
-                        <FormDescription>
-                          Provide any recent workout data for better personalization.
-                        </FormDescription>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                   <div className="space-y-2">
-                      <FormLabel>Selected Muscles</FormLabel>
-                      <div className="flex flex-wrap gap-2 min-h-6">
-                        {selectedMuscles.length > 0 ? selectedMuscles.map(muscle => (
-                          <Badge key={muscle} variant="secondary" className="capitalize">{muscle.replace(/_/g, ' ')}</Badge>
-                        )) : (
-                          <p className="text-sm text-muted-foreground">Click on the anatomy model to select muscles.</p>
-                        )}
-                      </div>
-                   </div>
+                <FormField
+                  control={form.control}
+                  name="loggedData"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Workout History (Optional)</FormLabel>
+                      <FormControl>
+                        <Textarea
+                          placeholder="e.g., Last week I bench pressed 135lbs for 3 sets of 8. My squats feel weak."
+                          rows={3}
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormDescription>
+                        Provide any recent workout data for better personalization.
+                      </FormDescription>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <div className="space-y-2 md:col-span-2">
+                    <FormLabel>Selected Muscles</FormLabel>
+                    <div className="flex flex-wrap gap-2 min-h-8 rounded-md border p-2">
+                      {selectedMuscles.length > 0 ? selectedMuscles.map(muscle => (
+                        <Badge key={muscle} variant="secondary" className="capitalize">{muscle.replace(/_/g, ' ')}</Badge>
+                      )) : (
+                        <p className="text-sm text-muted-foreground">Click on the anatomy model to select muscles.</p>
+                      )}
+                    </div>
                  </div>
               </div>
              
