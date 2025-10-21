@@ -51,13 +51,12 @@ export function HumanBody({ selectedMuscles = [], onMuscleChange }: HumanBodyPro
             src="/human-anatomy.png"
             alt="Human anatomy"
             fill
-            className="object-contain"
+            className="object-contain pointer-events-none"
         />
         <svg
             className="absolute top-0 left-0 w-full h-full"
             viewBox="0 0 500 800"
             xmlns="http://www.w3.org/2000/svg"
-            onClick={(e:any) => e.stopPropagation()}
         >
         {/* Front View */}
         <g transform="translate(-25, 0)">
