@@ -1,3 +1,4 @@
+
 'use client';
 
 import Image from 'next/image';
@@ -11,17 +12,11 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { programs } from '@/lib/workout-data';
 import { Dumbbell, Bot, Sparkles, Heart, ArrowRight, ChevronDown, Calendar, Clock, Trash2, History, Plus } from 'lucide-react';
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import {
@@ -44,6 +39,19 @@ import {
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
 import { format } from 'date-fns';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { Textarea } from '@/components/ui/textarea';
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
+import { Calendar as CalendarIcon } from "lucide-react"
+import { cn } from "@/lib/utils"
 
 type ScheduledWorkout = {
   id: string;
@@ -53,7 +61,6 @@ type ScheduledWorkout = {
 
 type Workout = {
   exercise: string;
-
   duration: string;
   intensity: string;
   date: string;
@@ -69,11 +76,17 @@ export default function ProgramsPage() {
   const { toast } = useToast();
   const router = useRouter();
 
-  const [scheduledWorkouts, setScheduledWorkouts] = useState<
-    ScheduledWorkout[]
-  >([]);
+  const [scheduledWorkouts, setScheduledWorkouts] = useState<ScheduledWorkout[]>([]);
   const [workoutHistory, setWorkoutHistory] = useState<Workout[]>([]);
   const [customWorkouts, setCustomWorkouts] = useState<CustomWorkout[]>([]);
+  
+  const [exercise, setExercise] = useState('');
+  const [duration, setDuration] = useState('');
+  const [intensity, setIntensity] = useState('');
+  const [notes, setNotes] = useState('');
+  const [date, setDate] = useState<Date | undefined>(new Date());
+  const [time, setTime] = useState(new Date().toTimeString().slice(0, 5));
+
 
   useEffect(() => {
     const storedScheduledWorkouts = localStorage.getItem('scheduledWorkouts');
@@ -114,15 +127,6 @@ export default function ProgramsPage() {
     });
   };
 
-  const handleClearHistory = () => {
-    setWorkoutHistory([]);
-    localStorage.removeItem('workoutHistory');
-    toast({
-      title: 'Workout History Cleared',
-      description: 'All your past workouts have been deleted.',
-    });
-  };
-
   const handleStartProgram = (programId: string, programTitle: string) => {
     toast({
       title: 'Program Started!',
@@ -130,6 +134,69 @@ export default function ProgramsPage() {
     });
     router.push(`/active-workout?program=${programId}`);
   };
+
+  const handleSaveWorkout = () => {
+    if (!exercise || !duration || !intensity || !date || !time) {
+     toast({
+       variant: "destructive",
+       title: "Missing fields",
+       description: "Please fill out all fields to log or schedule a workout.",
+     });
+     return;
+   }
+
+   const [hours, minutes] = time.split(':');
+   const scheduledDateTime = new Date(date);
+   scheduledDateTime.setHours(parseInt(hours, 10));
+   scheduledDateTime.setMinutes(parseInt(minutes, 10));
+   
+   const now = new Date();
+
+   if (scheduledDateTime > now) {
+     // Schedule a workout
+     const newScheduledWorkout: ScheduledWorkout = {
+       id: `workout-${Date.now()}`,
+       exercise,
+       date: scheduledDateTime.toISOString(),
+     };
+     
+     const existingScheduled = JSON.parse(localStorage.getItem('scheduledWorkouts') || '[]');
+     const updatedScheduled = [...existingScheduled, newScheduledWorkout].sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+     setScheduledWorkouts(updatedScheduled);
+     localStorage.setItem('scheduledWorkouts', JSON.stringify(updatedScheduled));
+
+     toast({
+       title: "Workout Scheduled!",
+       description: `"${exercise}" is scheduled for ${format(scheduledDateTime, "PPP 'at' p")}.`,
+     });
+
+   } else {
+     // Log a past workout
+     const newWorkout: Workout = {
+       exercise,
+       duration: `${duration} min`,
+       intensity,
+       date: format(scheduledDateTime, "yyyy-MM-dd"),
+     };
+
+     const updatedHistory = [newWorkout, ...workoutHistory];
+     setWorkoutHistory(updatedHistory);
+     localStorage.setItem('workoutHistory', JSON.stringify(updatedHistory));
+
+     toast({
+       title: "Workout Logged!",
+       description: `Your "${exercise}" session has been saved.`,
+     });
+   }
+
+   // Reset form
+   setExercise('');
+   setDuration('');
+   setIntensity('');
+   setNotes('');
+   setDate(new Date());
+   setTime(new Date().toTimeString().slice(0, 5));
+ };
   
   const focusedStrikeSet = {
     title: 'Focused Strike Set',
@@ -152,7 +219,7 @@ export default function ProgramsPage() {
        <Tabs defaultValue="workouts" className="space-y-4">
         <TabsList>
           <TabsTrigger value="workouts">Workouts</TabsTrigger>
-          <TabsTrigger value="schedule">Schedule</TabsTrigger>
+          <TabsTrigger value="schedule">Log / Schedule</TabsTrigger>
           <TabsTrigger value="ai-coach">A.I. Coach</TabsTrigger>
         </TabsList>
         <TabsContent value="workouts">
@@ -297,53 +364,123 @@ export default function ProgramsPage() {
         </TabsContent>
         <TabsContent value="schedule">
             <div className="space-y-8">
-                <div>
-                    <h1 className="text-3xl font-bold tracking-tight">Your Schedule</h1>
-                    <p className="text-muted-foreground">
-                    A list of your upcoming workout sessions.
-                    </p>
-                </div>
-
-                {scheduledWorkouts.length > 0 ? (
-                    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                    {scheduledWorkouts.map(workout => (
-                        <Card key={workout.id}>
-                        <CardHeader>
-                            <CardTitle className="flex items-center justify-between">
-                            {workout.exercise}
-                            <Button
-                                variant="ghost"
-                                size="icon"
-                                onClick={() => handleDelete(workout.id)}
-                                className="h-8 w-8"
-                            >
-                                <Trash2 className="h-4 w-4 text-muted-foreground" />
-                            </Button>
-                            </CardTitle>
-                            <CardDescription>Upcoming Session</CardDescription>
-                        </CardHeader>
-                        <CardContent className="space-y-2">
-                            <div className="flex items-center text-sm text-muted-foreground">
-                            <Calendar className="mr-2 h-4 w-4" />
-                            <span>{format(new Date(workout.date), 'PPP')}</span>
-                            </div>
-                            <div className="flex items-center text-sm text-muted-foreground">
-                            <Clock className="mr-2 h-4 w-4" />
-                            <span>{format(new Date(workout.date), 'p')}</span>
-                            </div>
-                        </CardContent>
-                        </Card>
-                    ))}
-                    </div>
-                ) : (
-                    <Card className="flex h-64 flex-col items-center justify-center text-center">
+                <Card>
                     <CardHeader>
-                        <CardTitle>No Scheduled Workouts</CardTitle>
+                        <CardTitle>Log or Schedule a Session</CardTitle>
                         <CardDescription>
-                        You have no upcoming workouts. Go to the workout log to schedule
-                        one!
+                            Fill in the details to log a past workout or schedule a future one.
                         </CardDescription>
                     </CardHeader>
+                    <CardContent className="space-y-4">
+                        <div className="space-y-2">
+                            <Label htmlFor="exercise-type">Exercise Type</Label>
+                            <Input id="exercise-type" placeholder="e.g. Bench Press, Running" value={exercise} onChange={e => setExercise(e.target.value)} />
+                        </div>
+                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                            <div className="space-y-2">
+                                <Label htmlFor="date">Date</Label>
+                                <Popover>
+                                    <PopoverTrigger asChild>
+                                        <Button
+                                            variant={"outline"}
+                                            className={cn(
+                                            "w-full justify-start text-left font-normal",
+                                            !date && "text-muted-foreground"
+                                            )}
+                                        >
+                                            <CalendarIcon className="mr-2 h-4 w-4" />
+                                            {date ? format(date, "PPP") : <span>Pick a date</span>}
+                                        </Button>
+                                    </PopoverTrigger>
+                                    <PopoverContent className="w-auto p-0">
+                                        <Calendar
+                                            mode="single"
+                                            selected={date}
+                                            onSelect={setDate}
+                                            initialFocus
+                                        />
+                                    </PopoverContent>
+                                </Popover>
+                            </div>
+                            <div className="space-y-2">
+                                <Label htmlFor="time">Time</Label>
+                                <Input id="time" type="time" value={time} onChange={e => setTime(e.target.value)} />
+                            </div>
+                        </div>
+                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                            <div className="space-y-2">
+                            <Label htmlFor="duration">Duration (minutes)</Label>
+                            <Input id="duration" type="number" placeholder="e.g. 45" value={duration} onChange={e => setDuration(e.target.value)} />
+                            </div>
+                            <div className="space-y-2">
+                            <Label htmlFor="intensity">Intensity</Label>
+                            <Select onValueChange={setIntensity} value={intensity}>
+                                <SelectTrigger id="intensity">
+                                <SelectValue placeholder="Select intensity" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                <SelectItem value="low">Low</SelectItem>
+                                <SelectItem value="medium">Medium</SelectItem>
+                                <SelectItem value="high">High</SelectItem>
+                                </SelectContent>
+                            </Select>
+                            </div>
+                        </div>
+                        <div className="space-y-2">
+                            <Label htmlFor="notes">Notes</Label>
+                            <Textarea
+                            id="notes"
+                            placeholder="Any notes about your performance, feelings, etc."
+                            value={notes} 
+                            onChange={e => setNotes(e.target.value)}
+                            />
+                        </div>
+                    </CardContent>
+                    <CardFooter>
+                        <Button onClick={handleSaveWorkout}>Save Workout</Button>
+                    </CardFooter>
+                </Card>
+
+                {scheduledWorkouts.length > 0 && (
+                    <Card>
+                        <CardHeader>
+                            <CardTitle>Your Schedule</CardTitle>
+                             <CardDescription>
+                                A list of your upcoming workout sessions.
+                            </CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                                {scheduledWorkouts.map(workout => (
+                                    <Card key={workout.id}>
+                                        <CardHeader>
+                                            <CardTitle className="flex items-center justify-between">
+                                            {workout.exercise}
+                                            <Button
+                                                variant="ghost"
+                                                size="icon"
+                                                onClick={() => handleDelete(workout.id)}
+                                                className="h-8 w-8"
+                                            >
+                                                <Trash2 className="h-4 w-4 text-muted-foreground" />
+                                            </Button>
+                                            </CardTitle>
+                                            <CardDescription>Upcoming Session</CardDescription>
+                                        </CardHeader>
+                                        <CardContent className="space-y-2">
+                                            <div className="flex items-center text-sm text-muted-foreground">
+                                            <Calendar className="mr-2 h-4 w-4" />
+                                            <span>{format(new Date(workout.date), 'PPP')}</span>
+                                            </div>
+                                            <div className="flex items-center text-sm text-muted-foreground">
+                                            <Clock className="mr-2 h-4 w-4" />
+                                            <span>{format(new Date(workout.date), 'p')}</span>
+                                            </div>
+                                        </CardContent>
+                                    </Card>
+                                ))}
+                            </div>
+                        </CardContent>
                     </Card>
                 )}
             </div>
@@ -366,3 +503,5 @@ export default function ProgramsPage() {
     </div>
   );
 }
+
+    
