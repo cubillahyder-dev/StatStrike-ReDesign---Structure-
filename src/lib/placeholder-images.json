@@ -15,7 +15,7 @@
     {
       "id": "program-flexibility",
       "description": "A person doing yoga poses.",
-      "imageUrl": "https://images.unsplash.com/photo-1552196634-24a18d82ac56?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx5b2dhJTIwc3RyZXRjaHxlbnwwfHx8fDE3NTk2MzUxODB8MA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1552196634-24a18d82ac56?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx5b2dhJTIwc3RyZXRjaHxlbnwwfHx8fDE3NTk2MzUxODB8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "yoga stretch"
     },
     {
@@ -45,7 +45,7 @@
     {
       "id": "community-post-3",
       "description": "A scenic view from a morning run.",
-      "imageUrl": "https://images.unsplash.com/photo-1660296146402-ce70cb473615?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxydW5uaW5nJTIwdHJhaWx8ZW58MHx8fHwxNzU5NjM1MTc5fDA&ixlibrb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1660296146402-ce70cb473615?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxydW5uaW5nJTIwdHJhaWx8ZW58MHx8fHwxNzU5NjM1MTc5fDA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "running trail"
     },
     {
@@ -87,7 +87,7 @@
     {
       "id": "human-anatomy",
       "description": "A diagram of human anatomy for workout selection.",
-      "imageUrl": "/human-anatomy.png",
+      "imageUrl": "https://storage.googleapis.com/static.studio.uxdy.de/human-anatomy.png",
       "imageHint": "human anatomy"
     }
   ]
