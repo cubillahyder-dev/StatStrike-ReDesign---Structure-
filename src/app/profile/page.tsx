@@ -190,7 +190,7 @@ export default function ProfilePage() {
                     </div>
                   </CardContent>
                 )}
-                <CardFooter className="flex items-start gap-3 p-4 bg-primary/5">
+                <CardFooter className="flex items-start gap-3 p-4 bg-card">
                   <Avatar>
                     <AvatarImage src={post.avatar} />
                     <AvatarFallback>{post.username.charAt(0)}</AvatarFallback>
