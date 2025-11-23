@@ -43,7 +43,7 @@ export default function SettingsPage() {
                   Update your account password.
                 </p>
               </div>
-              <Button variant="outline">
+              <Button>
                 <KeyRound className="mr-2 h-4 w-4" />
                 Change
               </Button>
@@ -72,7 +72,7 @@ export default function SettingsPage() {
                   Sign out of your account.
                 </p>
               </div>
-              <Button variant="destructive">
+              <Button variant="default">
                 <LogOut className="mr-2 h-4 w-4" />
                 Logout
               </Button>
