@@ -42,7 +42,7 @@ type Goal = {
   progress: number;
   target: string;
   current: string;
-  variant: 'primary' | 'secondary' | 'destructive';
+  variant: 'primary' | 'secondary' | 'default';
 };
 
 const initialGoals: Goal[] = [
@@ -71,7 +71,7 @@ const initialGoals: Goal[] = [
       progress: 85,
       target: '20 workouts',
       current: '17 workouts',
-      variant: 'destructive',
+      variant: 'default',
     },
 ];
 
@@ -85,13 +85,13 @@ export default function GoalsPage() {
   const categoryMap = {
     Cardio: { variant: 'primary' },
     Strength: { variant: 'secondary' },
-    Consistency: { variant: 'destructive' },
+    Consistency: { variant: 'default' },
   } as const;
 
   const badgeVariants = {
     primary: 'bg-blue-500/20 text-blue-500 border-blue-500/50',
     secondary: 'bg-green-500/20 text-green-500 border-green-500/50',
-    destructive: 'bg-red-500/20 text-red-500 border-red-500/50',
+    default: 'bg-primary/20 text-primary border-primary/50',
   } as const;
 
   const handleAddGoal = () => {

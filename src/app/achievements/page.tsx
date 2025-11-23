@@ -90,7 +90,7 @@ const rankings = [
     rank: 5,
     name: 'You (John Doe)',
     xp: '15,750 XP',
-    icon: <Flame className="h-5 w-5 text-red-500" />,
+    icon: <Flame className="h-5 w-5 text-primary" />,
     isCurrentUser: true,
     avatar: 'https://picsum.photos/seed/user-avatar/40/40',
   },
