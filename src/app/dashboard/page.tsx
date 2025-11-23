@@ -107,8 +107,8 @@ export default function DashboardPage() {
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {communityPosts.map((post) => (
-          <Card key={post.id} className="overflow-hidden bg-orange-50/50 dark:bg-orange-900/10 rounded-lg shadow-orange-glow transition-all hover:shadow-orange-glow-lg border-0 p-1 bg-gradient-to-br from-primary/20 to-transparent">
-            <div className="bg-card h-full w-full rounded-md">
+          <Card key={post.id} className="overflow-hidden rounded-lg border-2 border-primary bg-primary/10">
+            <div className="bg-card/0 h-full w-full rounded-md">
                 {post.image && (
                 <CardContent className="p-0">
                     <div className="relative aspect-square w-full">
@@ -129,7 +129,7 @@ export default function DashboardPage() {
                 </Avatar>
                 <div className="text-sm">
                     <p className="font-semibold text-primary">{post.username}</p>
-                    <p className="text-muted-foreground">{post.caption}</p>
+                    <p className="text-foreground">{post.caption}</p>
                 </div>
                 </CardFooter>
             </div>
