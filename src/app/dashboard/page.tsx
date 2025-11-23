@@ -20,6 +20,8 @@ import {
   CardHeader,
 } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
 
 export const metadata: Metadata = {
   title: 'Community | StatStrike',
@@ -81,8 +83,20 @@ export default function DashboardPage() {
                 Share an image or video of your progress.
               </DialogDescription>
             </DialogHeader>
-            <div className="grid h-48 w-full cursor-pointer place-items-center rounded-lg border-2 border-dashed border-muted-foreground/50 bg-muted/20">
-              <p className="text-muted-foreground">Click or drag to upload</p>
+            <div className="grid gap-4 py-4">
+              <div className="grid gap-2">
+                <Label htmlFor="caption">Caption</Label>
+                <Textarea
+                  id="caption"
+                  placeholder="Write a caption for your post..."
+                />
+              </div>
+              <div className="grid gap-2">
+                <Label>Photo/Video</Label>
+                <div className="grid h-48 w-full cursor-pointer place-items-center rounded-lg border-2 border-dashed border-muted-foreground/50 bg-muted/20">
+                  <p className="text-muted-foreground">Click or drag to upload</p>
+                </div>
+              </div>
             </div>
             <DialogFooter>
               <Button type="submit">Share Post</Button>
