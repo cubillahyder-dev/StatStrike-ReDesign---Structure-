@@ -74,7 +74,7 @@ export default function ProfilePage() {
           <AvatarFallback>{profileData.fullName.split(' ').map(n => n[0]).join('')}</AvatarFallback>
         </Avatar>
         <div className="text-center sm:text-left">
-          <h1 className="text-3xl font-bold">{profileData.fullName}</h1>
+          <h1 className="text-3xl font-bold text-primary">{profileData.fullName}</h1>
           <p className="text-sm text-muted-foreground">
             {profileData.bio}
           </p>
@@ -101,7 +101,7 @@ export default function ProfilePage() {
 
       {/* Stats Grid */}
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        <Card>
+        <Card className="border-primary/20 hover:border-primary/50 transition-colors">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Total Workouts</CardTitle>
             <Activity className="h-4 w-4 text-muted-foreground" />
@@ -111,7 +111,7 @@ export default function ProfilePage() {
             <p className="text-xs text-muted-foreground">+5 from last month</p>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="border-primary/20 hover:border-primary/50 transition-colors">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Total Time</CardTitle>
             <Timer className="h-4 w-4 text-muted-foreground" />
@@ -121,7 +121,7 @@ export default function ProfilePage() {
             <p className="text-xs text-muted-foreground">+12h from last month</p>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="border-primary/20 hover:border-primary/50 transition-colors">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Calories Burned</CardTitle>
             <Flame className="h-4 w-4 text-muted-foreground" />
@@ -131,7 +131,7 @@ export default function ProfilePage() {
             <p className="text-xs text-muted-foreground">+2,100 from last month</p>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="border-primary/20 hover:border-primary/50 transition-colors">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Achievements</CardTitle>
             <Trophy className="h-4 w-4 text-muted-foreground" />
@@ -146,9 +146,9 @@ export default function ProfilePage() {
       {/* Recent Activity */}
       <div className="grid grid-cols-1 gap-8">
         <div>
-           <Card>
+           <Card className="border-primary/20">
                 <CardHeader>
-                    <CardTitle>Recent Activity</CardTitle>
+                    <CardTitle className="text-primary">Recent Activity</CardTitle>
                     <CardDescription>Your latest training sessions</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
@@ -173,10 +173,10 @@ export default function ProfilePage() {
       
       {/* Personal Feed */}
       <div className="space-y-6">
-          <h2 className="text-2xl font-bold tracking-tight">Your Feed</h2>
+          <h2 className="text-2xl font-bold tracking-tight text-primary">Your Feed</h2>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
              {userPosts.length > 0 ? userPosts.map((post) => (
-              <Card key={post.id} className="overflow-hidden">
+              <Card key={post.id} className="overflow-hidden border-2 border-primary/20 hover:border-primary/50 transition-colors">
                 {post.image && (
                   <CardContent className="p-0">
                     <div className="relative aspect-square w-full">
@@ -190,13 +190,13 @@ export default function ProfilePage() {
                     </div>
                   </CardContent>
                 )}
-                <CardFooter className="flex items-start gap-3 p-4">
+                <CardFooter className="flex items-start gap-3 p-4 bg-primary/5">
                   <Avatar>
                     <AvatarImage src={post.avatar} />
                     <AvatarFallback>{post.username.charAt(0)}</AvatarFallback>
                   </Avatar>
                   <div className="text-sm">
-                    <p className="font-semibold">{post.username}</p>
+                    <p className="font-semibold text-primary">{post.username}</p>
                     <p className="text-muted-foreground">{post.caption}</p>
                   </div>
                 </CardFooter>

@@ -138,7 +138,7 @@ export default function AchievementsPage() {
         <div className="flex items-center gap-4">
           <Trophy className="h-10 w-10 text-primary" />
           <div>
-            <h1 className="text-3xl font-bold tracking-tight">
+            <h1 className="text-3xl font-bold tracking-tight text-primary">
               Hall of Fame
             </h1>
             <p className="text-muted-foreground">
@@ -146,7 +146,7 @@ export default function AchievementsPage() {
             </p>
           </div>
         </div>
-        <Card className="flex-shrink-0">
+        <Card className="flex-shrink-0 border-primary/20">
           <CardContent className="flex items-center gap-6 p-4">
             <div className="text-center">
               <p className="text-2xl font-bold">18</p>
@@ -171,9 +171,9 @@ export default function AchievementsPage() {
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
         {/* Recent Victories */}
         <div className="space-y-6 lg:col-span-2">
-          <Card>
+          <Card className="border-primary/20">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
+              <CardTitle className="flex items-center gap-2 text-primary">
                 <Award className="h-5 w-5" />
                 Recent Victories
               </CardTitle>
@@ -183,7 +183,7 @@ export default function AchievementsPage() {
               {recentVictories.map(victory => (
                 <Card
                   key={victory.title}
-                  className="flex items-center gap-4 bg-accent/50 p-4 transition-all hover:bg-accent"
+                  className="flex items-center gap-4 p-4 transition-all bg-primary/5 hover:bg-primary/10 border border-primary/10 hover:border-primary/30"
                 >
                   <victory.icon className="h-8 w-8 text-primary" />
                   <div className="flex-1">
@@ -214,9 +214,9 @@ export default function AchievementsPage() {
 
         {/* Fighter Rankings */}
         <div className="space-y-6">
-          <Card>
+          <Card className="border-primary/20">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
+              <CardTitle className="flex items-center gap-2 text-primary">
                 <TrendingUp className="h-5 w-5" />
                 Fighter Rankings
               </CardTitle>
@@ -228,7 +228,7 @@ export default function AchievementsPage() {
                   key={fighter.rank}
                   className={`flex items-center gap-4 rounded-lg p-3 ${
                     fighter.isCurrentUser
-                      ? 'bg-destructive/10 ring-1 ring-inset ring-destructive/20'
+                      ? 'bg-primary/10 ring-1 ring-inset ring-primary/20'
                       : 'hover:bg-muted/50'
                   }`}
                 >
@@ -247,7 +247,7 @@ export default function AchievementsPage() {
                   <div className="flex-1">
                     <p
                       className={`font-semibold ${
-                        fighter.isCurrentUser ? 'text-destructive' : ''
+                        fighter.isCurrentUser ? 'text-primary' : ''
                       }`}
                     >
                       {fighter.name}
@@ -266,12 +266,12 @@ export default function AchievementsPage() {
         </div>
       </div>
       <div className="space-y-4">
-        <h2 className="text-2xl font-bold tracking-tight">
+        <h2 className="text-2xl font-bold tracking-tight text-primary">
           Achievement Categories
         </h2>
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {achievementCategories.map(category => (
-            <Card key={category.id} className="group relative overflow-hidden">
+            <Card key={category.id} className="group relative overflow-hidden border border-primary/20 hover:border-primary/50 transition-colors">
               {category.image && (
                 <Image
                   src={category.image.imageUrl}
@@ -283,12 +283,12 @@ export default function AchievementsPage() {
               )}
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
               <div className="relative flex h-full flex-col justify-end p-6 text-white">
-                <category.icon className="mb-2 h-8 w-8" />
+                <category.icon className="mb-2 h-8 w-8 text-primary" />
                 <h3 className="text-xl font-bold">{category.name}</h3>
                 <div className="mt-2 space-y-1">
                   <Progress
                     value={(category.progress / category.total) * 100}
-                    className="h-2 [&>div]:bg-white"
+                    className="h-2 [&>div]:bg-primary"
                   />
                   <p className="text-sm text-white/80">
                     {category.progress}/{category.total} completed

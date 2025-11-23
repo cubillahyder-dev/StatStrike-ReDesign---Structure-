@@ -107,7 +107,7 @@ export default function DashboardPage() {
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {communityPosts.map((post) => (
-          <Card key={post.id} className="overflow-hidden border-2 border-primary">
+          <Card key={post.id} className="overflow-hidden border-2 border-primary/20 hover:border-primary/50 transition-colors">
             {post.image && (
               <CardContent className="p-0">
                 <div className="relative aspect-square w-full">
@@ -121,13 +121,13 @@ export default function DashboardPage() {
                 </div>
               </CardContent>
             )}
-            <CardFooter className="flex items-start gap-3 p-4">
+            <CardFooter className="flex items-start gap-3 p-4 bg-primary/5">
               <Avatar>
                 <AvatarImage src={post.avatar} />
                 <AvatarFallback>{post.username.charAt(0)}</AvatarFallback>
               </Avatar>
               <div className="text-sm">
-                <p className="font-semibold">{post.username}</p>
+                <p className="font-semibold text-primary">{post.username}</p>
                 <p className="text-muted-foreground">{post.caption}</p>
               </div>
             </CardFooter>
