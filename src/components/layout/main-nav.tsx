@@ -19,7 +19,7 @@ import {
   Bot,
   Sparkles,
   ChevronDown,
-  MoreHorizontal,
+  Menu,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -239,10 +239,10 @@ export function MainNav() {
           <Sheet>
             <SheetTrigger asChild>
                 <button className="group inline-flex flex-col items-center justify-center px-5 hover:bg-muted/50">
-                    <MoreHorizontal
+                    <Menu
                     className="mb-1 h-6 w-6 text-gray-500 group-hover:text-gray-900 dark:text-gray-400 dark:group-hover:text-white"
                     />
-                    <span className="text-xs text-gray-500 group-hover:text-gray-900 dark:text-gray-400 dark:group-hover:text-white">More</span>
+                    <span className="text-xs text-gray-500 group-hover:text-gray-900 dark:text-gray-400 dark:group-hover:text-white">Menu</span>
                 </button>
             </SheetTrigger>
             <SheetContent side="left" className="w-3/4 p-0">
