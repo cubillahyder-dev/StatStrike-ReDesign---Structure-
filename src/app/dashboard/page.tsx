@@ -64,7 +64,7 @@ export default function DashboardPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div className="space-y-2">
-          <h1 className="text-3xl font-bold tracking-tight">Community Feed</h1>
+          <h1 className="text-3xl font-bold tracking-tight text-primary">Community Feed</h1>
           <p className="text-muted-foreground">
             Get inspired and share your journey.
           </p>
@@ -107,30 +107,32 @@ export default function DashboardPage() {
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {communityPosts.map((post) => (
-          <Card key={post.id} className="overflow-hidden border-2 border-primary/20 hover:border-primary/50 transition-colors">
-            {post.image && (
-              <CardContent className="p-0">
-                <div className="relative aspect-square w-full">
-                  <Image
-                    src={post.image.imageUrl}
-                    alt={post.image.description}
-                    fill
-                    className="object-cover"
-                    data-ai-hint={post.image.imageHint}
-                  />
+          <Card key={post.id} className="overflow-hidden bg-orange-50/50 dark:bg-orange-900/10 rounded-lg shadow-orange-glow transition-all hover:shadow-orange-glow-lg border-0 p-1 bg-gradient-to-br from-primary/20 to-transparent">
+            <div className="bg-card h-full w-full rounded-md">
+                {post.image && (
+                <CardContent className="p-0">
+                    <div className="relative aspect-square w-full">
+                    <Image
+                        src={post.image.imageUrl}
+                        alt={post.image.description}
+                        fill
+                        className="object-cover rounded-t-md"
+                        data-ai-hint={post.image.imageHint}
+                    />
+                    </div>
+                </CardContent>
+                )}
+                <CardFooter className="flex items-start gap-3 p-4">
+                <Avatar>
+                    <AvatarImage src={post.avatar} />
+                    <AvatarFallback>{post.username.charAt(0)}</AvatarFallback>
+                </Avatar>
+                <div className="text-sm">
+                    <p className="font-semibold text-primary">{post.username}</p>
+                    <p className="text-muted-foreground">{post.caption}</p>
                 </div>
-              </CardContent>
-            )}
-            <CardFooter className="flex items-start gap-3 p-4 bg-card">
-              <Avatar>
-                <AvatarImage src={post.avatar} />
-                <AvatarFallback>{post.username.charAt(0)}</AvatarFallback>
-              </Avatar>
-              <div className="text-sm">
-                <p className="font-semibold text-primary">{post.username}</p>
-                <p className="text-muted-foreground">{post.caption}</p>
-              </div>
-            </CardFooter>
+                </CardFooter>
+            </div>
           </Card>
         ))}
       </div>

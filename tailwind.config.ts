@@ -76,6 +76,10 @@ export default {
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)',
       },
+      boxShadow: {
+        'orange-glow': '0 4px 14px 0 rgba(255, 165, 0, 0.1)',
+        'orange-glow-lg': '0 6px 20px 0 rgba(255, 165, 0, 0.2)',
+      },
       keyframes: {
         'accordion-down': {
           from: {
