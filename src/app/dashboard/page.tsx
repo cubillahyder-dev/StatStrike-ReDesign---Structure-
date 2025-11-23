@@ -93,7 +93,7 @@ export default function DashboardPage() {
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {communityPosts.map((post) => (
-          <Card key={post.id} className="overflow-hidden">
+          <Card key={post.id} className="overflow-hidden border-2 border-primary">
             {post.image && (
               <CardContent className="p-0">
                 <div className="relative aspect-square w-full">
