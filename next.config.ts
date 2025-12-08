@@ -31,16 +31,6 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  turbo: {
-    experimental: {
-      loaders: {
-        // Exclude tfjs from server-side bundling for Turbopack
-        '.node': {
-          'node-externals': ['@tensorflow/tfjs'],
-        },
-      },
-    },
-  },
 };
 
 export default nextConfig;
